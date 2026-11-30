@@ -93,6 +93,8 @@ scta-homepage/
 
 本地活动海报以 `/content/activities/…` 引用。生产构建重新读取图片尺寸、EXIF 方向和内容哈希，无需手工维护图片清单。外部海报可提供正数 `imageWidth` 和 `imageHeight`。未提供尺寸时先保留 3:4 版位，本地文件缺失或无法读取时显示文字封面。活动日期优先使用带时区的 ISO 8601，例如 `2026-06-14T13:00+08:00`，前端统一按上海时间展示。
 
+活动公告保存在 `content/activity-announcements/<活动 slug>.json`。详情页按发布时间展示这份记录，其中 `title` 和 `body` 保存公告标题和正文，`links` 与 `images` 可补充原文链接和本地配图。活动的最新日期、地点与报名入口集中维护在活动 Markdown 中。
+
 [移动端设计](docs/mobile-design.md) · [工程升级与验收](docs/internal-upgrade.md)
 
 ## 许可
