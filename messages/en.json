@@ -44,6 +44,22 @@
     "bilibili": "Bilibili",
     "github": "GitHub"
   },
+  "jiyouyingVi": {
+    "story": "Prologue",
+    "program": "Programme",
+    "tickets": "Digital pass",
+    "artwork": "Artwork",
+    "infographic": "View the full event guide",
+    "poster": "First-edition poster",
+    "postcard": "Postcard",
+    "badge": "Badge",
+    "openOriginal": "Open full-size image",
+    "close": "Close",
+    "openTickets": "Open pass website",
+    "verify": "Verify a signature",
+    "ticketPreview": "Official Jiyouying VI digital pass website",
+    "posterNote": "The first-edition poster lists Wenyuan 106. The event took place in South Building, Room 101."
+  },
   "activities": {
     "sectionTitle": "Recent",
     "sectionHighlight": " Events",

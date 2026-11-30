@@ -44,6 +44,22 @@
     "bilibili": "Bilibili",
     "github": "GitHub"
   },
+  "jiyouyingVi": {
+    "story": "序幕",
+    "program": "プログラム",
+    "tickets": "電子記念券",
+    "artwork": "アートワーク",
+    "infographic": "案内画像をすべて見る",
+    "poster": "初版ポスター",
+    "postcard": "ポストカード",
+    "badge": "缶バッジ",
+    "openOriginal": "原寸画像を開く",
+    "close": "閉じる",
+    "openTickets": "記念券サイトを開く",
+    "verify": "署名を検証",
+    "ticketPreview": "済悠桜 VI 電子記念券公式サイト",
+    "posterNote": "初版ポスターには文遠楼106室と記載されています。実際の会場は南楼101大教室です。"
+  },
   "activities": {
     "sectionTitle": "最近の",
     "sectionHighlight": "イベント",

@@ -39,6 +39,11 @@ export default async function ActivityPage({ params }: ActivityPageProps) {
   const activity = await getActivityBySlug(id);
   if (!activity) notFound();
 
+  if (activity.slug === 'jiyouying-vi') {
+    const { default: JiyouyingVi } = await import('@/components/jiyouying-vi/JiyouyingVi');
+    return <JiyouyingVi activity={activity} locale={locale} />;
+  }
+
   const t = await getTranslations({ locale, namespace: 'activities' });
 
   return (
