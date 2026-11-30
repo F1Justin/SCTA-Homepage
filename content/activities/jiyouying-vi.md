@@ -2,7 +2,7 @@
 title: "东方济悠樱 VI"
 date: "2026-11-28T13:00+08:00"
 category: "例会"
-image: "/content/activities/jiyouying-vi/cover.webp"
+image: "/content/activities/jiyouying-vi/poster.webp"
 ---
 
 接二连三的天变地异，无可抵御的恐怖，使得人类城市总是盘旋着厌世的情绪，连对明日的希望，也不知被遗落在了哪里。
