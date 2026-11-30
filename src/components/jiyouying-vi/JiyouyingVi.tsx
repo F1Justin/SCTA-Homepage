@@ -3,6 +3,8 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import type { Activity } from '@/types/content';
+import type { ActivityAnnouncement } from '@/lib/activity-announcements';
+import ActivityAnnouncements, { announcementSectionId } from '@/components/ActivityAnnouncements';
 import ArtworkViewer from './ArtworkViewer';
 import styles from './jiyouying-vi.module.css';
 
@@ -28,7 +30,13 @@ const program: ReadonlyArray<readonly [name: string, detail?: string]> = [
   ['自由舞台与散场'],
 ];
 
-export default async function JiyouyingVi({ activity, locale }: { activity: Activity; locale: Locale }) {
+export default async function JiyouyingVi({
+  activity, locale, notices,
+}: {
+  activity: Activity;
+  locale: Locale;
+  notices: ActivityAnnouncement[];
+}) {
   const [t, activities] = await Promise.all([
     getTranslations({ locale, namespace: 'jiyouyingVi' }),
     getTranslations({ locale, namespace: 'activities' }),
@@ -40,6 +48,7 @@ export default async function JiyouyingVi({ activity, locale }: { activity: Acti
     ['tickets', t('tickets')],
     ['artwork', t('artwork')],
   ];
+  if (notices.length) sections.push([announcementSectionId, activities('announcements')]);
 
   return (
     <article className={styles.page}>
@@ -157,6 +166,8 @@ export default async function JiyouyingVi({ activity, locale }: { activity: Acti
           </div>
           <p className={styles.caption}>{t('posterNote')}</p>
         </section>
+
+        <ActivityAnnouncements notices={notices} locale={locale} title={activities('announcements')} />
 
         <footer className={styles.footer}>
           <span lang="zh">主催　同济大学万有引力社 · 东方同好会</span>

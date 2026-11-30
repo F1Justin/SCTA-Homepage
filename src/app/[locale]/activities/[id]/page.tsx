@@ -1,5 +1,7 @@
 import { getActivityBySlug, getAllActivitySlugs } from '@/lib/content';
+import ActivityAnnouncements, { announcementSectionId } from '@/components/ActivityAnnouncements';
 import { Link } from '@/i18n/navigation';
+import { getActivityAnnouncements } from '@/lib/activity-announcements';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -39,9 +41,11 @@ export default async function ActivityPage({ params }: ActivityPageProps) {
   const activity = await getActivityBySlug(id);
   if (!activity) notFound();
 
+  const notices = await getActivityAnnouncements(activity.slug);
+
   if (activity.slug === 'jiyouying-vi') {
     const { default: JiyouyingVi } = await import('@/components/jiyouying-vi/JiyouyingVi');
-    return <JiyouyingVi activity={activity} locale={locale} />;
+    return <JiyouyingVi activity={activity} locale={locale} notices={notices} />;
   }
 
   const t = await getTranslations({ locale, namespace: 'activities' });
@@ -82,12 +86,19 @@ export default async function ActivityPage({ params }: ActivityPageProps) {
                 </div>
               </div>
 
-              <div className="flex items-center text-gray-600 dark:text-gray-400 mb-8">
+              <div className="flex flex-wrap items-center gap-x-4 text-gray-600 dark:text-gray-400 mb-8">
                 <time dateTime={activity.date}>{formatActivityDate(activity.date, locale)}</time>
+                {notices.length ? (
+                  <a href={'#' + announcementSectionId} className="text-brand-red dark:text-red-400 underline underline-offset-4">
+                    {t('announcements')}
+                  </a>
+                ) : null}
               </div>
             </div>
 
             <div lang="zh" className="prose prose-lg max-w-none dark:prose-invert" dangerouslySetInnerHTML={{ __html: activity.contentHtml }} />
+
+            <ActivityAnnouncements notices={notices} locale={locale} title={t('announcements')} />
 
             <div className="mt-8">
               <Link href="/activities" className="inline-flex items-center text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
