@@ -44,6 +44,22 @@
     "bilibili": "哔哩哔哩",
     "github": "GitHub"
   },
+  "jiyouyingVi": {
+    "story": "序幕",
+    "program": "节目单",
+    "tickets": "电子纪念票",
+    "artwork": "视觉物料",
+    "infographic": "查看完整信息图",
+    "poster": "初版海报",
+    "postcard": "明信片",
+    "badge": "徽章",
+    "openOriginal": "打开原图",
+    "close": "关闭",
+    "openTickets": "打开票站",
+    "verify": "核验签章",
+    "ticketPreview": "济悠樱 VI 电子纪念票官网",
+    "posterNote": "初版海报印有文远楼 106，实际会场为南楼 101 大教室。"
+  },
   "activities": {
     "sectionTitle": "近期",
     "sectionHighlight": "活动",
