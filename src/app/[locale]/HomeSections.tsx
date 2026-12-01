@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { schools } from '@/data/schools';
 import SchoolCard from '@/components/SchoolCard';
-import { MotionDiv, MotionHeading, MotionLink, MotionProvider } from '@/components/Motion';
+import { MotionDiv, MotionLink, MotionProvider } from '@/components/Motion';
 import HeroMotion from '@/components/HeroMotion';
 import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
@@ -50,63 +50,42 @@ export default async function HomeSections({ activities, locale }: { activities:
 
           <div className="home-hero-inner container mx-auto px-4 md:px-6 relative z-10 -mt-16 sm:-mt-20">
             <div className="home-hero-columns flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
-              <MotionDiv
-                data-hero-enter className="home-hero-copy w-full md:max-w-2xl order-2 md:order-1"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-              >
-                <MotionHeading
-                  data-hero-enter className="home-hero-title text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight mb-4 sm:mb-6 text-center md:text-left"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
-                >
+              <div data-hero-enter className="home-hero-copy w-full md:max-w-2xl order-2 md:order-1">
+                <h1 data-hero-enter className="home-hero-title text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight mb-4 sm:mb-6 text-center md:text-left tracking-tight">
                   <span className="text-brand-red dark:text-red-400">{hero('titleLine1Start')}</span>{hero('titleLine1End')}
                   <br />
                   <span className="text-brand-blue dark:text-blue-400">{hero('titleLine2Start')}</span>{hero('titleLine2End')}
-                </MotionHeading>
+                </h1>
 
-                <MotionDiv
-                  data-hero-enter
-                  className="home-hero-intro"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
-                >
-                  <p className="home-hero-description text-base sm:text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-6 sm:mb-8 border-l-4 border-brand-gold pl-4 text-center md:text-left mx-auto md:mx-0 max-w-lg md:max-w-none">
+                <div data-hero-enter className="home-hero-intro">
+                  <p className="home-hero-description text-base sm:text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-6 sm:mb-8 border-l-4 border-brand-gold pl-4 text-center md:text-left mx-auto md:mx-0 max-w-lg md:max-w-none leading-relaxed">
                     {hero('description')}
-                    <span className="text-brand-red font-semibold">{hero('highlight1')}</span>
+                    <span className="text-brand-red dark:text-red-400 font-semibold">{hero('highlight1')}</span>
                     {hero('middle')}
-                    <span className="text-brand-blue font-semibold">{hero('highlight2')}</span>
+                    <span className="text-brand-blue dark:text-blue-400 font-semibold">{hero('highlight2')}</span>
                     {hero('descEnd')}
                   </p>
-                </MotionDiv>
+                </div>
 
-                <MotionDiv
-                  data-hero-enter className="home-hero-actions flex flex-row justify-center md:justify-start gap-4"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.6 }}
-                >
+                <div data-hero-enter className="home-hero-actions flex flex-row justify-center md:justify-start gap-4">
                   <MotionLink
                     href="#about"
-                    className="px-6 py-3 rounded-md bg-brand-red text-white font-medium hover:bg-opacity-90 transition-all duration-300 text-center shadow-lg shadow-brand-red/20 hover:shadow-xl hover:shadow-brand-red/30 hover:-translate-y-1 min-w-[120px] sm:min-w-[140px]"
-                    whileHover={{ scale: 1.03 }}
+                    className="px-6 py-3 rounded-lg bg-brand-red text-white font-medium hover:bg-opacity-90 transition-all duration-300 text-center shadow-md shadow-brand-red/20 hover:shadow-lg hover:shadow-brand-red/30 hover:-translate-y-0.5 min-w-[120px] sm:min-w-[140px]"
+                    whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
                     {hero('learnMore')}
                   </MotionLink>
                   <MotionLink
                     href="#activities"
-                    className="px-6 py-3 rounded-md bg-white dark:bg-gray-800 border-2 border-brand-blue text-brand-blue dark:text-blue-400 font-medium hover:bg-brand-blue/5 transition-all duration-300 text-center hover:-translate-y-1 min-w-[120px] sm:min-w-[140px]"
-                    whileHover={{ scale: 1.03 }}
+                    className="px-6 py-3 rounded-lg bg-white dark:bg-gray-800 border-2 border-brand-blue text-brand-blue dark:text-blue-400 font-medium hover:bg-brand-blue/5 transition-all duration-300 text-center hover:-translate-y-0.5 min-w-[120px] sm:min-w-[140px]"
+                    whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
                     {hero('explore')}
                   </MotionLink>
-                </MotionDiv>
-              </MotionDiv>
+                </div>
+              </div>
 
               <div className="home-hero-graphic w-full md:w-auto md:flex-shrink-0 relative order-1 md:order-2 mb-8 md:mb-0">
                 <div className="home-hero-emblem p-6 max-w-[220px] sm:max-w-[280px] md:max-w-[320px] lg:max-w-[380px] mx-auto">
@@ -134,31 +113,26 @@ export default async function HomeSections({ activities, locale }: { activities:
             </div>
           </div>
 
-          <MotionDiv
-            className="home-hero-scroll absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.5, duration: 0.8 }}
-          >
+          <div className="home-hero-scroll absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
             <p className="text-gray-500 dark:text-gray-400 mb-2 text-sm">{hero('scrollDown')}</p>
             <div className="hero-ambient hero-ambient-arrow" aria-hidden="true">
               <svg className="w-6 h-6 text-brand-red dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
               </svg>
             </div>
-          </MotionDiv>
+          </div>
         </section>
 
         {/* About Section */}
-        <section id="about" className="home-about py-20 bg-gray-50 dark:bg-gray-800 transition-colors duration-300">
+        <section id="about" className="home-about py-20 bg-gray-50 dark:bg-gray-800/80 transition-colors duration-300 border-t border-gray-100 dark:border-gray-800">
           <div className="container-custom">
-            <MotionDiv data-home-reveal initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.8 }} viewport={{ once: true }}>
+            <div data-home-reveal>
               <h2 className="section-title dark:text-white">{about('title')}<span className="text-brand-red dark:text-red-400">{about('titleHighlight')}</span></h2>
               <div className="max-w-4xl mx-auto">
                 <p className="text-lg text-center mb-8 text-gray-700 dark:text-gray-300">{about('intro')}</p>
 
                 <div className="home-about-links grid grid-cols-1 md:grid-cols-2 gap-6 my-12">
-                  <div className="home-about-card bg-white dark:bg-gray-700 rounded-xl shadow-lg p-6 md:p-8 transition-all duration-300 hover:shadow-xl">
+                  <div className="home-about-card bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700/80 rounded-xl shadow-sm p-6 md:p-8 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
                     <div className="flex flex-col h-full">
                       <div className="flex items-center mb-4">
                         <div className="w-12 h-12 bg-brand-red rounded-full flex items-center justify-center mr-4 flex-shrink-0">
@@ -180,7 +154,7 @@ export default async function HomeSections({ activities, locale }: { activities:
                     </div>
                   </div>
 
-                  <div className="home-about-card bg-white dark:bg-gray-700 rounded-xl shadow-lg p-6 md:p-8 transition-all duration-300 hover:shadow-xl">
+                  <div className="home-about-card bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700/80 rounded-xl shadow-sm p-6 md:p-8 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
                     <div className="flex flex-col h-full">
                       <div className="flex items-center mb-4">
                         <div className="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center mr-4 flex-shrink-0">
@@ -207,55 +181,55 @@ export default async function HomeSections({ activities, locale }: { activities:
                   </div>
                 </div>
               </div>
-            </MotionDiv>
+            </div>
           </div>
         </section>
 
         {/* Activities Section */}
         <section id="activities" className="home-activities py-20 bg-white dark:bg-gray-900 relative">
           <div className="container-custom">
-            <MotionDiv data-home-reveal initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.8 }} viewport={{ once: true }}>
+            <div data-home-reveal>
               <h2 className="section-title dark:text-white mb-12">{act('sectionTitle')}<span className="text-brand-red dark:text-red-400">{act('sectionHighlight')}</span></h2>
               <div className="relative">
                 {activities}
-                <div className="home-activities-fade absolute bottom-0 left-0 right-0 h-[35%] bg-gradient-to-t from-white via-white to-transparent dark:from-gray-900 dark:via-gray-900 pointer-events-none"></div>
-                <div className="home-activities-more absolute bottom-48 left-0 right-0 flex justify-center">
-                  <Link href="/activities" className="btn-primary z-10">{act('viewMore')}</Link>
+                <div className="home-activities-fade absolute bottom-0 left-0 right-0 h-[28%] bg-gradient-to-t from-white via-white/95 to-transparent dark:from-gray-900 dark:via-gray-900/95 pointer-events-none"></div>
+                <div className="home-activities-more absolute bottom-28 left-0 right-0 flex justify-center">
+                  <Link href="/activities" className="btn-primary z-10 shadow-md shadow-brand-red/20">{act('viewMore')}</Link>
                 </div>
               </div>
-            </MotionDiv>
+            </div>
           </div>
         </section>
 
         {/* Schools Section */}
-        <section id="schools" className="home-schools py-8 -mt-48 bg-gray-50 dark:bg-gray-800 transition-colors duration-300 relative z-20">
+        <section id="schools" className="home-schools py-12 -mt-24 bg-gray-50 dark:bg-gray-800/80 transition-colors duration-300 relative z-20 border-t border-gray-100 dark:border-gray-800">
           <div className="container-custom">
-            <MotionDiv data-home-reveal initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.8 }} viewport={{ once: true }} className="pt-8">
+            <div data-home-reveal className="pt-6">
               <h2 className="section-title dark:text-white">{sch('title')}<span className="text-brand-blue dark:text-blue-400">{sch('titleHighlight')}</span></h2>
               <div className="home-school-grid grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
                 <NextIntlClientProvider messages={{ schools: schoolMessages }}>
                   {schools.map(school => <SchoolCard key={school.id} school={school} />)}
                 </NextIntlClientProvider>
               </div>
-            </MotionDiv>
+            </div>
           </div>
         </section>
 
         {/* Contact Section */}
         <section id="contact" className="home-contact py-20 bg-gradient-to-r from-brand-blue to-brand-red text-white">
           <div className="container-custom">
-            <MotionDiv data-home-reveal initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.8 }} viewport={{ once: true }} className="max-w-3xl mx-auto text-center">
+            <div data-home-reveal className="max-w-3xl mx-auto text-center">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">{contact('title')}</h2>
               <p className="text-lg mb-8 opacity-90">{contact('desc')}</p>
-              <div className="bg-white bg-opacity-10 p-8 rounded-lg backdrop-blur-sm">
+              <div className="bg-white bg-opacity-10 p-8 rounded-xl backdrop-blur-sm border border-white/15">
                 <div className="flex flex-col items-center">
-                  <div className="bg-white p-4 rounded-lg mb-4">
+                  <div className="bg-white p-4 rounded-xl mb-4 shadow-md">
                     <Image src="/scta-qrcode.png" alt={contact('qrAlt')} width={192} height={192} className="object-contain" />
                   </div>
                   <p className="text-lg opacity-90">{contact('scanQr')}</p>
                 </div>
               </div>
-            </MotionDiv>
+            </div>
           </div>
         </section>
       </div>

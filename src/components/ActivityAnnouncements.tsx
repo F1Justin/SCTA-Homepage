@@ -19,7 +19,10 @@ export default function ActivityAnnouncements({
 
   return (
     <section className={styles.section} id={announcementSectionId} aria-labelledby="activity-announcements-heading">
-      <h2 id="activity-announcements-heading">{title}</h2>
+      <div className={styles.header}>
+        <h2 id="activity-announcements-heading">{title}</h2>
+        <span className={styles.count}>{notices.length}</span>
+      </div>
       <div className={styles.notices}>
         {notices.map((notice, index) => (
           <details className={styles.notice} key={notice.date + notice.title} open={index === 0}>

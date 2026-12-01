@@ -67,16 +67,23 @@ export default async function JiyouyingVi({
             <time dateTime={activity.date}>2026.11.28 <span>13:00</span></time>
             <p>同济大学四平路校区 · 南楼 101 大教室</p>
           </div>
+          <div className={styles.stageQuickLinks} lang={locale}>
+            <a href="#program" className={styles.stagePrimaryLink}>{t('jumpProgram')}</a>
+            <a href="#tickets" className={styles.stageSecondaryLink}>{t('jumpTickets')}</a>
+          </div>
         </div>
       </header>
 
-      <div className={styles.content}>
+      <div className={styles.chapterNavWrap}>
         <nav className={styles.chapterNav} aria-label={activity.title}>
           {sections.map(([id, label]) => <a href={'#' + id} key={id}>{label}</a>)}
         </nav>
+      </div>
 
+      <div className={styles.content}>
         <section id="story" className={styles.story} aria-labelledby="vi-story-heading">
           <div className={styles.storyTitle}>
+            <p className={styles.storyEyebrow}>{t('storySubtitle')}</p>
             <h2 id="vi-story-heading" lang="zh">心绮楼</h2>
           </div>
           <div lang="zh" className={styles.storyText} dangerouslySetInnerHTML={{ __html: activity.contentHtml }} />
@@ -109,19 +116,52 @@ export default async function JiyouyingVi({
         </section>
 
         <section id="tickets" className={styles.chapter} aria-labelledby="vi-tickets-heading">
-          <h2 id="vi-tickets-heading" className="sr-only">{t('tickets')}</h2>
-          <iframe
-            className={styles.ticketFrame}
-            src={ticketSite + '/embed/vi'}
-            title={t('ticketPreview')}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            sandbox=""
-          />
-          <div className={styles.ticketActions}>
-            <a href={ticketSite} target="_blank" rel="noreferrer">{t('openTickets')}</a>
-            <a href={ticketSite + '/verify'} target="_blank" rel="noreferrer">{t('verify')}</a>
+          <h2 id="vi-tickets-heading" className={styles.sectionHeading}>{t('tickets')}</h2>
+          <div className={styles.ticketCard}>
+            <div className={styles.ticketMain}>
+              <p className={styles.ticketBadge}>{t('ticketBadge')}</p>
+              <h3 className={styles.ticketTitle} lang="zh">东方济悠樱 VI · 心绮楼</h3>
+              <dl className={styles.ticketMeta} lang="zh">
+                <div>
+                  <dt>时间</dt>
+                  <dd>2026.11.28 13:00</dd>
+                </div>
+                <div>
+                  <dt>地点</dt>
+                  <dd>同济大学四平路校区 · 南楼 101 大教室</dd>
+                </div>
+                <div>
+                  <dt>主催</dt>
+                  <dd>同济大学万有引力社 · 东方同好会</dd>
+                </div>
+              </dl>
+              <p className={styles.ticketDesc}>{t('ticketDesc')}</p>
+            </div>
+            <div className={styles.ticketStub}>
+              <span className={styles.ticketEditionMark} aria-hidden="true">VI</span>
+              <div className={styles.ticketActions}>
+                <a href={ticketSite} target="_blank" rel="noreferrer" className={styles.ticketPrimaryBtn}>
+                  {t('openTickets')}
+                </a>
+                <a href={ticketSite + '/verify'} target="_blank" rel="noreferrer" className={styles.ticketSecondaryBtn}>
+                  {t('verify')}
+                </a>
+              </div>
+            </div>
           </div>
+
+          <details className={styles.ticketEmbed}>
+            <summary>{t('ticketEmbedToggle')}</summary>
+            <p className={styles.ticketEmbedHint}>{t('ticketEmbedHint')}</p>
+            <iframe
+              className={styles.ticketFrame}
+              src={ticketSite + '/embed/vi'}
+              title={t('ticketPreview')}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              sandbox=""
+            />
+          </details>
         </section>
 
         <section id="artwork" className={styles.chapter} aria-labelledby="vi-artwork-heading">
