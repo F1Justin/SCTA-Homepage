@@ -11,6 +11,10 @@ const nextConfig = {
       source: '/:locale/sitemap.xml',
       destination: '/sitemap.xml',
       permanent: true,
+    }, {
+      source: '/content/activities/lingang-th03/:art(stage-2-poster|schedule).jpg',
+      destination: '/content/activities/lingang-th03/:art-full.webp',
+      permanent: true,
     }];
   },
   images: {
