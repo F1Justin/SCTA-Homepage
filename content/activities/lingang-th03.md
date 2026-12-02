@@ -13,7 +13,18 @@ image: "/content/activities/lingang-th03/stage-2-poster.webp"
 
 ## 到场路线
 
-乘地铁 16 号线到临港大道站后换乘 1077 路。也可乘临港中运量 2 号线。游客群发布的校内实拍路线从上海海事大学 5 号门出发。
+乘地铁 16 号线到临港大道站后换乘 1077 路。也可乘临港中运量 2 号线。下图标出上海海事大学 5 号门到北广场的校内步行路线。
+
+<figure>
+  <a href="/content/activities/lingang-th03/campus-route-map.webp" target="_blank" rel="noreferrer">
+    <img src="/content/activities/lingang-th03/campus-route-map.webp" width="2432" height="2946" loading="lazy" decoding="async" alt="上海海事大学五号门到北广场路线图，标出三条可选步行路线">
+  </a>
+</figure>
+
+<ul>
+  <li><a href="/content/activities/lingang-th03/walk-via-playing-fields.webp" target="_blank" rel="noreferrer">沿球场走的实拍路线</a></li>
+  <li><a href="/content/activities/lingang-th03/walk-via-dormitories.webp" target="_blank" rel="noreferrer">经宿舍区的实拍路线</a></li>
+</ul>
 
 ## 活动时间表
 
