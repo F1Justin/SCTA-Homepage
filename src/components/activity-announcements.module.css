@@ -179,6 +179,7 @@
 
 @media (prefers-color-scheme: dark) {
   .section {
+    color: var(--vi-ink, #d1d5db);
     --announcement-line: var(--vi-line, #374151);
     --announcement-accent: var(--vi-accent, #f87171);
     --announcement-muted: var(--vi-muted, #9ca3af);
