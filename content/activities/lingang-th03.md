@@ -2,7 +2,7 @@
 title: "临港东方例会 03｜湖光幻想祭"
 date: "2026-12-05T13:00+08:00"
 category: "例会"
-image: "/content/activities/lingang-th03/stage-2-poster.webp"
+image: "/content/activities/lingang-th03/stage-2-poster.jpg"
 ---
 
 第三届临港东方例会「湖光幻想祭」将于 2026 年 12 月 5 日在上海海事大学举行。登上「育明号」，和东风谷海望一起驶入幻想乡的幻海。

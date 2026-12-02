@@ -41,7 +41,7 @@ export default function ActivityAnnouncements({
               {notice.images?.length ? (
                 <div className={styles.images}>
                   {notice.images.map((art) => (
-                    <a key={art.src} href={art.src} target="_blank" rel="noreferrer">
+                    <a key={art.src} href={art.originalSrc ?? art.src} target="_blank" rel="noreferrer">
                       <Image src={art.src} width={art.width} height={art.height} alt={art.alt} unoptimized />
                     </a>
                   ))}

@@ -7,7 +7,13 @@ export interface ActivityAnnouncement {
   title: string;
   body: string[];
   links?: { href: string; label: string }[];
-  images?: { src: string; width: number; height: number; alt: string }[];
+  images?: {
+    src: string;
+    originalSrc?: string;
+    width: number;
+    height: number;
+    alt: string;
+  }[];
 }
 
 export async function getActivityAnnouncements(slug: string): Promise<ActivityAnnouncement[]> {
