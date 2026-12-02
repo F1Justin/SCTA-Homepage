@@ -1,0 +1,267 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #f8f7f3;
+  color: #241f22;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+body {
+  margin: 0 auto;
+  width: min(92%, 1440px);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.28em;
+}
+a:hover {
+  color: #a02949;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  border-bottom: 1px solid;
+  padding: 14px 0;
+}
+header nav,
+header aside {
+  display: flex;
+  gap: 16px;
+}
+header aside {
+  margin-left: auto;
+}
+header a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.word {
+  font:
+    900 2.3rem/1 Georgia,
+    serif;
+  letter-spacing: -0.09em;
+}
+h1,
+h2,
+strong {
+  font-family: Georgia, 'Songti SC', 'Yu Mincho', serif;
+}
+h1 {
+  font-size: clamp(3rem, 6.5vw, 7rem);
+  line-height: 1.04;
+  margin: 0.3em 0;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(1.8rem, 3.7vw, 4rem);
+  margin: 0.6em 0;
+}
+p {
+  max-width: 34em;
+  line-height: 1.65;
+}
+time,
+figcaption,
+.back {
+  font-size: 0.9rem;
+}
+figure {
+  margin: 0;
+}
+img {
+  display: block;
+  width: 100%;
+}
+figure a {
+  text-decoration: none;
+}
+figcaption {
+  margin-top: 8px;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 4vw;
+  align-items: center;
+  padding: 4vw 0 3vw;
+  border-bottom: 3px double;
+}
+.spread > div {
+  padding-bottom: 2vw;
+}
+.spread img {
+  aspect-ratio: 1.55;
+  object-fit: cover;
+}
+.spread.detail {
+  grid-template-columns: 0.75fr 1fr;
+  align-items: start;
+}
+.detail img {
+  aspect-ratio: auto;
+  max-height: 80vh;
+  object-fit: contain;
+}
+.back {
+  display: inline-block;
+  margin-top: 2rem;
+}
+.rows {
+  border-top: 1px solid;
+}
+.row {
+  display: grid;
+  grid-template-columns: 11rem 82px 1fr;
+  gap: 2vw;
+  align-items: center;
+  border-bottom: 1px solid #bcb8b2;
+  padding: 12px 0;
+  text-decoration: none;
+}
+.row img {
+  height: 60px;
+  object-fit: cover;
+  object-position: 50% 27%;
+}
+.row strong {
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+}
+.stage {
+  background: #151520;
+  color: #fcf3f2;
+  width: 100%;
+  padding: 0 4vw;
+  min-height: 100vh;
+}
+.stage header {
+  border-color: #ff648f;
+}
+.stage a:hover {
+  color: #ff98b3;
+}
+.bill {
+  position: relative;
+  margin: 1.5vw 0;
+  overflow: hidden;
+}
+.bill img {
+  height: 62vh;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.bill div {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #16141eea;
+  padding: 1.4rem;
+  max-width: 66%;
+}
+.bill h1 {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(2.3rem, 4.5vw, 5rem);
+}
+.wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+.wall a,
+.wall time {
+  display: block;
+}
+.wall img {
+  aspect-ratio: 3/4;
+  object-fit: contain;
+  background: #242331;
+}
+.ledger,
+.folio {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4vw;
+  align-items: start;
+  margin: 3vw 0;
+}
+.ledger nav {
+  display: grid;
+  position: sticky;
+  top: 1rem;
+}
+.register h1 {
+  font:
+    700 clamp(2.4rem, 4.3vw, 5rem) / 1.05 system-ui,
+    sans-serif;
+}
+.register .row img {
+  display: none;
+}
+.register .row {
+  grid-template-columns: 8rem 1fr;
+}
+.register header,
+.register h2 {
+  color: #084e50;
+}
+.wide {
+  max-width: 650px;
+}
+.folio {
+  grid-template-columns: 0.35fr 1fr 0.7fr;
+}
+.folio h1 {
+  margin-top: 0;
+}
+a:focus-visible {
+  outline: 3px solid #e35b21;
+  outline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .spread,
+  .spread.detail,
+  .ledger,
+  .folio {
+    grid-template-columns: 1fr;
+  }
+  .spread {
+    padding: 24px 0;
+  }
+  .row,
+  .register .row {
+    grid-template-columns: 6rem 1fr;
+  }
+  .row img {
+    display: none;
+  }
+  header {
+    gap: 16px;
+  }
+  header nav,
+  header aside {
+    gap: 8px;
+  }
+  .wall {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bill div {
+    max-width: 92%;
+  }
+  .bilL img {
+    height: 54vh;
+  }
+  .ledger nav {
+    position: static;
+    display: flex;
+    gap: 10px;
+  }
+  .spread img {
+    max-height: 44vh;
+  }
+  .folio figure {
+    max-width: 420px;
+  }
+}

@@ -7,7 +7,7 @@ import type { ActivityPoster } from '@/types/content';
 interface PosterViewerProps {
   poster: ActivityPoster;
   alt: string;
-  sizes: string;
+  preview?: string;
   viewOriginalLabel: string;
   openOriginalLabel: string;
   closeLabel: string;
@@ -16,7 +16,7 @@ interface PosterViewerProps {
 export default function PosterViewer({
   poster,
   alt,
-  sizes,
+  preview,
   viewOriginalLabel,
   openOriginalLabel,
   closeLabel,
@@ -43,12 +43,11 @@ export default function PosterViewer({
         }}
       >
         <Image
-          src={poster.src}
+          src={preview ?? poster.src}
           alt={alt}
           width={poster.width}
           height={poster.height}
-          unoptimized={poster.unoptimized}
-          sizes={sizes}
+          unoptimized
           className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.015]"
           priority
         />

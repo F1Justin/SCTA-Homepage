@@ -1,164 +1,318 @@
+import SitePage from '@/components/layout/SitePage';
 import { getActivityBySlug, getActivitySummaries, getAllActivitySlugs } from '@/lib/content';
+import { getEventFacts } from '@/lib/event-facts';
 import ActivityAnnouncements, { announcementSectionId } from '@/components/ActivityAnnouncements';
 import PosterViewer from '@/components/PosterViewer';
-import { Link } from '@/i18n/navigation';
+import { getPathname } from '@/i18n/navigation';
 import { getActivityAnnouncements } from '@/lib/activity-announcements';
 import { notFound } from 'next/navigation';
-import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { setRouteLocale } from '@/i18n/route-locale';
-import { formatActivityDate } from '@/i18n/activity-date';
-import { pageMetadata } from '@/i18n/metadata';
+import { formatActivityDate, parseActivityDate, ACTIVITY_TIME_ZONE } from '@/i18n/activity-date';
+import { pageMetadata, siteUrl, SITE_URL } from '@/i18n/metadata';
+import { editorial } from '@/i18n/editorial';
+import { Breadcrumbs, JsonLd } from '@/components/editorial/Metadata';
+import { dayKey, eventPath, EventRows } from '@/components/editorial/Events';
+import { getSchools } from '@/data/schools';
 
-interface ActivityPageProps {
-  params: Promise<{ id: string; locale: string }>;
-}
-
+type Props = { params: Promise<{ id: string; locale: string }> };
+export const revalidate = 3600;
 export async function generateStaticParams() {
-  const slugs = await getAllActivitySlugs();
-  return slugs.map((id) => ({ id }));
+  return (await getAllActivitySlugs()).map((id) => ({ id }));
 }
-
-export async function generateMetadata({ params }: ActivityPageProps): Promise<Metadata> {
-  const { id, locale: routeLocale } = await params;
-  const locale = setRouteLocale(routeLocale);
-  const activity = await getActivityBySlug(id);
-  if (!activity) {
-    const t = await getTranslations({ locale, namespace: 'activities' });
-    return { title: t('notFound'), robots: { index: false } };
-  }
-
-  return pageMetadata(locale, `/activities/${encodeURIComponent(activity.slug)}`, {
-    title: activity.title,
-    description: activity.description,
-    image: activity.poster?.src,
+export async function generateMetadata({ params }: Props) {
+  const { id, locale: raw } = await params,
+    locale = setRouteLocale(raw);
+  const e = await getActivityBySlug(id, locale);
+  if (!e) notFound();
+  return pageMetadata(locale, eventPath(e.slug), {
+    title: e.title,
+    description: e.description,
+    image: e.poster?.src,
   });
 }
 
-export default async function ActivityPage({ params }: ActivityPageProps) {
-  const { id, locale: routeLocale } = await params;
-  const locale = setRouteLocale(routeLocale);
-  const activity = await getActivityBySlug(id);
-  if (!activity) notFound();
-
-  const notices = await getActivityAnnouncements(activity.slug);
-
-  if (activity.slug === 'jiyouying-vi') {
-    const { default: JiyouyingVi } = await import('@/components/jiyouying-vi/JiyouyingVi');
-    return <JiyouyingVi activity={activity} locale={locale} notices={notices} />;
-  }
-
-  const [t, summaries] = await Promise.all([
+export default async function ActivityPage({ params }: Props) {
+  const { id, locale: raw } = await params,
+    locale = setRouteLocale(raw),
+    t = editorial[locale];
+  const e = await getActivityBySlug(id, locale);
+  if (!e) notFound();
+  const [notices, all, a] = await Promise.all([
+    getActivityAnnouncements(e.slug, locale),
+    getActivitySummaries(locale),
     getTranslations({ locale, namespace: 'activities' }),
-    getActivitySummaries(),
   ]);
-
-  const currentIndex = summaries.findIndex(item => item.slug === activity.slug);
-  const newerActivity = currentIndex > 0 ? summaries[currentIndex - 1] : null;
-  const olderActivity = currentIndex >= 0 && currentIndex < summaries.length - 1 ? summaries[currentIndex + 1] : null;
-
+  const facts = getEventFacts(e.slug, locale),
+    path = eventPath(e.slug),
+    href = (p: string) => getPathname({ locale, href: p });
+  const date = e.date,
+    url = siteUrl(locale, path);
+  const address = facts.address;
+  const postal = address && {
+    '@type': 'PostalAddress',
+    streetAddress: address.streetAddress,
+    addressLocality: address.addressLocality,
+    addressCountry: address.addressCountry,
+  };
+  const location = facts.venue && {
+    '@type': 'Place',
+    name: facts.venue,
+    address: address?.kind === 'venue' ? postal : undefined,
+    containedInPlace:
+      address?.kind === 'campus'
+        ? { '@type': 'Place', name: address.placeName, address: postal }
+        : undefined,
+  };
+  const titleParts = e.title.match(/^(.+?)\s*([|｜])\s*(.+)$/);
+  const schema = (
+    <>
+      <Breadcrumbs
+        locale={locale}
+        trail={[
+          [t.archive, '/activities'],
+          [e.title, path],
+        ]}
+      />
+      <JsonLd
+        data={{
+          '@type': 'Event',
+          '@id': siteUrl('zh', path) + '#event',
+          url,
+          name: e.title,
+          description: e.description,
+          startDate: date,
+          endDate: facts.endDate,
+          doorTime: facts.doorTime,
+          ...(facts.previousStartDate && {
+            eventStatus: 'https://schema.org/EventRescheduled',
+            previousStartDate: facts.previousStartDate,
+          }),
+          image: e.poster ? new URL(e.poster.src, SITE_URL).href : undefined,
+          location: location || undefined,
+          organizer: facts.organizers?.map((name) => ({ '@type': 'Organization', name })),
+        }}
+      />
+    </>
+  );
+  const members = getSchools(locale).filter((s) => facts.memberIds.includes(s.id));
+  const editions = facts.seriesId
+    ? all.filter(
+        (other) =>
+          other.slug !== e.slug && getEventFacts(other.slug, locale).seriesId === facts.seriesId,
+      )
+    : [];
+  const related = (
+    <>
+      {members.length > 0 && (
+        <section className="split-section">
+          <h2>{t.relatedClubs}</h2>
+          <div className="link-line">
+            {members.map((s) => (
+              <a key={s.id} href={href('/schools/' + s.id)}>
+                {s.name}
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+      {editions.length > 0 && (
+        <section className="home-section">
+          <div className="section-heading">
+            <h2>{t.series}</h2>
+          </div>
+          <EventRows events={editions} locale={locale} />
+        </section>
+      )}
+    </>
+  );
+  if (e.slug === 'jiyouying-vi') {
+    const { default: Special } = await import('@/components/jiyouying-vi/JiyouyingVi');
+    return (
+      <SitePage locale={locale} path={path}>
+        {schema}
+        <Special activity={e} locale={locale} notices={notices} />
+        <div className="wrap special-relations">{related}</div>
+      </SitePage>
+    );
+  }
+  const i = all.findIndex((x) => x.slug === e.slug);
+  const hasHour = date.includes('T'),
+    clock = new Intl.DateTimeFormat(locale, {
+      timeZone: ACTIVITY_TIME_ZONE,
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    });
+  const upcoming = dayKey(parseActivityDate(date)) >= dayKey(new Date());
+  // Section numbers are stable across languages, including when headings contain different scripts.
+  const contents: { id: string; title: string }[] = [];
+  const article =
+    facts.participation?.href === '#visit'
+      ? e.contentHtml.replace('<ul>', '<ul id="visit">')
+      : e.contentHtml;
+  const html = article.replace(
+    /<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi,
+    (whole, attr: string, title: string) => {
+      const existing = attr.match(/\bid="([^"]+)"/)?.[1];
+      const sectionId = existing ?? 'section-' + (contents.length + 1);
+      contents.push({ id: sectionId, title: title.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&') });
+      return existing ? whole : '<h2 id="' + sectionId + '"' + attr + '>' + title + '</h2>';
+    },
+  );
   return (
-    <div className="activity-detail container mx-auto px-4 py-6 sm:py-10">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-5 sm:mb-7">
-          <Link
-            href="/activities"
-            className="inline-flex items-center text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-brand-red dark:hover:text-red-400 transition-colors"
-          >
-            {t('backToList')}
-          </Link>
-        </div>
-
-        <div className="activity-detail-layout grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          <div className="lg:col-span-5">
-            <div className="sticky top-24">
-              {activity.poster ? (
-                <PosterViewer
-                  poster={activity.poster}
-                  alt={activity.title}
-                  sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 767px) 608px, (max-width: 1023px) 736px, (max-width: 1279px) 400px, 467px"
-                  viewOriginalLabel={t('viewOriginalPoster')}
-                  openOriginalLabel={t('openOriginal')}
-                  closeLabel={t('close')}
-                />
+    <SitePage locale={locale} path={path}>
+      <article className="wrap inner-page record">
+        {schema}
+        <a className="backlink" href={href('/activities')}>
+          {t.archive}
+        </a>
+        <header className="record-head">
+          <div>
+            <p className="record-kicker">{e.category?.label}</p>
+            <h1 lang={e.contentLocale}>
+              {titleParts ? (
+                <>
+                  {titleParts[1]}
+                  <span className="visually-hidden"> {titleParts[2]} </span>
+                  <span className="record-subtitle">{titleParts[3]}</span>
+                </>
               ) : (
-                <div className="w-full aspect-video rounded-xl border border-gray-200 dark:border-gray-700 bg-gradient-to-br from-brand-red/20 to-brand-blue/20 flex items-center justify-center p-6 text-center">
-                  <span lang="zh" className="text-2xl font-bold text-gray-500 dark:text-gray-400">{activity.title}</span>
-                </div>
+                e.title
+              )}
+            </h1>
+            {locale !== 'zh' && (
+              <a className="original-link" href={getPathname({ locale: 'zh', href: path })}>
+                {t.original} · <span lang="zh">{e.originalTitle}</span>
+              </a>
+            )}
+            <dl className="facts">
+              <dt>{t.when}</dt>
+              <dd>
+                <time dateTime={date}>
+                  {formatActivityDate(date, locale)}
+                  {hasHour && ' · ' + clock.format(parseActivityDate(date))}
+                </time>
+                {facts.endDate && (
+                  <>
+                    {' '}
+                    –{' '}
+                    <time dateTime={facts.endDate}>
+                      {dayKey(parseActivityDate(facts.endDate)) !==
+                        dayKey(parseActivityDate(date)) &&
+                        formatActivityDate(facts.endDate, locale) + ' '}
+                      {facts.endDate.includes('T') &&
+                        clock.format(parseActivityDate(facts.endDate))}
+                    </time>
+                  </>
+                )}
+                {hasHour && <small> ({t.dateZone})</small>}
+              </dd>
+              {facts.doorTime && (
+                <>
+                  <dt>{t.doors}</dt>
+                  <dd>
+                    <time dateTime={facts.doorTime}>
+                      {clock.format(parseActivityDate(facts.doorTime))}
+                    </time>
+                  </dd>
+                </>
+              )}
+              {facts.venue && (
+                <>
+                  <dt>{t.venue}</dt>
+                  <dd>{facts.venue}</dd>
+                </>
+              )}
+              {address && (
+                <>
+                  <dt>{address.kind === 'campus' ? t.campusAddress : t.streetAddress}</dt>
+                  <dd>
+                    <a className="under" href={address.source}>
+                      {address.streetAddress}
+                    </a>
+                  </dd>
+                </>
+              )}
+              {facts.organizers?.length && (
+                <>
+                  <dt>{t.organizer}</dt>
+                  <dd>{facts.organizers.join(' · ')}</dd>
+                </>
+              )}
+            </dl>
+            {facts.note && <p className="fact-note">{facts.note}</p>}
+            <div className="link-line event-actions">
+              {upcoming && facts.participation && (
+                <a href={facts.participation.href} className="ink-button">
+                  {facts.participation.label}
+                </a>
+              )}
+              {notices.length > 0 && (
+                <a className="under" href={'#' + announcementSectionId}>
+                  {a('announcementsCount', { count: notices.length })}
+                </a>
               )}
             </div>
           </div>
-
-          <div className="activity-detail-copy lg:col-span-7">
-            <header className="activity-detail-meta pb-6 mb-7 border-b border-gray-200/80 dark:border-gray-700/80">
-              <div className="activity-detail-heading flex flex-wrap items-start gap-3 mb-3.5">
-                <h1 lang="zh" className="activity-detail-title flex-1 text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white tracking-tight break-words hyphens-auto" style={{ wordBreak: 'break-word' }}>
-                  {activity.title}
-                </h1>
-                {activity.category ? (
-                  <span lang="zh" className="inline-flex items-center px-3.5 h-7 bg-brand-red/10 dark:bg-red-900/35 text-brand-red dark:text-red-300 border border-brand-red/20 dark:border-red-400/25 rounded-full text-xs sm:text-sm font-semibold flex-shrink-0 mt-1">
-                    {activity.category}
-                  </span>
-                ) : null}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-600 dark:text-gray-400">
-                <time dateTime={activity.date} className="inline-flex items-center gap-1.5 tabular-nums font-medium">
-                  <svg aria-hidden="true" className="h-4 w-4 text-gray-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                  {formatActivityDate(activity.date, locale)}
-                </time>
-                {notices.length ? (
-                  <a
-                    href={'#' + announcementSectionId}
-                    className="inline-flex items-center gap-1 text-brand-red dark:text-red-400 font-medium hover:underline underline-offset-4"
-                  >
-                    {t('announcementsCount', { count: notices.length })}
-                  </a>
-                ) : null}
-              </div>
-            </header>
-
+          {e.poster && (
+            <figure className="record-poster">
+              <PosterViewer
+                poster={e.poster}
+                preview={
+                  e.poster.src.startsWith('/')
+                    ? '/prints/' + encodeURIComponent(e.slug) + '-display.webp'
+                    : undefined
+                }
+                alt={e.title}
+                viewOriginalLabel={a('viewOriginalPoster')}
+                openOriginalLabel={a('openOriginal')}
+                closeLabel={a('close')}
+              />
+            </figure>
+          )}
+        </header>
+        <div className="article-layout">
+          <div className="article-index">
+            <h2>{t.eventEntry}</h2>
+            <nav aria-label={t.navigate}>
+              {contents.map((c) => (
+                <a key={c.id} href={'#' + c.id} lang={e.contentLocale}>
+                  {c.title}
+                </a>
+              ))}
+              {notices.length > 0 && <a href={'#' + announcementSectionId}>{t.notices}</a>}
+              {editions.length > 0 && <a href="#related">{t.series}</a>}
+            </nav>
+          </div>
+          <div>
             <div
-              lang="zh"
-              className="prose prose-base sm:prose-lg max-w-none dark:prose-invert prose-headings:tracking-tight prose-a:text-brand-red dark:prose-a:text-red-400 prose-a:underline-offset-4 prose-img:rounded-lg prose-img:border prose-img:border-gray-200/80 dark:prose-img:border-gray-700/80"
-              dangerouslySetInnerHTML={{ __html: activity.contentHtml }}
+              className="reading"
+              lang={e.contentLocale}
+              dangerouslySetInnerHTML={{ __html: html }}
             />
-
-            <ActivityAnnouncements notices={notices} locale={locale} title={t('announcements')} />
-
-            {(newerActivity || olderActivity) ? (
-              <nav aria-label={t('pageTitle')} className="mt-10 pt-6 border-t border-gray-200/80 dark:border-gray-700/80 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {newerActivity ? (
-                  <Link
-                    href={`/activities/${encodeURIComponent(newerActivity.slug)}`}
-                    prefetch={false}
-                    className="group flex flex-col justify-between p-4 rounded-xl border border-gray-200/80 dark:border-gray-700/80 bg-gray-50/60 dark:bg-gray-800/50 hover:border-brand-red/40 dark:hover:border-red-400/40 transition-colors"
-                  >
-                    <span className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">← {t('previousActivity')}</span>
-                    <span lang="zh" className="text-sm font-semibold text-gray-900 dark:text-gray-100 group-hover:text-brand-red dark:group-hover:text-red-400 line-clamp-1">
-                      {newerActivity.title}
-                    </span>
-                  </Link>
-                ) : <div className="hidden sm:block" />}
-                {olderActivity ? (
-                  <Link
-                    href={`/activities/${encodeURIComponent(olderActivity.slug)}`}
-                    prefetch={false}
-                    className="group flex flex-col justify-between p-4 rounded-xl border border-gray-200/80 dark:border-gray-700/80 bg-gray-50/60 dark:bg-gray-800/50 hover:border-brand-red/40 dark:hover:border-red-400/40 transition-colors sm:text-right"
-                  >
-                    <span className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{t('nextActivity')} →</span>
-                    <span lang="zh" className="text-sm font-semibold text-gray-900 dark:text-gray-100 group-hover:text-brand-red dark:group-hover:text-red-400 line-clamp-1">
-                      {olderActivity.title}
-                    </span>
-                  </Link>
-                ) : null}
-              </nav>
-            ) : null}
+            <ActivityAnnouncements
+              notices={notices}
+              locale={locale}
+              title={t.notices}
+              slug={e.slug}
+            />
           </div>
         </div>
-      </div>
-    </div>
+        <div id="related">{related}</div>
+        <nav className="record-links" aria-label={t.archive}>
+          {[all[i - 1], all[i + 1]].map((event, index) => {
+            return (
+              event && (
+                <a key={event.slug} href={href(eventPath(event.slug))}>
+                  <span>{index === 0 ? a('previousActivity') : a('nextActivity')}</span>
+                  <strong lang={event.contentLocale}>{event.title}</strong>
+                </a>
+              )
+            );
+          })}
+        </nav>
+      </article>
+    </SitePage>
   );
 }

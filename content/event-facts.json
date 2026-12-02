@@ -1,0 +1,1265 @@
+{
+  "series": {
+    "jiyouying": {
+      "zh": "东方济悠樱",
+      "en": "Touhou Jiyouying",
+      "ja": "東方済悠桜"
+    },
+    "lingang": {
+      "zh": "湖光幻想祭",
+      "en": "Lake of Illusions Festival",
+      "ja": "湖光幻想祭"
+    },
+    "guanghuayu": {
+      "zh": "东方光华语",
+      "en": "Touhou Guanghuayu",
+      "ja": "東方光華語"
+    },
+    "mingzhuyan": {
+      "zh": "东方明珠宴",
+      "en": "Touhou Mingzhuyan",
+      "ja": "東方明珠宴"
+    },
+    "nantang": {
+      "zh": "东方南堂界遇",
+      "en": "Touhou Nantang Jieyu",
+      "ja": "東方南堂界遇"
+    },
+    "songjiang": {
+      "zh": "松江东方高校联合例会",
+      "en": "Songjiang Universities’ Joint Touhou Gathering",
+      "ja": "松江の大学合同東方例会"
+    },
+    "caiyoushu": {
+      "zh": "东方彩幽树",
+      "en": "Touhou Caiyoushu",
+      "ja": "東方彩幽樹"
+    },
+    "hongqilu": {
+      "zh": "東方虹柒錄",
+      "en": "Touhou Hongqilu",
+      "ja": "東方虹柒録"
+    },
+    "ecust-party": {
+      "zh": "华理 Touhou Party",
+      "en": "ECUST Touhou Party",
+      "ja": "華東理工大学 Touhou Party"
+    }
+  },
+  "addresses": {
+    "tongji-siping": {
+      "kind": "campus",
+      "placeName": {
+        "zh": "同济大学四平路校区",
+        "en": "Tongji University, Siping Road Campus",
+        "ja": "同済大学四平路キャンパス"
+      },
+      "streetAddress": {
+        "zh": "杨浦区四平路1239号",
+        "en": "1239 Siping Road, Yangpu District",
+        "ja": "楊浦区四平路1239号"
+      },
+      "source": "https://xxgk.tongji.edu.cn/index.php?classid=3083&newsid=6836&t=show"
+    },
+    "sjtu-minhang": {
+      "kind": "campus",
+      "placeName": {
+        "zh": "上海交通大学闵行校区",
+        "en": "Shanghai Jiao Tong University, Minhang Campus",
+        "ja": "上海交通大学閔行キャンパス"
+      },
+      "streetAddress": {
+        "zh": "闵行区东川路800号",
+        "en": "800 Dongchuan Road, Minhang District",
+        "ja": "閔行区東川路800号"
+      },
+      "source": "https://gk.sjtu.edu.cn/Data/List/bxdd"
+    },
+    "shmtu-lingang": {
+      "kind": "campus",
+      "placeName": {
+        "zh": "上海海事大学临港校区",
+        "en": "Shanghai Maritime University, Lingang Campus",
+        "ja": "上海海事大学臨港キャンパス"
+      },
+      "streetAddress": {
+        "zh": "浦东新区海港大道1550号",
+        "en": "1550 Haigang Avenue, Pudong New Area",
+        "ja": "浦東新区海港大道1550号"
+      },
+      "source": "https://www.shmtu.edu.cn/12186/list.htm"
+    },
+    "cafa-shanghai": {
+      "kind": "campus",
+      "placeName": {
+        "zh": "中央美术学院上海校区",
+        "en": "Central Academy of Fine Arts, Shanghai Campus",
+        "ja": "中央美術学院上海キャンパス"
+      },
+      "streetAddress": {
+        "zh": "浦东新区环湖南二路1099号",
+        "en": "1099 Huanhu South 2nd Road, Pudong New Area",
+        "ja": "浦東新区環湖南二路1099号"
+      },
+      "source": "https://www.cafa.edu.cn/st/2024/80232753.htm"
+    },
+    "fudan-fenglin": {
+      "kind": "campus",
+      "placeName": {
+        "zh": "复旦大学枫林校区",
+        "en": "Fudan University, Fenglin Campus",
+        "ja": "復旦大学楓林キャンパス"
+      },
+      "streetAddress": {
+        "zh": "徐汇区医学院路138号",
+        "en": "138 Yixueyuan Road, Xuhui District",
+        "ja": "徐匯区医学院路138号"
+      },
+      "source": "https://news.fudan.edu.cn/2026/1009/c1247a150578/page.htm"
+    },
+    "fudan-handan": {
+      "kind": "campus",
+      "placeName": {
+        "zh": "复旦大学邯郸校区",
+        "en": "Fudan University, Handan Campus",
+        "ja": "復旦大学邯鄲キャンパス"
+      },
+      "streetAddress": {
+        "zh": "杨浦区邯郸路220号",
+        "en": "220 Handan Road, Yangpu District",
+        "ja": "楊浦区邯鄲路220号"
+      },
+      "source": "https://news.fudan.edu.cn/2026/1009/c1247a150578/page.htm"
+    },
+    "dhu-songjiang": {
+      "kind": "campus",
+      "placeName": {
+        "zh": "东华大学松江校区",
+        "en": "Donghua University, Songjiang Campus",
+        "ja": "東華大学松江キャンパス"
+      },
+      "streetAddress": {
+        "zh": "松江区人民北路2999号",
+        "en": "2999 North Renmin Road, Songjiang District",
+        "ja": "松江区人民北路2999号"
+      },
+      "source": "https://web.dhu.edu.cn/zzb/lxfs/list.htm"
+    },
+    "ecust-fengxian": {
+      "kind": "campus",
+      "placeName": {
+        "zh": "华东理工大学奉贤校区",
+        "en": "East China University of Science and Technology, Fengxian Campus",
+        "ja": "華東理工大学奉賢キャンパス"
+      },
+      "streetAddress": {
+        "zh": "奉贤区海思路999号",
+        "en": "999 Haisi Road, Fengxian District",
+        "ja": "奉賢区海思路999号"
+      },
+      "source": "https://fxgwh.ecust.edu.cn/xqgk/list.htm"
+    },
+    "shou-lingang": {
+      "kind": "campus",
+      "placeName": {
+        "zh": "上海海洋大学临港校区",
+        "en": "Shanghai Ocean University, Lingang Campus",
+        "ja": "上海海洋大学臨港キャンパス"
+      },
+      "streetAddress": {
+        "zh": "浦东新区沪城环路999号",
+        "en": "999 Hucheng Ring Road, Pudong New Area",
+        "ja": "浦東新区滬城環路999号"
+      },
+      "source": "https://zsjy.shou.edu.cn/13863/"
+    },
+    "sufe-student-center": {
+      "kind": "venue",
+      "placeName": {
+        "zh": "上海财经大学大学生活动中心",
+        "en": "Student Activity Center, Shanghai University of Finance and Economics",
+        "ja": "上海財経大学学生活動センター"
+      },
+      "streetAddress": {
+        "zh": "杨浦区武东路100号",
+        "en": "100 Wudong Road, Yangpu District",
+        "ja": "楊浦区武東路100号"
+      },
+      "source": "https://gongkai.sufe.edu.cn/50/a0/c226a20640/page.htm"
+    },
+    "renaissance-pudong": {
+      "kind": "venue",
+      "placeName": {
+        "zh": "上海淳大万丽酒店",
+        "en": "Renaissance Shanghai Pudong Hotel",
+        "ja": "ルネッサンス上海浦東ホテル"
+      },
+      "streetAddress": {
+        "zh": "浦东新区迎春路719号",
+        "en": "719 Yingchun Road, Pudong New Area",
+        "ja": "浦東新区迎春路719号"
+      },
+      "source": "https://www.marriott.com/en-us/hotels/sharn-renaissance-shanghai-pudong-hotel/overview/"
+    },
+    "gucun-park": {
+      "kind": "venue",
+      "placeName": {
+        "zh": "顾村公园",
+        "en": "Gucun Park",
+        "ja": "顧村公園"
+      },
+      "streetAddress": {
+        "zh": "宝山区沪太路4788号",
+        "en": "4788 Hutai Road, Baoshan District",
+        "ja": "宝山区滬太路4788号"
+      },
+      "source": "https://www.shanghai.gov.cn/nw17239/20260716/c04c1f61b7c14ee6ab7607cf1d97fae7.html"
+    },
+    "suhe-one": {
+      "kind": "venue",
+      "placeName": {
+        "zh": "苏河一号",
+        "en": "Suhe No. 1",
+        "ja": "蘇河一号"
+      },
+      "streetAddress": {
+        "zh": "静安区恒丰路638号",
+        "en": "638 Hengfeng Road, Jing’an District",
+        "ja": "静安区恒豊路638号"
+      },
+      "source": "https://www.jingan.gov.cn/govxxgk/JF1/2024-03-04/f9350730-4a38-4148-a47f-7208fa9f0978.html?type=2"
+    },
+    "jinshanzui-hotel": {
+      "kind": "venue",
+      "placeName": {
+        "zh": "金山嘴渔村酒店",
+        "en": "Jinshanzui Fishing Village Hotel",
+        "ja": "金山嘴漁村ホテル"
+      },
+      "streetAddress": {
+        "zh": "金山区亭卫南路88弄1号",
+        "en": "1, Lane 88, Tingwei South Road, Jinshan District",
+        "ja": "金山区亭衛南路88弄1号"
+      },
+      "source": "https://www.shanghai.gov.cn/feqyqjzc/20230420/15f00c5c5781454bb800be888d53ae9b.html"
+    },
+    "fudan-science-park-tower": {
+      "kind": "venue",
+      "placeName": {
+        "zh": "复旦科技园大厦",
+        "en": "Fudan Science Park Tower",
+        "ja": "復旦科技園ビル"
+      },
+      "streetAddress": {
+        "zh": "杨浦区国泰路11号",
+        "en": "11 Guotai Road, Yangpu District",
+        "ja": "楊浦区国泰路11号"
+      },
+      "source": "https://www.ssme.sh.gov.cn/public/product%21serviceDetail.do?productId=2c91c28c6df2ead8016e008a44f6175e"
+    },
+    "fudan-science-park-annex": {
+      "kind": "venue",
+      "placeName": {
+        "zh": "复旦科技园副楼",
+        "en": "Fudan Science Park Annex",
+        "ja": "復旦科技園別館"
+      },
+      "streetAddress": {
+        "zh": "杨浦区国泰路11号",
+        "en": "11 Guotai Road, Yangpu District",
+        "ja": "楊浦区国泰路11号"
+      },
+      "source": "https://www.fudanusp.com/news/726.html"
+    },
+    "saiweina": {
+      "kind": "venue",
+      "placeName": {
+        "zh": "赛维娜西餐厅",
+        "en": "Saiweina Western Restaurant",
+        "ja": "賽維娜西餐庁"
+      },
+      "streetAddress": {
+        "zh": "松江区龙腾路58弄11号",
+        "en": "11, Lane 58, Longteng Road, Songjiang District",
+        "ja": "松江区竜騰路58弄11号"
+      },
+      "source": "https://www.trip.com/restaurant/china/shanghai/detail/restaurant-122676815/"
+    },
+    "yi-space": {
+      "kind": "venue",
+      "placeName": {
+        "zh": "艺空间文化中心",
+        "en": "Yi Space Cultural Center",
+        "ja": "芸空間文化センター"
+      },
+      "streetAddress": {
+        "zh": "徐汇区桂平路471号10号楼",
+        "en": "Building 10, 471 Guiping Road, Xuhui District",
+        "ja": "徐匯区桂平路471号10号棟"
+      },
+      "source": "/content/activity-announcements/东序佳荟幻录01/fffa12aa06de952cf9.webp"
+    }
+  },
+  "events": {
+    "jiyouying-vi": {
+      "seriesId": "jiyouying",
+      "memberIds": [
+        "tongji"
+      ],
+      "venue": {
+        "zh": "同济大学四平路校区南楼 101 大教室",
+        "en": "South Building, Room 101, Tongji University Siping Road Campus",
+        "ja": "同済大学四平路キャンパス 南楼101大教室"
+      },
+      "organizers": [
+        {
+          "zh": "同济大学万有引力社 · 东方同好会",
+          "en": "Touhou Club, Tongji University Gravitation Society",
+          "ja": "同済大学万有引力社・東方同好会"
+        }
+      ],
+      "note": {
+        "zh": "初版海报上的文远楼 106 已在终宣中改为南楼 101。",
+        "en": "The final notice moved the event from Wenyuan Building 106, printed on the first poster, to South Building 101.",
+        "ja": "初版ポスターの文遠楼106から、最終告知で南楼101に変更されました。"
+      },
+      "sources": [
+        "article",
+        "poster",
+        "2026-11-25T11:41:59+08:00"
+      ],
+      "summary": {
+        "zh": "同济「济悠樱」第六回以《心绮楼》为题，留下舞台节目单、海报、明信片、徽章和电子纪念票。",
+        "en": "Tongji’s sixth Jiyouying takes its theme from Hopeless Masquerade. Its programme, poster, postcard, badge and digital souvenir ticket are preserved here.",
+        "ja": "同済大学「済悠桜」第6回のテーマは『東方心綺楼』。当日の演目、ポスター、ポストカード、缶バッジ、電子記念チケットを収録。"
+      },
+      "addressId": "tongji-siping"
+    },
+    "lingang-th03": {
+      "seriesId": "lingang",
+      "memberIds": [
+        "shmtu"
+      ],
+      "venue": {
+        "zh": "上海海事大学北广场二楼多元共育坊",
+        "en": "Collaborative Learning Workshop (多元共育坊), North Square, 2/F, Shanghai Maritime University",
+        "ja": "上海海事大学 北広場2階・多元共育坊"
+      },
+      "doorTime": "2026-12-05T12:30+08:00",
+      "participation": {
+        "href": "#visit",
+        "label": {
+          "zh": "入校预约与到场路线",
+          "en": "Campus entry and directions",
+          "ja": "入構予約・会場への行き方"
+        }
+      },
+      "sources": [
+        "article",
+        "2026-12-02T15:27:07+08:00"
+      ],
+      "summary": {
+        "zh": "第三届湖光幻想祭在上海海事大学设主舞台，二宣收录入校预约说明、五号门步行路线、路程比拼及 STG 接力时间表。",
+        "en": "The third Lingang gathering brings its stage to Shanghai Maritime University. Find the campus entry instructions, route from Gate 5 and programme for the travel challenge and shooting-game relay.",
+        "ja": "第3回「湖光幻想祭」の会場は上海海事大学。入構予約、5号門からの道順、旅程コンテストやSTGリレーの進行表を掲載。"
+      },
+      "addressId": "shmtu-lingang"
+    },
+    "live-东方光华语-01": {
+      "seriesId": "guanghuayu",
+      "memberIds": [
+        "fudan"
+      ],
+      "venue": {
+        "zh": "复旦大学枫林校区学生活动中心多功能厅",
+        "en": "Multipurpose Hall, Student Activity Center, Fudan University Fenglin Campus",
+        "ja": "復旦大学楓林キャンパス 学生活動センター多目的ホール"
+      },
+      "organizers": [
+        {
+          "zh": "复旦大学沸点漫画社",
+          "en": "Fudan University Boiling Point Manga Club",
+          "ja": "復旦大学沸点漫画社"
+        },
+        {
+          "zh": "沸点漫画社枫林分社",
+          "en": "Boiling Point Manga Club, Fenglin branch",
+          "ja": "沸点漫画社楓林分会"
+        }
+      ],
+      "sources": [
+        "article",
+        "poster"
+      ],
+      "summary": {
+        "zh": "复旦沸点漫画社与枫林分社在枫林校区合办首届东方光华语。页面保存了演出海报和节目单。",
+        "en": "The Boiling Point Manga Club and its Fenglin branch brought the first Guanghuayu live show to Fudan’s Fenglin Campus. The original poster and running order survive.",
+        "ja": "復旦大学の沸点漫画社と楓林分会が同大学楓林キャンパスで開いた初回の東方光華語。公演ポスターと演目表を収録。"
+      },
+      "addressId": "fudan-fenglin"
+    },
+    "live-东方光华语-03": {
+      "seriesId": "guanghuayu",
+      "memberIds": [
+        "fudan"
+      ],
+      "venue": {
+        "zh": "复旦大学本部学生超市二楼多功能厅",
+        "en": "Multipurpose Hall above the student supermarket, Fudan University main campus",
+        "ja": "復旦大学本部 学生スーパー2階多目的ホール"
+      },
+      "sources": [
+        "article",
+        "poster"
+      ],
+      "summary": {
+        "zh": "第三届东方光华语在复旦本部学生超市楼上设舞台，节目单和校外观众的预约提醒保存于此。",
+        "en": "The third Guanghuayu staged a show above the student supermarket on Fudan’s main campus. Its programme and entry notices document the occasion.",
+        "ja": "復旦大学本部の学生スーパー2階で開かれた第3回東方光華語。演目表と学外参加者への入構案内を収録。"
+      },
+      "addressId": "fudan-handan"
+    },
+    "live-东方光华语-04": {
+      "seriesId": "guanghuayu",
+      "memberIds": [
+        "fudan"
+      ],
+      "venue": {
+        "zh": "复旦科技园大厦一楼，杨浦区国泰路 11 号",
+        "en": "Fudan Science Park Building, 1/F, 11 Guotai Road, Yangpu",
+        "ja": "復旦科技園大厦1階（楊浦区国泰路11号）"
+      },
+      "endDate": "2026-06-14T17:00+08:00",
+      "sources": [
+        "article"
+      ],
+      "summary": {
+        "zh": "第四届东方光华语是一场观众投票选出「东方歌王」的同人歌会。演出地点设在复旦科技园，游客报名分两轮。",
+        "en": "At the fourth Guanghuayu, the audience voted for its favourite Touhou vocal performances. The original notice records two rounds of registration for this off-campus show.",
+        "ja": "第4回東方光華語では東方アレンジの歌い手が集まり、観客投票で「東方歌王」を選出。学外会場の案内と2段階の参加受付を収録。"
+      },
+      "addressId": "fudan-science-park-tower"
+    },
+    "live-东方光华语-05": {
+      "seriesId": "guanghuayu",
+      "memberIds": [
+        "fudan"
+      ],
+      "venue": {
+        "zh": "复旦大学邯郸校区",
+        "en": "Fudan University Handan Campus",
+        "ja": "復旦大学邯鄲キャンパス"
+      },
+      "previousStartDate": "2026-10-25",
+      "sources": [
+        "article",
+        "2026-10-16T13:11:59+08:00",
+        "2026-10-22T11:51:41+08:00",
+        "2026-11-05T10:42:32+08:00"
+      ],
+      "summary": {
+        "zh": "第五届东方光华语征集独唱、重唱和器乐节目。历次节目征集与延期公告记录了歌会最终定于 11 月 8 日的过程。",
+        "en": "Fudan’s fifth Guanghuayu called for solo and ensemble performances. The programme calls and postponement notices trace the changing dates before the November 8 event.",
+        "ja": "復旦大学の第5回東方光華語は独唱・重唱・器楽などの出演者を募集。募集開始から延期を経て11月8日の開催に至る告知を収録。"
+      },
+      "addressId": "fudan-handan"
+    },
+    "live-東方光華語-02": {
+      "seriesId": "guanghuayu",
+      "memberIds": [
+        "fudan"
+      ],
+      "venue": {
+        "zh": "复旦大学邯郸校区叶耀珍楼二楼多功能厅",
+        "en": "Multipurpose Hall, 2/F, Ye Yaozhen Building, Fudan University Handan Campus",
+        "ja": "復旦大学邯鄲キャンパス 葉耀珍楼2階多目的ホール"
+      },
+      "endDate": "2025-03-15T18:00+08:00",
+      "sources": [
+        "article",
+        "poster",
+        "2025-03-13T18:30:44+08:00"
+      ],
+      "summary": {
+        "zh": "第二届东方光华语在复旦大学叶耀珍楼举行，与上财「东方彩幽树」联发了一宣。档案保留演出节目单和当时的入校提醒。",
+        "en": "Fudan’s second Guanghuayu shared its first announcement with SUFE’s Caiyoushu gathering. The concert programme and campus entry notice are preserved alongside it.",
+        "ja": "復旦大学で開かれた第2回東方光華語。上海財経大学「東方彩幽樹」との合同告知、公演の演目表、当時の入構案内を収録。"
+      },
+      "addressId": "fudan-handan"
+    },
+    "mingzhuyan-2026": {
+      "seriesId": "mingzhuyan",
+      "venue": {
+        "zh": "复旦科技园副楼，杨浦区国泰路 11 号",
+        "en": "Fudan Science Park Annex, 11 Guotai Road, Yangpu",
+        "ja": "復旦科技園別棟（楊浦区国泰路11号）"
+      },
+      "endDate": "2026-10-31T18:00+08:00",
+      "previousStartDate": "2026-10-17T09:00+08:00",
+      "sources": [
+        "article",
+        "2026-10-11T20:54:53+08:00",
+        "2026-10-13T11:58:42+08:00"
+      ],
+      "summary": {
+        "zh": "第三届上海高校东方联合 ONLY 在复旦科技园副楼举行。档案收录两层会场图、参展社团、改期公告及原票务资料。",
+        "en": "The third Mingzhuyan convention filled two floors of the Fudan Science Park Annex. Explore the floor plans, circle list, rescheduling notice and original ticket information.",
+        "ja": "上海の大学合同東方オンリー第3回。復旦科技園別棟のフロア図、参加サークルの一覧、日程変更の告知、当時のチケット案内を収録。"
+      },
+      "addressId": "fudan-science-park-annex"
+    },
+    "nantang-hanami-01": {
+      "memberIds": [
+        "sjtu"
+      ],
+      "venue": {
+        "zh": "顾村公园",
+        "en": "Gucun Park",
+        "ja": "顧村公園"
+      },
+      "sources": [
+        "article",
+        "2026-03-19T11:31:28+08:00"
+      ],
+      "summary": {
+        "zh": "上海交大东方同好相约顾村公园，自由结伴赏樱、拍照，携带桌游和 Fumo 野游。",
+        "en": "Shanghai Jiao Tong University fans planned an informal cherry-blossom outing at Gucun Park, bringing board games, snacks and Fumo plushies.",
+        "ja": "上海交通大学の東方ファンが顧村公園で企画したお花見。ボードゲームやおやつ、ふもふもを持ち寄り、自由に集まって散策する会。"
+      },
+      "addressId": "gucun-park"
+    },
+    "上海松江东方高校联合例会东方华星祭": {
+      "seriesId": "songjiang",
+      "memberIds": [
+        "dhu",
+        "sues-engineering",
+        "suibe",
+        "ecupl",
+        "shupl",
+        "sisu"
+      ],
+      "venue": {
+        "zh": "东华大学松江校区兰笋厅",
+        "en": "Lansun Hall, Donghua University Songjiang Campus",
+        "ja": "東華大学松江キャンパス 蘭筍ホール"
+      },
+      "startDate": "2025-10-19T12:40+08:00",
+      "endDate": "2025-10-19T17:30+08:00",
+      "doorTime": "2025-10-19T12:30+08:00",
+      "organizers": [
+        {
+          "zh": "东华大学东方同好会",
+          "en": "Touhou club at Donghua University",
+          "ja": "東華大学の東方同好会"
+        },
+        {
+          "zh": "上海工程技术大学东方同好会",
+          "en": "Touhou club at Shanghai University of Engineering Science",
+          "ja": "上海工程技術大学の東方同好会"
+        },
+        {
+          "zh": "上海对外经贸大学东方同好会",
+          "en": "Touhou club at Shanghai University of International Business and Economics",
+          "ja": "上海対外経貿大学の東方同好会"
+        },
+        {
+          "zh": "华东政法大学东方同好会",
+          "en": "Touhou club at East China University of Political Science and Law",
+          "ja": "華東政法大学の東方同好会"
+        },
+        {
+          "zh": "上海政法学院东方同好会",
+          "en": "Touhou club at Shanghai University of Political Science and Law",
+          "ja": "上海政法学院の東方同好会"
+        },
+        {
+          "zh": "上海外国语大学东方同好会",
+          "en": "Touhou club at Shanghai International Studies University",
+          "ja": "上海外国語大学の東方同好会"
+        }
+      ],
+      "sources": [
+        "article",
+        "2025-10-14T11:02:14+08:00"
+      ],
+      "summary": {
+        "zh": "松江六校的东方同好会在东华大学兰笋厅合办东方华星祭。终宣收录集章、互动游戏、STG 接力和自由舞台的日程。",
+        "en": "Six Songjiang university clubs brought Huaxing Festival to Donghua’s Lansun Hall. The final programme lists a stamp rally, audience games, a shooting-game relay and an open stage.",
+        "ja": "松江地区の6大学による合同例会。東華大学の蘭筍ホールを会場に、スタンプラリー、観客参加ゲーム、STGリレー、オープンステージを企画。"
+      },
+      "addressId": "dhu-songjiang"
+    },
+    "上海高校东方only东方明珠宴": {
+      "seriesId": "mingzhuyan",
+      "venue": {
+        "zh": "苏河一号，静安区恒丰路 638 号",
+        "en": "Suhe No. 1, 638 Hengfeng Road, Jing’an",
+        "ja": "蘇河一号（静安区恒豊路638号）"
+      },
+      "endDate": "2024-09-21T17:00+08:00",
+      "organizers": [
+        {
+          "zh": "上海高校东方联合同好会",
+          "en": "Shanghai Collegiate Touhou Alliance",
+          "ja": "上海高校東方連合同好会"
+        }
+      ],
+      "sources": [
+        "article",
+        "poster",
+        "2024-09-01T18:32:25+08:00"
+      ],
+      "summary": {
+        "zh": "上海高校东方联合同好会在苏河一号举办东方明珠宴。首届档案保留开票、物料和活动导览的宣传记录。",
+        "en": "Shanghai’s collegiate Touhou community held the first Mingzhuyan convention at Suhe No. 1. The surviving publicity covers tickets, merchandise and the visitor guide.",
+        "ja": "上海の大学東方同好会が蘇河一号で開催した初回の東方明珠宴。チケット発売、グッズ、参加者向けガイドについての告知を収録。"
+      },
+      "addressId": "suhe-one"
+    },
+    "上财东方例会01东方彩幽树-": {
+      "seriesId": "caiyoushu",
+      "memberIds": [
+        "shufe"
+      ],
+      "venue": {
+        "zh": "上海财经大学武东路校区大学生活动中心",
+        "en": "Student Activity Center, Shanghai University of Finance and Economics, Wudong Road Campus",
+        "ja": "上海財経大学武東路キャンパス 大学生活動センター"
+      },
+      "startDate": "2025-03-08",
+      "note": {
+        "zh": "正文和海报记为 A301；2 月 17 日的二宣记为 A308。",
+        "en": "The article and poster list A301. The February 17 notice lists A308.",
+        "ja": "本文とポスターにはA301、2月17日の第2弾告知にはA308と記されています。"
+      },
+      "sources": [
+        "article",
+        "poster",
+        "2025-02-05T15:00:18+08:00",
+        "2025-02-17T21:57:04+08:00"
+      ],
+      "summary": {
+        "zh": "上财东方例会首届「东方彩幽树」以依神姐妹的金融故事开场，与复旦「东方光华语」联发一宣。",
+        "en": "SUFE introduced its first Caiyoushu gathering with a fantasy financial crisis starring the Yorigami sisters. The initial announcement was shared with Fudan’s Guanghuayu.",
+        "ja": "上海財経大学「東方彩幽樹」の初回。依神姉妹を巻き込む金融騒動を描いた告知文と、復旦大学「東方光華語」との合同告知を収録。"
+      },
+      "addressId": "sufe-student-center"
+    },
+    "上财东方例会15-东方彩幽树": {
+      "seriesId": "caiyoushu",
+      "memberIds": [
+        "shufe"
+      ],
+      "venue": {
+        "zh": "上海财经大学武东路校区大学生活动中心 A301",
+        "en": "Room A301, Student Activity Center, Shanghai University of Finance and Economics, Wudong Road Campus",
+        "ja": "上海財経大学武東路キャンパス 大学生活動センターA301"
+      },
+      "endDate": "2025-05-24T18:00+08:00",
+      "sources": [
+        "article",
+        "poster",
+        "2025-05-19T20:52:53+08:00"
+      ],
+      "summary": {
+        "zh": "东方彩幽树 1.5 在上海财经大学武东路校区举行，宣传文以射命丸文的财经报道讲述幻想乡花卉市场的暴跌。",
+        "en": "At its 1.5 gathering, SUFE’s Caiyoushu imagined a crash in Gensokyo’s flower market. The event announcement reports the story in the voice of Aya Shameimaru.",
+        "ja": "上海財経大学の東方彩幽樹1.5。幻想郷の花相場の暴落を射命丸文の経済報道に見立てた開催告知を収録。"
+      },
+      "addressId": "sufe-student-center",
+      "note": {
+        "zh": "原海报印有国定路777号。活动记录将会场记为武东路校区大学生活动中心A301，校方公布该楼地址为武东路100号。",
+        "en": "The poster gives 777 Guoding Road. The event record names Room A301 of the Wudong Road campus Student Activity Center, which the university places at 100 Wudong Road.",
+        "ja": "ポスターには国定路777号とあります。活動記録の会場は武東路キャンパス学生活動センターA301で、大学による同館の所在地は武東路100号です。"
+      }
+    },
+    "东序佳荟幻录01": {
+      "memberIds": [
+        "fudan",
+        "sjtu",
+        "ecust",
+        "shnu",
+        "sit",
+        "sbs"
+      ],
+      "venue": {
+        "zh": "艺空间文化中心三楼，徐汇区桂平路 471 号",
+        "en": "Yi Space Cultural Center, 3/F, 471 Guiping Road, Xuhui",
+        "ja": "芸空間文化センター3階（徐匯区桂平路471号）"
+      },
+      "startDate": "2026-04-11T10:30+08:00",
+      "endDate": "2026-04-11T18:00+08:00",
+      "doorTime": "2026-04-11T10:30+08:00",
+      "sources": [
+        "article",
+        "2026-04-10T19:54:51+08:00"
+      ],
+      "summary": {
+        "zh": "徐汇六校同好在艺空间文化中心合办首届东序佳荟幻录。终宣附舞台流程和会场图，记录了自由舞台、STG 接力与非想天则比赛。",
+        "en": "Six university communities met at Yi Space Cultural Center. The final notice maps the hall and sets out the open stage, shooting-game relay and Hisoutensoku tournament.",
+        "ja": "徐匯区の6大学が芸空間文化センターで開いた合同例会。会場図と進行表を収録し、自由舞台、STGリレー、非想天則大会を紹介。"
+      },
+      "addressId": "yi-space"
+    },
+    "东方南堂界遇": {
+      "seriesId": "nantang",
+      "memberIds": [
+        "sjtu"
+      ],
+      "venue": {
+        "zh": "上海交通大学闵行校区第二餐饮大楼西餐厅",
+        "en": "Western restaurant, Second Dining Building, Shanghai Jiao Tong University Minhang Campus",
+        "ja": "上海交通大学閔行キャンパス 第2食堂棟・西洋料理レストラン"
+      },
+      "endDate": "2020-12-06T23:00+08:00",
+      "sources": [
+        "article",
+        "poster"
+      ],
+      "summary": {
+        "zh": "上海交通大学首届东方主题例会在闵行校区第二餐饮大楼西餐厅举行，海报记录了这场冬夜聚会的地点和时刻。",
+        "en": "The first Nantang Jieyu gathered Shanghai Jiao Tong University’s Touhou fans at a campus restaurant. The illustrated poster records the venue and the hours of the winter evening event.",
+        "ja": "上海交通大学の第1回東方例会。閔行キャンパスの食堂棟で開かれた冬の夜の集いを、日時と会場入りのポスターが伝える。"
+      },
+      "addressId": "sjtu-minhang"
+    },
+    "东方彩幽树175": {
+      "seriesId": "caiyoushu",
+      "memberIds": [
+        "shufe"
+      ],
+      "venue": {
+        "zh": "上海财经大学武东路校区大学生活动中心 A301",
+        "en": "Room A301, Student Activity Center, Shanghai University of Finance and Economics, Wudong Road Campus",
+        "ja": "上海財経大学武東路キャンパス 大学生活動センターA301"
+      },
+      "endDate": "2025-11-08T17:30+08:00",
+      "sources": [
+        "article"
+      ],
+      "summary": {
+        "zh": "上财例会「东方彩幽树」1.75 回到武东路校区，筹备项目包括知识问答、非想天则、STG 接力及自由舞台。",
+        "en": "Caiyoushu 1.75 returned to SUFE’s Wudong Road Campus with a quiz, Hisoutensoku matches, a shooting-game relay and an open stage.",
+        "ja": "上海財経大学の東方彩幽樹1.75。武東路キャンパスを会場に、クイズ、非想天則、STGリレー、自由舞台を企画。"
+      },
+      "addressId": "sufe-student-center"
+    },
+    "东方济悠樱": {
+      "seriesId": "jiyouying",
+      "memberIds": [
+        "tongji"
+      ],
+      "venue": {
+        "zh": "同济大学四平路校区西南九育人中心",
+        "en": "Southwest No. 9 Education Center, Tongji University Siping Road Campus",
+        "ja": "同済大学四平路キャンパス 西南九育人センター"
+      },
+      "endDate": "2023-12-17T20:00+08:00",
+      "sources": [
+        "article",
+        "poster"
+      ],
+      "summary": {
+        "zh": "「济悠樱」与「济又赢」谐音。首届同济例会的邀请文道出了名字的来历，约同好在四平路校区的冬夜相聚。",
+        "en": "Tongji’s first gathering took its name from a pun on “Tongji wins again.” The original invitation explains the joke and calls fans to a winter evening at Siping Road Campus.",
+        "ja": "「済悠桜」は中国語で「同済がまた勝った」に掛けた名前。同済大学の初回例会の案内文が、その由来と四平路キャンパスでの冬の集いを伝える。"
+      },
+      "addressId": "tongji-siping"
+    },
+    "东方雪华祭": {
+      "seriesId": "songjiang",
+      "memberIds": [
+        "dhu",
+        "sues-engineering",
+        "suibe",
+        "ecupl",
+        "shupl",
+        "sisu"
+      ],
+      "venue": {
+        "zh": "赛维娜西餐厅，广富林街道龙腾路 58 弄 11 号",
+        "en": "Saiweina Western Restaurant, No. 11, Lane 58 Longteng Road, Guangfulin",
+        "ja": "賽維娜西餐庁（広富林街道龍騰路58弄11号）"
+      },
+      "organizers": [
+        {
+          "zh": "东华大学东方同好会",
+          "en": "Touhou club at Donghua University",
+          "ja": "東華大学の東方同好会"
+        },
+        {
+          "zh": "上海工程技术大学东方同好会",
+          "en": "Touhou club at Shanghai University of Engineering Science",
+          "ja": "上海工程技術大学の東方同好会"
+        },
+        {
+          "zh": "上海对外经贸大学东方同好会",
+          "en": "Touhou club at Shanghai University of International Business and Economics",
+          "ja": "上海対外経貿大学の東方同好会"
+        },
+        {
+          "zh": "华东政法大学东方同好会",
+          "en": "Touhou club at East China University of Political Science and Law",
+          "ja": "華東政法大学の東方同好会"
+        },
+        {
+          "zh": "上海政法学院东方同好会",
+          "en": "Touhou club at Shanghai University of Political Science and Law",
+          "ja": "上海政法学院の東方同好会"
+        },
+        {
+          "zh": "上海外国语大学东方同好会",
+          "en": "Touhou club at Shanghai International Studies University",
+          "ja": "上海外国語大学の東方同好会"
+        }
+      ],
+      "participation": {
+        "href": "#section-1",
+        "label": {
+          "zh": "活动信息与游客群",
+          "en": "Event details and visitor group",
+          "ja": "開催情報・参加者向けQQグループ"
+        }
+      },
+      "sources": [
+        "article",
+        "2026-11-28T19:01:06+08:00"
+      ],
+      "summary": {
+        "zh": "松江六校再度合办东方例会。首轮公告介绍赛维娜西餐厅会场、各校无料、集章和游客互动。",
+        "en": "Six Songjiang clubs reunite for their second gathering at Saiweina Western Restaurant, with university-made giveaways, stamp collecting and games for visitors.",
+        "ja": "松江地区6大学の第2回合同東方例会。賽維娜西餐庁を会場に、各校の無料配布物、スタンプ集め、参加者向けゲームを予定。"
+      },
+      "addressId": "saiweina"
+    },
+    "临港东方例会01湖光幻想祭": {
+      "seriesId": "lingang",
+      "venue": {
+        "zh": "中央美术学院 A01 教室，浦东新区环湖南二路 1099 号",
+        "en": "Room A01, Central Academy of Fine Arts, 1099 Huanhu South 2nd Road, Pudong",
+        "ja": "中央美術学院 A01教室（浦東新区環湖南二路1099号）"
+      },
+      "startDate": "2025-05-10T13:00+08:00",
+      "endDate": "2025-05-10T17:00+08:00",
+      "sources": [
+        "article",
+        "poster",
+        "2025-05-03T23:50:38+08:00"
+      ],
+      "summary": {
+        "zh": "首届湖光幻想祭在滴水湖畔、中央美术学院 A01 教室举办。活动免票，原公告保留游客登记和前往会场的说明。",
+        "en": "The first Lingang gathering took place near Dishui Lake in Room A01 at the Central Academy of Fine Arts. The organisers announced free admission and published visitor registration details.",
+        "ja": "滴水湖近くの中央美術学院A01教室で開かれた初回の湖光幻想祭。入場無料の告知と参加者登録の案内を収録。"
+      },
+      "addressId": "cafa-shanghai"
+    },
+    "华理-touhouparty01理想诗映花東": {
+      "seriesId": "ecust-party",
+      "memberIds": [
+        "ecust"
+      ],
+      "venue": {
+        "zh": "华东理工大学奉贤校区大学生活动中心 215",
+        "en": "Student Activity Center, Room 215, East China University of Science and Technology Fengxian Campus",
+        "ja": "華東理工大学奉賢キャンパス 大学生活動センター215"
+      },
+      "startDate": "2025-11-15T13:00+08:00",
+      "endDate": "2025-11-15T17:30+08:00",
+      "sources": [
+        "poster",
+        "2025-11-05T20:24:28+08:00",
+        "2025-10-11T10:34:27+08:00"
+      ],
+      "summary": {
+        "zh": "华理 Touhou Party 首回以科学与魔法为引子，在奉贤校区大学生活动中心举行。二宣给出了改期后的时段和会场。",
+        "en": "The first ECUST Touhou Party, Create Colorful Bloom, brought science and magic together at the Fengxian Campus Student Activity Center. The second notice records the revised programme hours.",
+        "ja": "華東理工大学 Touhou Party 第1回「理想詩映花東」。科学と魔法を重ねた告知文と、日程変更後の開催時間・会場案内を収録。"
+      },
+      "addressId": "ecust-fengxian"
+    },
+    "华理-touhouparty02-虹彩月梨时": {
+      "seriesId": "ecust-party",
+      "memberIds": [
+        "ecust"
+      ],
+      "venue": {
+        "zh": "华东理工大学奉贤校区 E107",
+        "en": "Room E107, East China University of Science and Technology Fengxian Campus",
+        "ja": "華東理工大学奉賢キャンパス E107"
+      },
+      "organizers": [
+        {
+          "zh": "华理东方",
+          "en": "ECUST Touhou",
+          "ja": "華理東方"
+        },
+        {
+          "zh": "异度漫协",
+          "en": "Yidu Manga Association",
+          "ja": "異度漫協"
+        }
+      ],
+      "sources": [
+        "article",
+        "2026-11-09T17:29:10+08:00",
+        "2026-11-11T20:43:11+08:00"
+      ],
+      "summary": {
+        "zh": "华理东方与异度漫协在奉贤校区合办第二回。宣传故事从魔理沙在图书馆取走一本「炼金手册」展开。",
+        "en": "ECUST Touhou and the Yidu Manga Association organised the second party on the Fengxian Campus. Its invitation opens with Marisa making off with an alchemy manual from the library.",
+        "ja": "華理東方と異度漫協による第2回。図書館から錬金術の手引書を持ち出す魔理沙を描いた告知文と、奉賢キャンパスの会場案内を収録。"
+      },
+      "addressId": "ecust-fengxian"
+    },
+    "曹路三月精": {
+      "memberIds": [
+        "sandau",
+        "lixin"
+      ],
+      "venue": {
+        "zh": "上海淳大万丽酒店五楼",
+        "en": "Renaissance Shanghai Pudong Hotel, 5/F",
+        "ja": "上海淳大万麗酒店5階"
+      },
+      "startDate": "2026-03-28",
+      "sources": [
+        "article",
+        "poster",
+        "2026-03-03T13:25:19+08:00"
+      ],
+      "summary": {
+        "zh": "上海杉达学院、上海第二工业大学、上海立信会计金融学院的同好在浦东合办例会。海报以三妖精和三所学校呼应。",
+        "en": "Fans at Shanghai Sanda University, Shanghai Polytechnic University and Shanghai Lixin University of Accounting and Finance organised this Pudong gathering. Its poster pairs the three schools with Touhou’s three fairies.",
+        "ja": "上海杉達学院、上海第二工業大学、上海立信会計金融学院のファンによる浦東での合同例会。3校を三妖精と重ねたポスターを収録。"
+      },
+      "addressId": "renaissance-pudong"
+    },
+    "東方虹柒錄-上海电子信息上海城建上海中侨上海立达東方联合例会": {
+      "seriesId": "hongqilu",
+      "memberIds": [
+        "joint-colleges",
+        "shzq"
+      ],
+      "venue": {
+        "zh": "金山嘴渔村酒店四楼锦江厅，亭卫南路 88 弄 1 号",
+        "en": "Jinjiang Hall, 4/F, Jinshanzui Fishing Village Hotel, No. 1, Lane 88 Tingwei South Road",
+        "ja": "金山嘴漁村酒店4階 錦江ホール（亭衛南路88弄1号）"
+      },
+      "startDate": "2025-06-21",
+      "sources": [
+        "article",
+        "poster",
+        "2025-06-28T12:12:53+08:00"
+      ],
+      "summary": {
+        "zh": "电子信息、城建、中侨、立达四校的东方同好会在金山组织首届東方虹柒錄。海报与公告记录了金山嘴渔村会场和交通路线。",
+        "en": "Four Touhou clubs from Shanghai’s Electronics, Urban Construction, Zhongqiao and Lida colleges organised the first Hongqilu in Jinshan. The poster and notices preserve the venue and travel directions.",
+        "ja": "上海電子信息・上海城建・上海中僑・上海立達の4校が金山区で開いた初回の東方虹柒録。ポスターと告知に会場や交通案内が残る。"
+      },
+      "addressId": "jinshanzui-hotel"
+    },
+    "東方虹柒錄02-枫梅之行": {
+      "seriesId": "hongqilu",
+      "memberIds": [
+        "joint-colleges",
+        "shzq"
+      ],
+      "venue": {
+        "zh": "金山嘴渔村酒店二楼，亭卫南路 88 弄 1 号",
+        "en": "2/F, Jinshanzui Fishing Village Hotel, No. 1, Lane 88 Tingwei South Road",
+        "ja": "金山嘴漁村酒店2階（亭衛南路88弄1号）"
+      },
+      "sources": [
+        "article",
+        "poster",
+        "2026-04-01T12:50:45+08:00"
+      ],
+      "summary": {
+        "zh": "四校联合例会再会金山。主办方借鉴「东方南堂界遇 IV」的做法制作了视觉小说，二宣同时收录游戏画面、流程和交通图。",
+        "en": "The four clubs returned to Jinshan with a visual novel inspired by Nantang Jieyu IV. The second announcement includes game artwork, the programme and route maps.",
+        "ja": "4校の東方同好会が再び金山区へ。東方南堂界遇IVに着想を得たノベルゲームを制作し、第2弾告知にゲーム画面、進行表、交通図を掲載。"
+      },
+      "addressId": "jinshanzui-hotel"
+    },
+    "民俗幻想乡上海海关学院东方例会": {
+      "memberIds": [
+        "shcc"
+      ],
+      "startDate": "2025-06-01",
+      "sources": [
+        "article",
+        "poster"
+      ],
+      "summary": {
+        "zh": "上海海关学院 2024–2025 学年第二学期的东方例会。现存海报以蓝色线描画出戴帽的少女和校园建筑。",
+        "en": "Shanghai Customs College’s Touhou gathering for the spring semester of 2025 is documented by a blue line-art poster showing a girl in a peaked cap and a campus building.",
+        "ja": "上海海関学院の2024–2025学年第2学期の東方例会。制帽をかぶった少女と学内の建物を青い線で描いたポスターが残る。"
+      }
+    },
+    "海域东方祭": {
+      "memberIds": [
+        "shou",
+        "shmtu"
+      ],
+      "venue": {
+        "zh": "上海海洋大学临港校区大学生活动中心 227 教室",
+        "en": "Student Activity Center, Room 227, Shanghai Ocean University Lingang Campus",
+        "ja": "上海海洋大学臨港キャンパス 大学生活動センター227教室"
+      },
+      "endDate": "2024-11-24T17:00+08:00",
+      "sources": [
+        "article",
+        "poster"
+      ],
+      "summary": {
+        "zh": "上海海洋大学临港校区的海域东方祭将知识问答、你画我猜和辩论列入节目。海报保留上海海事与上海海洋两校标识。",
+        "en": "The programme at Shanghai Ocean University’s Lingang Campus included a Touhou quiz, a drawing game and a debate. The poster carries both the Maritime and Ocean university emblems.",
+        "ja": "上海海洋大学臨港キャンパスの海域東方祭。クイズ、お絵描き当てゲーム、討論などを企画。ポスターには上海海事大学と上海海洋大学の両校のマークを掲載。"
+      },
+      "addressId": "shou-lingang"
+    },
+    "第三届东方南堂界遇": {
+      "seriesId": "nantang",
+      "memberIds": [
+        "sjtu"
+      ],
+      "venue": {
+        "zh": "上海交通大学闵行校区东中院 4-201",
+        "en": "Room 4-201, East Middle Teaching Complex, Shanghai Jiao Tong University Minhang Campus",
+        "ja": "上海交通大学閔行キャンパス 東中院4-201"
+      },
+      "startDate": "2024-12-08T14:00+08:00",
+      "endDate": "2024-12-08T18:00+08:00",
+      "sources": [
+        "article",
+        "poster"
+      ],
+      "summary": {
+        "zh": "上海交大第三届南堂界遇在闵行校区举行。海报记下东中院 4-201 的教室号，以及下午两点到六点的场次。",
+        "en": "The third Nantang Jieyu met in Room 4-201 of Shanghai Jiao Tong University’s East Middle teaching complex. The surviving poster gives the venue and the 14:00–18:00 programme time.",
+        "ja": "上海交通大学の第3回東方南堂界遇。閔行キャンパス東中院4-201での開催と、14時から18時までの時間帯をポスターが記す。"
+      },
+      "addressId": "sjtu-minhang"
+    },
+    "第三届同济大学东方例会": {
+      "seriesId": "jiyouying",
+      "memberIds": [
+        "tongji"
+      ],
+      "venue": {
+        "zh": "同济大学四平路校区北楼 101 教室",
+        "en": "North Building, Room 101, Tongji University Siping Road Campus",
+        "ja": "同済大学四平路キャンパス 北楼101教室"
+      },
+      "sources": [
+        "article",
+        "poster",
+        "2025-05-08T16:39:14+08:00"
+      ],
+      "summary": {
+        "zh": "第三届同济东方例会在四平路校区北楼 101 举行，设 STG 挑战、舞台表演与同人交流。",
+        "en": "Tongji’s third Touhou gathering combined a shooting-game challenge, stage performances and fan exchanges in the North Building on its Siping Road Campus.",
+        "ja": "同済大学の第3回東方例会。四平路キャンパス北楼101で、STGチャレンジ、ステージ公演、同人交流を企画。"
+      },
+      "addressId": "tongji-siping"
+    },
+    "第二届东方南堂界遇": {
+      "seriesId": "nantang",
+      "memberIds": [
+        "sjtu"
+      ],
+      "venue": {
+        "zh": "上海交通大学闵行校区第二餐饮大楼西餐厅",
+        "en": "Western restaurant, Second Dining Building, Shanghai Jiao Tong University Minhang Campus",
+        "ja": "上海交通大学閔行キャンパス 第2食堂棟・西洋料理レストラン"
+      },
+      "startDate": "2023-11-26T20:00+08:00",
+      "endDate": "2023-11-26T22:00+08:00",
+      "sources": [
+        "article"
+      ],
+      "summary": {
+        "zh": "上海交大同好在疫情后重启主题例会，第二届南堂界遇于闵行校区第二餐饮大楼西餐厅相聚。",
+        "en": "Shanghai Jiao Tong University fans revived their gathering after pandemic restrictions lifted. The second Nantang Jieyu returned to the Western restaurant in the Second Dining Building.",
+        "ja": "上海交通大学のファンがコロナ禍を経て例会を再開。第2回東方南堂界遇は閔行キャンパス第2食堂棟のレストランで開催。"
+      },
+      "addressId": "sjtu-minhang"
+    },
+    "第二届东方明珠宴": {
+      "seriesId": "mingzhuyan",
+      "venue": {
+        "zh": "静安区苏河一号 27 楼",
+        "en": "Suhe No. 1, 27/F, Jing’an",
+        "ja": "静安区 蘇河一号27階"
+      },
+      "endDate": "2025-09-20T17:00+08:00",
+      "sources": [
+        "article",
+        "2025-09-11T16:55:50+08:00",
+        "poster"
+      ],
+      "summary": {
+        "zh": "第二届上海高校东方联合 ONLY 在静安区苏河一号举行，保留活动宣传、当时票价、购票截止与现场余票的逐次公告。",
+        "en": "The second Mingzhuyan returned to Suhe No. 1 in Jing’an. Its announcements document the convention publicity, original ticket price, sales deadline and tickets available on the day.",
+        "ja": "上海の大学合同東方オンリー第2回。静安区の蘇河一号を会場に、開催告知から当時のチケット価格、販売終了、当日券の案内までを収録。"
+      },
+      "addressId": "suhe-one"
+    },
+    "第二届临港例会-湖光幻想祭": {
+      "seriesId": "lingang",
+      "memberIds": [
+        "shmtu",
+        "shiep",
+        "sues",
+        "shou",
+        "gench"
+      ],
+      "venue": {
+        "zh": "上海海事大学临港校区学生服务中心 204A、204B",
+        "en": "Rooms 204A and 204B, Student Service Center, Shanghai Maritime University Lingang Campus",
+        "ja": "上海海事大学臨港キャンパス 学生サービスセンター204A・204B"
+      },
+      "startDate": "2025-11-22",
+      "sources": [
+        "article",
+        "2025-11-06T18:53:56+08:00",
+        "poster"
+      ],
+      "summary": {
+        "zh": "第二届临港湖光幻想祭在上海海事大学学生服务中心举办。公告保留校外游客入校登记、到场路线和活动后的反馈。",
+        "en": "The second Lingang gathering took place at Shanghai Maritime University’s Student Service Center. Its notices document campus registration, arrival directions and the post-event feedback request.",
+        "ja": "第2回臨港「湖光幻想祭」は上海海事大学の学生サービスセンターで開催。学外参加者の入構登録、会場への道順、終了後のアンケート案内を収録。"
+      },
+      "addressId": "shmtu-lingang"
+    },
+    "第二届同济大学东方例会东方济悠樱": {
+      "seriesId": "jiyouying",
+      "memberIds": [
+        "tongji"
+      ],
+      "venue": {
+        "zh": "同济大学北楼 315 教室，四平路 1239 号",
+        "en": "North Building, Room 315, Tongji University, 1239 Siping Road",
+        "ja": "同済大学 北楼315教室（四平路1239号）"
+      },
+      "endDate": "2024-11-24T17:05+08:00",
+      "sources": [
+        "article",
+        "poster",
+        "2024-11-18T16:55:38+08:00"
+      ],
+      "summary": {
+        "zh": "第二届济悠樱与北京交通大学「东方天虹园」联动，邀请京沪两地的东方爱好者同台竞技。",
+        "en": "Tongji’s second Jiyouying teamed up with Beijing Jiaotong University’s Touhou Tianhongyuan, putting fans from Beijing and Shanghai on the same stage.",
+        "ja": "同済大学の第2回済悠桜は、北京交通大学の東方天虹園と連動。北京と上海の東方ファンが同じステージで競う企画を告知した。"
+      },
+      "addressId": "tongji-siping"
+    },
+    "第五届东方南堂界遇": {
+      "seriesId": "nantang",
+      "memberIds": [
+        "sjtu"
+      ],
+      "venue": {
+        "zh": "上海交通大学闵行校区子衿街博雅厅",
+        "en": "Boya Hall, Zijin Street, Shanghai Jiao Tong University Minhang Campus",
+        "ja": "上海交通大学閔行キャンパス 子衿街・博雅ホール"
+      },
+      "participation": {
+        "href": "https://8-217-95-53.sslip.io/",
+        "label": {
+          "zh": "活动报名站",
+          "en": "Event registration",
+          "ja": "参加登録サイト"
+        }
+      },
+      "sources": [
+        "article",
+        "2026-11-29T14:54:33+08:00"
+      ],
+      "summary": {
+        "zh": "上海交大南堂界遇 V 以失序的四季为题，推出阵营任务、思源湖钓鱼、STG Bingo、歌牌和现场演奏。",
+        "en": "Hidden SJTU in Four Seasons pairs online faction quests and Siyuan Lake fishing with STG Bingo, music karuta and live performances at Shanghai Jiao Tong University.",
+        "ja": "四季の異変を題材にした上海交通大学の東方南堂界遇V。陣営別の任務や思源湖での釣り、STGビンゴ、音楽かるた、生演奏を企画。"
+      },
+      "addressId": "sjtu-minhang"
+    },
+    "第五届同济大学东方例会-东方济悠樱05": {
+      "seriesId": "jiyouying",
+      "memberIds": [
+        "tongji"
+      ],
+      "venue": {
+        "zh": "同济大学四平路校区南楼 101 大教室",
+        "en": "South Building, Room 101, Tongji University Siping Road Campus",
+        "ja": "同済大学四平路キャンパス 南楼101大教室"
+      },
+      "previousStartDate": "2026-05-16",
+      "organizers": [
+        {
+          "zh": "同济大学万有引力社 · 东方同好会",
+          "en": "Touhou Club, Tongji University Gravitation Society",
+          "ja": "同済大学万有引力社・東方同好会"
+        }
+      ],
+      "sources": [
+        "article",
+        "2026-04-17T14:11:29+08:00",
+        "2026-05-12T12:56:15+08:00",
+        "2026-05-24T17:18:31+08:00",
+        "2026-05-27T15:05:53+08:00"
+      ],
+      "summary": {
+        "zh": "校园里的第五届济悠樱安排了器乐、STG 接力、非想天则和 Fumo 赛车。公告保留延期经过、最新会场和节目表。",
+        "en": "Tongji’s fifth Jiyouying programmed live instruments, a shooting-game relay, Hisoutensoku and Fumo racing. The notices record the postponement, revised venue and programme.",
+        "ja": "同済大学の第5回済悠桜は、器楽演奏、STGリレー、非想天則、ふもふもレースを企画。延期から新会場の決定、演目発表までの告知を収録。"
+      },
+      "addressId": "tongji-siping"
+    },
+    "第四届东方南堂界遇": {
+      "seriesId": "nantang",
+      "memberIds": [
+        "sjtu"
+      ],
+      "venue": {
+        "zh": "上海交通大学闵行校区子衿街博雅厅",
+        "en": "Boya Hall, Zijin Street, Shanghai Jiao Tong University Minhang Campus",
+        "ja": "上海交通大学閔行キャンパス 子衿街・博雅ホール"
+      },
+      "startDate": "2025-12-07",
+      "sources": [
+        "article",
+        "poster",
+        "2025-11-18T13:36:21+08:00",
+        "2025-12-07T13:46:54+08:00"
+      ],
+      "summary": {
+        "zh": "第四届上海交大东方主题例会在闵行校区博雅厅举行，历次公告收录问答征题、舞台招募和开场通知。",
+        "en": "The fourth Nantang Jieyu met in Boya Hall on Shanghai Jiao Tong University’s Minhang Campus. Follow the calls for quiz questions and stage participants through to the opening notice.",
+        "ja": "上海交通大学の第4回東方例会。閔行キャンパスの博雅ホールを会場に、クイズの問題募集、舞台参加者の募集から開演のお知らせまでを収録。"
+      },
+      "addressId": "sjtu-minhang"
+    },
+    "第四届同济大学东方例会-东方济悠樱04": {
+      "seriesId": "jiyouying",
+      "memberIds": [
+        "tongji"
+      ],
+      "venue": {
+        "zh": "同济大学四平路校区文远楼 106",
+        "en": "Wenyuan Building, Room 106, Tongji University Siping Road Campus",
+        "ja": "同済大学四平路キャンパス 文遠楼106"
+      },
+      "sources": [
+        "article",
+        "2025-11-23T20:30:35+08:00"
+      ],
+      "summary": {
+        "zh": "第四届济悠樱在同济文远楼开场。档案保存游客统计、节目征集、参会须知和活动当天的入场指南。",
+        "en": "Tongji’s fourth Jiyouying took place in the Wenyuan Building. Its archive includes the call for performers, visitor guidance and entry instructions from the day of the gathering.",
+        "ja": "同済大学文遠楼で開かれた第4回済悠桜。来場者登録、出演者募集、参加にあたっての案内、当日の入場方法を収録。"
+      },
+      "addressId": "tongji-siping"
+    }
+  }
+}

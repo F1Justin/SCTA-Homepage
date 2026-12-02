@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import { ACTIVITY_TIME_ZONE, parseActivityDate } from '@/i18n/activity-date';
+import { getPathname, Link } from '@/i18n/navigation';
+import { getEventFacts } from '@/lib/event-facts';
+import { editorial } from '@/i18n/editorial';
 import type { Locale } from '@/i18n/routing';
 import type { Activity } from '@/types/content';
 import type { ActivityAnnouncement } from '@/lib/activity-announcements';
@@ -11,27 +14,29 @@ import styles from './jiyouying-vi.module.css';
 const assets = '/content/activities/jiyouying-vi';
 const ticketSite = 'https://ticket.f1justin.com';
 
-const program: ReadonlyArray<readonly [name: string, detail?: string]> = [
-  ['入场'],
-  ['乐器演奏', '管乐合奏'],
-  ['开场白'],
-  ['知识答题'],
-  ['互动抽奖'],
-  ['演唱', '「scream out!」'],
-  ['STG 接力'],
-  ['吉他弹唱', '「染红的恋之花」'],
-  ['DJ 表演', '曲目串烧'],
-  ['FTG 比赛', '非想天则团体赛'],
-  ['音游表演', '弹幕神乐与 Muse Dash 展示（各两首）'],
-  ['大合照'],
-  ['Fumo 赛车'],
-  ['互动抽奖'],
-  ['演唱', '「マジカル・ワード」「Dreaming」'],
-  ['自由舞台与散场'],
-];
+const program = [
+  ['doors'],
+  ['instruments', 'winds'],
+  ['opening'],
+  ['quiz'],
+  ['raffle'],
+  ['vocals', 'scream'],
+  ['stg'],
+  ['guitar', 'loveSong'],
+  ['dj', 'medley'],
+  ['ftg', 'hisoutensoku'],
+  ['rhythm', 'rhythmGames'],
+  ['photo'],
+  ['racing'],
+  ['raffle'],
+  ['vocals', 'songs'],
+  ['openStage'],
+] as const;
 
 export default async function JiyouyingVi({
-  activity, locale, notices,
+  activity,
+  locale,
+  notices,
 }: {
   activity: Activity;
   locale: Locale;
@@ -41,7 +46,18 @@ export default async function JiyouyingVi({
     getTranslations({ locale, namespace: 'jiyouyingVi' }),
     getTranslations({ locale, namespace: 'activities' }),
   ]);
+  const { address } = getEventFacts(activity.slug, locale);
   const viewerLabels = { openOriginal: t('openOriginal'), close: t('close') };
+  const start = parseActivityDate(activity.date);
+  const startTime = Number.isNaN(start.getTime()) ? null : (
+    <time dateTime={activity.date}>
+      {new Intl.DateTimeFormat(locale, {
+        timeZone: ACTIVITY_TIME_ZONE,
+        dateStyle: 'long',
+        timeStyle: /\d{2}:\d{2}/.test(activity.date) ? 'short' : undefined,
+      }).format(start)}
+    </time>
+  );
   const sections = [
     ['story', t('story')],
     ['program', t('program')],
@@ -52,31 +68,65 @@ export default async function JiyouyingVi({
 
   return (
     <article className={styles.page}>
-      <header className={styles.stage} lang="zh">
+      <header className={styles.stage}>
         <picture className={styles.stageArt}>
           <source media="(max-width: 700px)" srcSet={assets + '/stage-small.webp'} />
-          <Image src={assets + '/stage.webp'} alt="" width={1920} height={1104} loading="eager" fetchPriority="high" unoptimized />
+          <Image
+            src={assets + '/stage.webp'}
+            alt=""
+            width={1920}
+            height={1104}
+            loading="eager"
+            fetchPriority="high"
+            unoptimized
+          />
         </picture>
         <div className={styles.stageCopy}>
-          <p className={styles.edition}>同济大学第六届东方例会</p>
-          <h1>
-            <Image src={assets + '/wordmark.png'} alt={activity.title} width={1101} height={162} loading="eager" unoptimized />
+          <p className={styles.edition}>{t('edition')}</p>
+          <h1 className={styles.eventTitle}>
+            {locale === 'zh' ? (
+              <>
+                <span className="visually-hidden">{activity.title}</span>
+                <Image
+                  src={assets + '/wordmark.png'}
+                  alt=""
+                  width={1101}
+                  height={162}
+                  loading="eager"
+                  unoptimized
+                />
+              </>
+            ) : (
+              activity.title
+            )}
           </h1>
-          <p className={styles.quote}>喜怒哀惧爱恶欲，<br />谁持彩练当空舞？</p>
+          <p className={styles.quote}>
+            {t('verse1')}
+            <br />
+            {t('verse2')}
+          </p>
           <div className={styles.event}>
-            <time dateTime={activity.date}>2026.11.28 <span>13:00</span></time>
-            <p>同济大学四平路校区 · 南楼 101 大教室</p>
+            {startTime}
+            <p>{t('venue')}</p>
           </div>
           <div className={styles.stageQuickLinks} lang={locale}>
-            <a href="#program" className={styles.stagePrimaryLink}>{t('jumpProgram')}</a>
-            <a href="#tickets" className={styles.stageSecondaryLink}>{t('jumpTickets')}</a>
+            <a href="#program" className={styles.stagePrimaryLink}>
+              {t('jumpProgram')}
+            </a>
+            <a href="#tickets" className={styles.stageSecondaryLink}>
+              {t('jumpTickets')}
+            </a>
           </div>
         </div>
       </header>
 
       <div className={styles.chapterNavWrap}>
         <nav className={styles.chapterNav} aria-label={activity.title}>
-          {sections.map(([id, label]) => <a href={'#' + id} key={id}>{label}</a>)}
+          {sections.map(([id, label]) => (
+            <a href={'#' + id} key={id}>
+              {label}
+            </a>
+          ))}
         </nav>
       </div>
 
@@ -84,18 +134,35 @@ export default async function JiyouyingVi({
         <section id="story" className={styles.story} aria-labelledby="vi-story-heading">
           <div className={styles.storyTitle}>
             <p className={styles.storyEyebrow}>{t('storySubtitle')}</p>
-            <h2 id="vi-story-heading" lang="zh">心绮楼</h2>
+            <h2 id="vi-story-heading">{t('theme')}</h2>
           </div>
-          <div lang="zh" className={styles.storyText} dangerouslySetInnerHTML={{ __html: activity.contentHtml }} />
+          <div className={styles.storyText}>
+            <div
+              lang={activity.contentLocale}
+              dangerouslySetInnerHTML={{ __html: activity.contentHtml }}
+            />
+            {locale !== 'zh' && (
+              <a
+                className="original-link"
+                href={getPathname({ locale: 'zh', href: '/activities/jiyouying-vi' }) + '#story'}
+              >
+                {editorial[locale].original} · <span lang="zh">{activity.originalTitle}</span>
+              </a>
+            )}
+          </div>
         </section>
 
         <section id="program" className={styles.program} aria-labelledby="vi-program-heading">
-          <h2 id="vi-program-heading" className={styles.sectionHeading}>{t('program')}</h2>
-          <ol className={styles.setlist} lang="zh" role="list">
+          <h2 id="vi-program-heading" className={styles.sectionHeading}>
+            {t('program')}
+          </h2>
+          <ol className={styles.setlist} role="list">
             {program.map(([name, detail], index) => (
               <li key={index}>
-                <span className={styles.setlistName}>{name}</span>
-                {detail ? <span className={styles.setlistDetail}>{detail}</span> : null}
+                <span className={styles.setlistName}>{t(`setlist.${name}`)}</span>
+                {detail ? (
+                  <span className={styles.setlistDetail}>{t(`setlist.${detail}`)}</span>
+                ) : null}
               </li>
             ))}
           </ol>
@@ -116,34 +183,64 @@ export default async function JiyouyingVi({
         </section>
 
         <section id="tickets" className={styles.chapter} aria-labelledby="vi-tickets-heading">
-          <h2 id="vi-tickets-heading" className={styles.sectionHeading}>{t('tickets')}</h2>
+          <h2 id="vi-tickets-heading" className={styles.sectionHeading}>
+            {t('tickets')}
+          </h2>
           <div className={styles.ticketCard}>
             <div className={styles.ticketMain}>
               <p className={styles.ticketBadge}>{t('ticketBadge')}</p>
-              <h3 className={styles.ticketTitle} lang="zh">东方济悠樱 VI · 心绮楼</h3>
-              <dl className={styles.ticketMeta} lang="zh">
+              <h3 className={styles.ticketTitle}>
+                {t('ticketTitle', { event: activity.title, theme: t('theme') })}
+              </h3>
+              <dl className={styles.ticketMeta}>
+                {startTime && (
+                  <div>
+                    <dt>{t('timeLabel')}</dt>
+                    <dd>{startTime}</dd>
+                  </div>
+                )}
                 <div>
-                  <dt>时间</dt>
-                  <dd>2026.11.28 13:00</dd>
+                  <dt>{t('venueLabel')}</dt>
+                  <dd>{t('venue')}</dd>
                 </div>
+                {address && (
+                  <div>
+                    <dt>
+                      {address.kind === 'campus'
+                        ? editorial[locale].campusAddress
+                        : editorial[locale].streetAddress}
+                    </dt>
+                    <dd>
+                      <a href={address.source}>{address.streetAddress}</a>
+                    </dd>
+                  </div>
+                )}
                 <div>
-                  <dt>地点</dt>
-                  <dd>同济大学四平路校区 · 南楼 101 大教室</dd>
-                </div>
-                <div>
-                  <dt>主催</dt>
-                  <dd>同济大学万有引力社 · 东方同好会</dd>
+                  <dt>{t('organizerLabel')}</dt>
+                  <dd>{t('organizer')}</dd>
                 </div>
               </dl>
               <p className={styles.ticketDesc}>{t('ticketDesc')}</p>
             </div>
             <div className={styles.ticketStub}>
-              <span className={styles.ticketEditionMark} aria-hidden="true">VI</span>
+              <span className={styles.ticketEditionMark} aria-hidden="true">
+                {t('editionMark')}
+              </span>
               <div className={styles.ticketActions}>
-                <a href={ticketSite} target="_blank" rel="noreferrer" className={styles.ticketPrimaryBtn}>
+                <a
+                  href={ticketSite}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.ticketPrimaryBtn}
+                >
                   {t('openTickets')}
                 </a>
-                <a href={ticketSite + '/verify'} target="_blank" rel="noreferrer" className={styles.ticketSecondaryBtn}>
+                <a
+                  href={ticketSite + '/verify'}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.ticketSecondaryBtn}
+                >
                   {t('verify')}
                 </a>
               </div>
@@ -165,7 +262,9 @@ export default async function JiyouyingVi({
         </section>
 
         <section id="artwork" className={styles.chapter} aria-labelledby="vi-artwork-heading">
-          <h2 id="vi-artwork-heading" className={styles.sectionHeading}>{t('artwork')}</h2>
+          <h2 id="vi-artwork-heading" className={styles.sectionHeading}>
+            {t('artwork')}
+          </h2>
           <div className={styles.gallery}>
             <ArtworkViewer
               {...viewerLabels}
@@ -207,10 +306,14 @@ export default async function JiyouyingVi({
           <p className={styles.caption}>{t('posterNote')}</p>
         </section>
 
-        <ActivityAnnouncements notices={notices} locale={locale} title={activities('announcements')} />
+        <ActivityAnnouncements
+          notices={notices}
+          locale={locale}
+          title={activities('announcements')}
+        />
 
         <footer className={styles.footer}>
-          <span lang="zh">主催　同济大学万有引力社 · 东方同好会</span>
+          <span>{t('credit', { organizer: t('organizer') })}</span>
           <Link href="/activities">{activities('backToList')}</Link>
         </footer>
       </div>

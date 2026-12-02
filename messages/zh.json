@@ -2,7 +2,8 @@
   "metadata": {
     "siteName": "上海高校东方联合会",
     "title": "上海高校东方联合会 - 東方Project",
-    "description": "上海高校东方Project同好会联合会官方网站——连接上海各高校东方Project爱好者，促进同人创作交流"
+    "description": "上海高校东方Project同好会联合会官方网站——连接上海各高校东方Project爱好者，促进同人创作交流",
+    "keywords": "东方Project, 東方Project, Touhou, 上海高校, 同人, 弹幕, 幻想乡, SCTA"
   },
   "nav": {
     "home": "首页",
@@ -65,7 +66,42 @@
     "ticketEmbedHint": "若当前网络或归档环境无法加载外部嵌入页，请直接使用上方按钮访问票站。",
     "jumpProgram": "节目单",
     "jumpTickets": "电子纪念票",
-    "posterNote": "初版海报印有文远楼 106，实际会场为南楼 101 大教室。"
+    "posterNote": "初版海报印有文远楼 106，实际会场为南楼 101 大教室。",
+    "edition": "同济大学第六届东方例会",
+    "editionMark": "VI",
+    "verse1": "喜怒哀惧爱恶欲，",
+    "verse2": "谁持彩练当空舞？",
+    "theme": "心绮楼",
+    "venue": "同济大学四平路校区 · 南楼 101 大教室",
+    "organizer": "同济大学万有引力社 · 东方同好会",
+    "timeLabel": "时间",
+    "venueLabel": "地点",
+    "organizerLabel": "主催",
+    "credit": "主催　{organizer}",
+    "ticketTitle": "{event} · {theme}",
+    "setlist": {
+      "doors": "入场",
+      "instruments": "乐器演奏",
+      "winds": "管乐合奏",
+      "opening": "开场白",
+      "quiz": "知识答题",
+      "raffle": "互动抽奖",
+      "vocals": "演唱",
+      "scream": "「scream out!」",
+      "stg": "STG 接力",
+      "guitar": "吉他弹唱",
+      "loveSong": "「染红的恋之花」",
+      "dj": "DJ 表演",
+      "medley": "曲目串烧",
+      "ftg": "FTG 比赛",
+      "hisoutensoku": "非想天则团体赛",
+      "rhythm": "音游表演",
+      "rhythmGames": "弹幕神乐与 Muse Dash 展示（各两首）",
+      "photo": "大合照",
+      "racing": "Fumo 赛车",
+      "songs": "「マジカル・ワード」「Dreaming」",
+      "openStage": "自由舞台与散场"
+    }
   },
   "activities": {
     "announcements": "活动公告",
@@ -142,7 +178,7 @@
     "quickLinks": "快速链接",
     "contactUs": "联系我们",
     "qqGroup": "QQ群：949959173",
-    "biliAccount": "B站：上海高校东方联合会",
+    "biliAccount": "B站：{name}",
     "copyright": "© {year} 上海高校东方联合会. 保留所有权利.",
     "mobileDrawerDesc": "连接上海各高校东方Project爱好者，共同交流创作与游戏乐趣",
     "bilibili": "哔哩哔哩",
@@ -167,6 +203,30 @@
     "fudanValue": "青绿色 - 游戏精通",
     "sjtucColor": "深蓝色 - 上海交通大学校色",
     "sjtucValue": "红色 - 创作热情",
-    "rotate": "旋转徽章"
+    "rotate": "旋转徽章",
+    "fullTitle": "{school}{name}",
+    "tongji": {
+      "school": "同济大学",
+      "name": "东方例会贡献勋章",
+      "description": "授予积极参与同济大学东方例会活动的社团成员，表彰其在弹幕文化传播与社团活动组织中的杰出贡献。"
+    },
+    "fudan": {
+      "school": "复旦大学",
+      "name": "弹幕大师勋章",
+      "description": "授予在弹幕游戏中展现卓越技巧的复旦大学东方社团成员，表彰其对东方游戏的热爱与精通。",
+      "detail": "此勋章授予在弹幕游戏中展现卓越技巧的复旦大学东方社团成员，表彰其对东方游戏的热爱与精通，以及在各类比赛中的优异表现。"
+    },
+    "sjtuc": {
+      "school": "上海交通大学",
+      "name": "创作之星勋章",
+      "description": "授予在同人创作领域表现突出的上海交通大学东方社团成员，表彰其对东方文化传播的杰出贡献。"
+    }
+  },
+  "categories": {
+    "meetup": "例会",
+    "live": "LIVE",
+    "tho": "THO",
+    "club": "社团活动",
+    "relay": "表演传递类"
   }
 }

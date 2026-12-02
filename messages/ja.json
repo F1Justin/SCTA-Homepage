@@ -2,7 +2,8 @@
   "metadata": {
     "siteName": "上海高校東方連合会",
     "title": "上海高校東方連合会 - 東方Project",
-    "description": "上海高校東方連合会の公式サイト——上海各大学の東方Project愛好者をつなぎ、同人創作と交流を促進します。"
+    "description": "上海高校東方連合会の公式サイト——上海各大学の東方Project愛好者をつなぎ、同人創作と交流を促進します。",
+    "keywords": "東方Project, 上海の大学, 同人, 弾幕, 幻想郷, SCTA"
   },
   "nav": {
     "home": "ホーム",
@@ -65,7 +66,42 @@
     "ticketEmbedHint": "外部埋め込みが表示できない環境やアーカイブ閲覧時は、上のボタンから公式サイトを開いてください。",
     "jumpProgram": "プログラム",
     "jumpTickets": "電子記念券",
-    "posterNote": "初版ポスターには文遠楼106室と記載されています。実際の会場は南楼101大教室です。"
+    "posterNote": "初版ポスターには文遠楼106室と記載されています。実際の会場は南楼101大教室です。",
+    "edition": "同済大学 第6回東方例会",
+    "editionMark": "VI",
+    "verse1": "喜び、怒り、哀しみ、恐れ、愛、憎しみ、欲。",
+    "verse2": "色とりどりの絹を手に、空に舞うのは誰？",
+    "theme": "心綺楼",
+    "venue": "同済大学四平路キャンパス 南楼101大講義室",
+    "organizer": "同済大学万有引力社・東方同好会",
+    "timeLabel": "日時",
+    "venueLabel": "会場",
+    "organizerLabel": "主催",
+    "credit": "主催　{organizer}",
+    "ticketTitle": "{event}・{theme}",
+    "setlist": {
+      "doors": "開場",
+      "instruments": "器楽演奏",
+      "winds": "管楽合奏",
+      "opening": "開会の挨拶",
+      "quiz": "東方クイズ",
+      "raffle": "参加型抽選会",
+      "vocals": "歌唱",
+      "scream": "「scream out!」",
+      "stg": "STGリレー",
+      "guitar": "ギター弾き語り",
+      "loveSong": "「紅に染まる恋の花」",
+      "dj": "DJパフォーマンス",
+      "medley": "メドレー",
+      "ftg": "対戦格闘ゲーム大会",
+      "hisoutensoku": "東方非想天則 団体戦",
+      "rhythm": "音楽ゲーム実演",
+      "rhythmGames": "東方ダンマクカグラとMuse Dashを各2曲",
+      "photo": "集合写真",
+      "racing": "ふもふもレース",
+      "songs": "「マジカル・ワード」「Dreaming」",
+      "openStage": "フリーステージ・閉会"
+    }
   },
   "activities": {
     "announcements": "お知らせ",
@@ -142,8 +178,8 @@
     "quickLinks": "クイックリンク",
     "contactUs": "お問い合わせ",
     "qqGroup": "QQグループ：949959173",
-    "biliAccount": "Bilibili：上海高校东方联合会",
-    "copyright": "© {year} 上海高校東方連合会. All rights reserved.",
+    "biliAccount": "Bilibili：{name}",
+    "copyright": "© {year} 上海高校東方連合会　すべての権利を留保します。",
     "mobileDrawerDesc": "上海各大学の東方Project愛好者をつなぎ、創作と交流を共有します。",
     "bilibili": "bilibili",
     "github": "GitHub"
@@ -167,6 +203,30 @@
     "fudanValue": "青緑 · ゲームの達人",
     "sjtucColor": "紺色 · 上海交通大学のスクールカラー",
     "sjtucValue": "赤色 · 創作への情熱",
-    "rotate": "徽章を回転"
+    "rotate": "徽章を回転",
+    "fullTitle": "{school} {name}",
+    "tongji": {
+      "school": "同済大学",
+      "name": "東方例会貢献章",
+      "description": "同済大学の東方例会に積極的に参加し、弾幕文化の普及とサークル活動の運営に貢献した会員をたたえる勲章です。"
+    },
+    "fudan": {
+      "school": "復旦大学",
+      "name": "弾幕マスター章",
+      "description": "東方への情熱と弾幕ゲームの卓越した腕前をたたえ、復旦大学の東方サークル会員に贈られる勲章です。",
+      "detail": "東方への情熱、弾幕ゲームの腕前、そして各種大会での優秀な成績をたたえ、復旦大学の東方サークル会員に贈られる勲章です。"
+    },
+    "sjtuc": {
+      "school": "上海交通大学",
+      "name": "創作の星章",
+      "description": "優れた同人作品を通じて東方文化を広めた上海交通大学の東方サークル会員に贈られる勲章です。"
+    }
+  },
+  "categories": {
+    "meetup": "例会",
+    "live": "ライブ",
+    "tho": "東方オンリー",
+    "club": "サークル活動",
+    "relay": "ジェスチャー伝言ゲーム"
   }
 }

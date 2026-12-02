@@ -2,7 +2,8 @@
   "metadata": {
     "siteName": "Shanghai Collegiate Touhou Alliance",
     "title": "Shanghai Collegiate Touhou Alliance - Touhou Project",
-    "description": "Official website of the Shanghai Collegiate Touhou Alliance — connecting Touhou Project fans across universities in Shanghai, fostering fan creation and exchange."
+    "description": "Official website of the Shanghai Collegiate Touhou Alliance — connecting Touhou Project fans across universities in Shanghai, fostering fan creation and exchange.",
+    "keywords": "Touhou Project, Shanghai universities, doujin, danmaku, Gensokyo, SCTA"
   },
   "nav": {
     "home": "Home",
@@ -46,7 +47,7 @@
   },
   "jiyouyingVi": {
     "story": "Prologue",
-    "storySubtitle": "Prologue · Shinkirou",
+    "storySubtitle": "Prologue · Hopeless Masquerade",
     "program": "Programme",
     "tickets": "Digital pass",
     "artwork": "Artwork",
@@ -65,7 +66,42 @@
     "ticketEmbedHint": "If the embedded preview is unavailable in your browser or archive snapshot, use the buttons above.",
     "jumpProgram": "Programme",
     "jumpTickets": "Digital pass",
-    "posterNote": "The first-edition poster lists Wenyuan 106. The event took place in South Building, Room 101."
+    "posterNote": "The first-edition poster lists Wenyuan 106. The event took place in South Building, Room 101.",
+    "edition": "Sixth Tongji University Touhou Meetup",
+    "editionMark": "VI",
+    "verse1": "Joy, anger, sorrow, fear, love, hate, desire.",
+    "verse2": "Who dances aloft with bright silk ribbons?",
+    "theme": "Hopeless Masquerade",
+    "venue": "Lecture Hall 101, South Building, Tongji University Siping Road Campus",
+    "organizer": "Touhou Club, Tongji University Gravitation Society",
+    "timeLabel": "Time",
+    "venueLabel": "Venue",
+    "organizerLabel": "Organizer",
+    "credit": "Organized by {organizer}",
+    "ticketTitle": "{event} · {theme}",
+    "setlist": {
+      "doors": "Doors open",
+      "instruments": "Instrumental performance",
+      "winds": "Wind ensemble",
+      "opening": "Opening remarks",
+      "quiz": "Touhou trivia",
+      "raffle": "Audience prize draw",
+      "vocals": "Vocal performance",
+      "scream": "“scream out!”",
+      "stg": "Shoot ’em up relay",
+      "guitar": "Vocals and guitar",
+      "loveSong": "“The Flower of Love Dyed Red”",
+      "dj": "DJ set",
+      "medley": "Medley",
+      "ftg": "Fighting game tournament",
+      "hisoutensoku": "Touhou Hisoutensoku team tournament",
+      "rhythm": "Rhythm game showcase",
+      "rhythmGames": "Touhou Danmaku Kagura and Muse Dash, two songs each",
+      "photo": "Group photo",
+      "racing": "Fumo racing",
+      "songs": "“Magical Word” and “Dreaming”",
+      "openStage": "Open stage and closing"
+    }
   },
   "activities": {
     "announcements": "Announcements",
@@ -142,7 +178,7 @@
     "quickLinks": "Quick Links",
     "contactUs": "Contact Us",
     "qqGroup": "QQ Group: 949959173",
-    "biliAccount": "Bilibili: 上海高校东方联合会",
+    "biliAccount": "Bilibili: {name}",
     "copyright": "© {year} Shanghai Collegiate Touhou Alliance. All rights reserved.",
     "mobileDrawerDesc": "Connecting Touhou Project fans across Shanghai's universities for creation and exchange.",
     "bilibili": "Bilibili",
@@ -167,6 +203,30 @@
     "fudanValue": "Teal · Mastery of the game",
     "sjtucColor": "Navy · Shanghai Jiao Tong University color",
     "sjtucValue": "Red · Creative passion",
-    "rotate": "Rotate badge"
+    "rotate": "Rotate badge",
+    "fullTitle": "{school} · {name}",
+    "tongji": {
+      "school": "Tongji University",
+      "name": "Touhou Meetup Service Medal",
+      "description": "Awarded to members who help organize Tongji’s Touhou meetups and introduce others to danmaku culture."
+    },
+    "fudan": {
+      "school": "Fudan University",
+      "name": "Danmaku Master Medal",
+      "description": "Awarded to Fudan Touhou club members for exceptional danmaku play and their dedication to Touhou games.",
+      "detail": "Awarded to Fudan Touhou club members for their love and mastery of danmaku games and their outstanding tournament performances."
+    },
+    "sjtuc": {
+      "school": "Shanghai Jiao Tong University",
+      "name": "Creative Star Medal",
+      "description": "Awarded to Shanghai Jiao Tong University Touhou club members whose outstanding fan works bring Touhou culture to a wider audience."
+    }
+  },
+  "categories": {
+    "meetup": "Meetup",
+    "live": "Live music",
+    "tho": "Touhou-only convention",
+    "club": "Club event",
+    "relay": "Acting relay"
   }
 }

@@ -1,3 +1,11 @@
+import type { CategoryId } from '@/i18n/categories';
+import type { Locale } from '@/i18n/routing';
+
+export interface ContentCategory {
+  id: CategoryId;
+  label: string;
+}
+
 export interface ActivityPoster {
   src: string;
   width: number;
@@ -8,8 +16,10 @@ export interface ActivityPoster {
 export interface ActivitySummary {
   slug: string;
   title: string;
+  originalTitle: string;
+  contentLocale: Locale;
   date: string;
-  category: string;
+  category: ContentCategory | null;
   poster: ActivityPoster | null;
   preview: string;
 }
@@ -22,7 +32,9 @@ export interface Activity extends Omit<ActivitySummary, 'preview'> {
 export interface BlueprintSummary {
   slug: string;
   title: string;
-  category: string[];
+  originalTitle: string;
+  contentLocale: Locale;
+  category: ContentCategory[];
   summary: string;
   coverImage: string;
   durationPerRound?: string;

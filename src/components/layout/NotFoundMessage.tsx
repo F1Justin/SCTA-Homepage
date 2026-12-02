@@ -1,13 +1,22 @@
-import { getTranslations } from 'next-intl/server';
-
+import SitePage from './SitePage';
+import { getLocale } from 'next-intl/server';
+import { editorial } from '@/i18n/editorial';
+import { getPathname } from '@/i18n/navigation';
+import type { Locale } from '@/i18n/routing';
 export default async function NotFoundMessage() {
-  const t = await getTranslations('errors');
+  const locale = (await getLocale()) as Locale,
+    t = editorial[locale];
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4 text-gray-900 dark:text-gray-100">
-      <div className="flex items-center">
-        <h1 className="text-2xl font-medium border-r border-current mr-5 pr-5 py-2">404</h1>
-        <p className="text-sm">{t('notFound')}</p>
-      </div>
-    </div>
+    <SitePage locale={locale} path="/">
+      <section className="wrap error-page">
+        <p>404</p>
+        <h1>{t.notFound}</h1>
+        <p>{t.notFoundHint}</p>
+        <nav className="link-line">
+          <a href={getPathname({ locale, href: '/activities' })}>{t.archive}</a>
+          <a href={getPathname({ locale, href: '/' })}>{t.home}</a>
+        </nav>
+      </section>
+    </SitePage>
   );
 }

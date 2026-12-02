@@ -14,7 +14,7 @@ export default function GlobalNotFound() {
   const locale = setRouteLocale(routing.defaultLocale);
   return (
     <SiteDocument locale={locale}>
-      <main><NotFoundMessage /></main>
+      <NotFoundMessage />
     </SiteDocument>
   );
 }

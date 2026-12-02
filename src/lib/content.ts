@@ -7,15 +7,58 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeRaw from 'rehype-raw';
 import rehypeStringify from 'rehype-stringify';
+import type { Root, Element, ElementContent, Text } from 'hast';
+import { getTranslations } from 'next-intl/server';
 import { parseActivityDate } from '@/i18n/activity-date';
+import { blueprintSectionId } from '@/i18n/blueprint-sections';
+import { categoryId } from '@/i18n/categories';
 import { decodeRouteSegment } from '@/i18n/route-locale';
+import { routing, type Locale } from '@/i18n/routing';
 import type { Activity, ActivitySummary, Blueprint, BlueprintSummary } from '@/types/content';
 import { readActivityPoster } from './posters';
+import { getEventFacts } from './event-facts';
+
+function linkifyText(node: Text): ElementContent[] {
+  const parts: ElementContent[] = [];
+  let from = 0;
+  for (const match of Array.from(node.value.matchAll(/https?:\/\/[^\s<>"'，。；！？（）【】「」]+/g))) {
+    let href = match[0].replace(/[.,;:!?]+$/, '');
+    while (href.endsWith(')') && href.split(')').length > href.split('(').length) href = href.slice(0, -1);
+    if (!URL.canParse(href)) continue;
+    const offset = match.index!;
+    if (offset > from) parts.push({ type: 'text', value: node.value.slice(from, offset) });
+    parts.push({ type: 'element', tagName: 'a', properties: { href }, children: [{ type: 'text', value: href }] });
+    from = offset + href.length;
+  }
+  if (!parts.length) return [node];
+  if (from < node.value.length) parts.push({ type: 'text', value: node.value.slice(from) });
+  return parts;
+}
+
+function prepareArticleMarkup() {
+  return (tree: Root) => {
+    let followsSourceTitle = false;
+    function adjust(parent: Root | Element) {
+      for (const node of parent.children) {
+        if (node.type !== 'element') continue;
+        if (node.tagName === 'h1') followsSourceTitle = true;
+        if (followsSourceTitle && /^h[1-5]$/.test(node.tagName)) {
+          node.tagName = 'h' + (Number(node.tagName.slice(1)) + 1);
+        }
+        if (['a', 'pre', 'code', 'script', 'style', 'textarea'].includes(node.tagName)) continue;
+        adjust(node);
+        node.children = node.children.flatMap(child => child.type === 'text' ? linkifyText(child) : [child]);
+      }
+    }
+    adjust(tree);
+  };
+}
 
 const processor = unified()
   .use(remarkParse)
   .use(remarkRehype, { allowDangerousHtml: true })
   .use(rehypeRaw)
+  .use(prepareArticleMarkup)
   .use(rehypeStringify)
   .freeze();
 
@@ -32,141 +75,194 @@ function once<T>(load: () => Promise<T>) {
 }
 
 function contentCache<T>(load: () => Promise<T>) {
-  // Published content belongs to a deployment. Development reads changes on each request.
   return process.env.NODE_ENV === 'production' ? once(load) : cache(load);
 }
 
-async function readCollection<T extends { slug: string }>(
-  directory: string,
-  build: (document: ReturnType<typeof matter>, slug: string) => T,
-) {
-  const directoryPath = path.join(process.cwd(), 'content', directory);
-  const files = await readdir(directoryPath).catch(error => {
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  });
-  const records = await Promise.all(files.filter(file => file.endsWith('.md')).map(async file => {
-    const document = matter(await readFile(path.join(directoryPath, file), 'utf8'));
-    const slug = document.data.slug || path.basename(file, '.md');
-    return build(document, slug);
-  }));
-  const bySlug = new Map(records.map(record => [record.slug, record]));
-  if (bySlug.size !== records.length) throw new Error(`Duplicate slugs in content/${directory}`);
-  return { records, bySlug };
+function localizedCache<T>(load: (locale: Locale) => Promise<T>) {
+  const entries = new Map(routing.locales.map(locale => [locale, contentCache(() => load(locale))]));
+  return (locale: Locale) => entries.get(locale)!();
 }
 
-const getActivityIndex = contentCache(async () => {
-  const posters = new Map<string, Promise<ActivitySummary['poster']>>();
-  const index = await readCollection('activities', ({ data, content }, slug) => {
+type Document = matter.GrayMatterFile<string>;
+const blueprintText = ['summary', 'durationPerRound', 'participantCriteria', 'hardwareRequirements', 'softwareRequirements', 'materialsNeeded', 'rewardSuggestion'] as const;
+
+async function localizeDocument(root: string, file: string, locale: Locale, original: Document, isBlueprint: boolean) {
+  const fallback = { document: original, contentLocale: routing.defaultLocale };
+  if (locale === routing.defaultLocale) return fallback;
+  let translated: Document;
+  try {
+    translated = matter(await readFile(path.join(root, locale, file), 'utf8'));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return fallback;
+    throw error;
+  }
+  if (typeof translated.data.title !== 'string' || !translated.data.title.trim() || (original.content.trim() && !translated.content.trim())) return fallback;
+  if (isBlueprint) {
+    const sections = splitBlueprintSections(translated.content);
+    const originalSections = Object.keys(splitBlueprintSections(original.content)) as (keyof Blueprint['sections'])[];
+    if (originalSections.some(section => !sections[section])) return fallback;
+    for (const key of blueprintText) {
+      const source = original.data[key];
+      if (source == null || source === '') continue;
+      const value = translated.data[key];
+      if (Array.isArray(source)) {
+        if (!Array.isArray(value) || value.length !== source.length || !value.every(item => typeof item === 'string' && item.trim())) return fallback;
+      } else if (value == null || String(value).trim() === '') return fallback;
+    }
+  }
+  return { document: translated, contentLocale: locale };
+}
+
+async function readCollection(directory: string) {
+  const root = path.join(process.cwd(), 'content', directory);
+  const files = await readdir(root).catch(error => {
+    if (error.code === 'ENOENT') return [] as string[];
+    throw error;
+  });
+
+  const records = await Promise.all(files.filter(file => file.endsWith('.md')).map(async file => {
+    const source = matter(await readFile(path.join(root, file), 'utf8'));
+    const slug: string = source.data.slug || path.basename(file, '.md');
+    const translate = (locale: Locale) => localizeDocument(root, file, locale, source, directory === 'blueprints');
+    return { slug, source, translate };
+  }));
+  if (new Set(records.map(record => record.slug)).size !== records.length) {
+    throw new Error('Duplicate slugs in content/' + directory);
+  }
+  return records;
+}
+
+const activitySources = contentCache(async () => {
+  const records = await readCollection('activities');
+  const posters = new Map<string, ReturnType<typeof readActivityPoster>>();
+  return records.map(({ slug, source, translate }) => {
+    const { data } = source;
     const image = String(data.image ?? '');
-    const date = data.date instanceof Date ? data.date.toISOString() : String(data.date ?? '');
-    const meta = { slug, title: String(data.title ?? ''), date, category: String(data.category ?? '') };
     const width = Number(data.imageWidth);
     const height = Number(data.imageHeight);
+    const posterKey = JSON.stringify([image, width, height]);
     const getPoster = () => {
-      const key = `${image}\n${width}\n${height}`;
-      let poster = posters.get(key);
+      let poster = posters.get(posterKey);
       if (!poster) {
         poster = readActivityPoster(image, width, height);
-        posters.set(key, poster);
+        posters.set(posterKey, poster);
       }
       return poster;
     };
-    const getBody = once(async () => {
-      const contentHtml = await markdownToHtml(content);
-      const text = contentHtml.replace(/<[^>]+>/g, '');
-      return {
-        contentHtml,
-        description: text.slice(0, 160),
-        preview: text.replace(/\s+/g, ' ').trim().slice(0, 120),
-      };
-    });
-    return { ...meta, timestamp: parseActivityDate(date).getTime(), getPoster, getBody };
-  });
-  return { ...index, sorted: index.records.slice().sort((a, b) => b.timestamp - a.timestamp) };
+    // YAML turns unquoted calendar dates into midnight UTC. Keep the recorded precision.
+    const literal = data.date instanceof Date && source.matter.match(/^date:[ \t]*(\d[^#\r\n]*)/m)?.[1].trim();
+    const recordedDate = data.date instanceof Date ? literal || data.date.toISOString() : String(data.date ?? '');
+    const date = getEventFacts(slug, routing.defaultLocale).startDate ?? recordedDate;
+    const category = data.category ? categoryId(data.category) : null;
+    return { slug, originalTitle: String(data.title).trim(), translate, date, timestamp: parseActivityDate(date).getTime(), category, getPoster };
+  }).sort((a, b) => b.timestamp - a.timestamp);
 });
 
-export async function getActivitySummaries(limit?: number): Promise<ActivitySummary[]> {
-  const { sorted } = await getActivityIndex();
-  const entries = limit === undefined ? sorted : sorted.slice(0, limit);
-  return Promise.all(entries.map(async ({ slug, title, date, category, getPoster, getBody }) => {
-    const [poster, { preview }] = await Promise.all([getPoster(), getBody()]);
-    return { slug, title, date, category, poster, preview };
+const getActivityIndex = localizedCache(async locale => {
+  const [sources, t] = await Promise.all([activitySources(), getTranslations({ locale, namespace: 'categories' })]);
+  const records = await Promise.all(sources.map(async ({ slug, originalTitle, translate, date, category, getPoster }) => {
+    const { document: { data, content }, contentLocale } = await translate(locale);
+    const editorial = getEventFacts(slug, locale).summary;
+    const getBody = once(async () => {
+      const contentHtml = await markdownToHtml(content);
+      const text = contentHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      return { contentHtml, description: editorial || text.slice(0, 160), preview: editorial || text.slice(0, 120) };
+    });
+    const summary = { slug, originalTitle, title: String(data.title).trim(), contentLocale, date, category: category && { id: category, label: t(category) } };
+    return { summary, editorial, getPoster, getBody };
+  }));
+  return { records, bySlug: new Map(records.map(record => [record.summary.slug, record])) };
+});
+
+export async function getActivitySummaries(locale: Locale, limit?: number): Promise<ActivitySummary[]> {
+  const { records } = await getActivityIndex(locale);
+  return Promise.all(records.slice(0, limit).map(async ({ summary, editorial, getPoster, getBody }) => {
+    const [poster, preview] = await Promise.all([getPoster(), editorial ?? getBody().then(body => body.preview)]);
+    return { ...summary, poster, preview };
   }));
 }
 
-export async function getActivityBySlug(slug: string): Promise<Activity | null> {
-  const { bySlug } = await getActivityIndex();
+export async function getActivityBySlug(slug: string, locale: Locale): Promise<Activity | null> {
+  const { bySlug } = await getActivityIndex(locale);
   const entry = bySlug.get(slug) ?? bySlug.get(decodeRouteSegment(slug));
   if (!entry) return null;
 
-  const { slug: canonicalSlug, title, date, category, getPoster, getBody } = entry;
-  const [poster, { contentHtml, description }] = await Promise.all([getPoster(), getBody()]);
-  return { slug: canonicalSlug, title, date, category, poster, contentHtml, description };
+  const [poster, { contentHtml, description }] = await Promise.all([entry.getPoster(), entry.getBody()]);
+  return { ...entry.summary, poster, contentHtml, description };
 }
 
 export async function getAllActivitySlugs() {
-  return (await getActivityIndex()).records.map(({ slug }) => slug);
+  return (await activitySources()).map(({ slug }) => slug);
 }
 
 function splitBlueprintSections(content: string) {
-  const sections: { rules?: string; procedure?: string; tips?: string } = {};
+  const sections: Blueprint['sections'] = {};
   const headings = Array.from(content.matchAll(/^## (.+)$/gm));
-
   headings.forEach((heading, index) => {
-    const name = heading[1].trim();
-    const start = heading.index + heading[0].length;
-    const text = content.slice(start, headings[index + 1]?.index).trim();
-    if (name.includes('规则')) sections.rules = text;
-    else if (name.includes('流程')) sections.procedure = text;
-    else if (name.includes('注意')) sections.tips = text;
+    const section = blueprintSectionId(heading[1].trim());
+    if (section) sections[section] = content.slice(heading.index + heading[0].length, headings[index + 1]?.index).trim();
   });
-
   return sections;
 }
 
-const getBlueprintIndex = contentCache(async () => readCollection('blueprints', ({ data, content }, slug) => {
-  const summary: BlueprintSummary = {
-    slug,
-    title: data.title || '',
-    category: Array.isArray(data.category) ? data.category : [data.category].filter(Boolean),
-    summary: data.summary || '',
-    coverImage: data.coverImage || '',
-    durationPerRound: data.durationPerRound,
-    participantsPerRound: data.participantsPerRound == null ? undefined : String(data.participantsPerRound),
-  };
-  const getArticle = once(async (): Promise<Blueprint> => {
-    const parts = splitBlueprintSections(content);
-    const [rules, procedure, tips] = await Promise.all([
-      parts.rules && markdownToHtml(parts.rules),
-      parts.procedure && markdownToHtml(parts.procedure),
-      parts.tips && markdownToHtml(parts.tips),
-    ]);
-    return {
-      ...summary,
-      rounds: data.rounds,
-      participantCriteria: data.participantCriteria,
-      hardwareRequirements: data.hardwareRequirements,
-      softwareRequirements: data.softwareRequirements,
-      materialsNeeded: data.materialsNeeded,
-      rewardSuggestion: data.rewardSuggestion,
-      sections: { rules, procedure, tips },
+const blueprintSources = contentCache(() => readCollection('blueprints'));
+const getBlueprintIndex = localizedCache(async locale => {
+  const [sources, t] = await Promise.all([blueprintSources(), getTranslations({ locale, namespace: 'categories' })]);
+  const records = await Promise.all(sources.map(async ({ slug, source, translate }) => {
+    const shared = source.data;
+    const { document: { data, content }, contentLocale } = await translate(locale);
+    const categories: string[] = Array.isArray(shared.category) ? shared.category : [shared.category].filter(Boolean);
+    const participants = data.participantsPerRound ?? shared.participantsPerRound;
+    const summary: BlueprintSummary = {
+      slug,
+      title: String(data.title).trim(),
+      originalTitle: String(shared.title).trim(),
+      contentLocale,
+      category: categories.map(name => {
+        const id = categoryId(name);
+        return { id, label: t(id) };
+      }),
+      summary: data.summary ?? '',
+      coverImage: shared.coverImage ?? '',
+      durationPerRound: data.durationPerRound,
+      participantsPerRound: participants == null ? undefined : String(participants),
     };
-  });
-  return { slug, summary, getArticle };
-}));
-
-export const getBlueprintSummaries = contentCache(async () => {
-  const { records } = await getBlueprintIndex();
-  return records.map(({ summary }) => summary).sort((a, b) => a.title.localeCompare(b.title, 'zh'));
+    const getArticle = once(async (): Promise<Blueprint> => {
+      const parts = splitBlueprintSections(content);
+      const [rules, procedure, tips] = await Promise.all([
+        parts.rules && markdownToHtml(parts.rules),
+        parts.procedure && markdownToHtml(parts.procedure),
+        parts.tips && markdownToHtml(parts.tips),
+      ]);
+      return {
+        ...summary,
+        rounds: data.rounds ?? shared.rounds,
+        participantCriteria: data.participantCriteria,
+        hardwareRequirements: data.hardwareRequirements,
+        softwareRequirements: data.softwareRequirements,
+        materialsNeeded: data.materialsNeeded,
+        rewardSuggestion: data.rewardSuggestion,
+        sections: { rules, procedure, tips },
+      };
+    });
+    return { summary, getArticle };
+  }));
+  return {
+    summaries: records.map(record => record.summary).sort((a, b) => a.title.localeCompare(b.title, locale)),
+    bySlug: new Map(records.map(record => [record.summary.slug, record])),
+  };
 });
 
-export async function getBlueprintBySlug(slug: string) {
-  const { bySlug } = await getBlueprintIndex();
+export async function getBlueprintSummaries(locale: Locale) {
+  return (await getBlueprintIndex(locale)).summaries;
+}
+
+export async function getBlueprintBySlug(slug: string, locale: Locale) {
+  const { bySlug } = await getBlueprintIndex(locale);
   const entry = bySlug.get(slug) ?? bySlug.get(decodeRouteSegment(slug));
   return entry ? entry.getArticle() : null;
 }
 
 export async function getAllBlueprintSlugs() {
-  return (await getBlueprintIndex()).records.map(({ slug }) => slug);
+  return (await blueprintSources()).map(({ slug }) => slug);
 }

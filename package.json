@@ -8,11 +8,14 @@
     "start": "next start",
     "lint": "eslint src --ext .ts,.tsx --max-warnings 0",
     "check:i18n": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-i18n.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prebuild": "node scripts/build-prints.mjs",
+    "predev": "node scripts/build-prints.mjs",
+    "check:content": "node scripts/check-event-facts.cjs . && node scripts/verify-content-runtime.cjs ."
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/scta-sh/scta-homepage.git"
+    "url": "https://github.com/F1Justin/SCTA-Homepage.git"
   },
   "keywords": [
     "shanghai",

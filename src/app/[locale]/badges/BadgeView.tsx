@@ -5,50 +5,35 @@ import { useTranslations } from 'next-intl';
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 
-// 定义徽章数据结构
-interface Badge {
-  id: string;
-  name: string;
-  schoolName: string;
-  color: string;
-  secondaryColor: string;
-  logoPath: string;
-  description: string;
-}
-
-// 徽章数据
-const badges: Badge[] = [
+const badgeDesigns = [
   {
     id: 'tongji',
-    name: '东方例会贡献勋章',
-    schoolName: '同济大学',
     color: '#1a4b9c',
     secondaryColor: '#e2c053',
     logoPath: '/School-Logos/同济大学.webp',
-    description: '授予积极参与同济大学东方例会活动的社团成员，表彰其在弹幕文化传播与社团活动组织中的杰出贡献。'
   },
   {
     id: 'fudan',
-    name: '弹幕大师勋章',
-    schoolName: '复旦大学',
     color: '#8C1515',
     secondaryColor: '#38B2A6',
     logoPath: '/School-Logos/复旦大学.webp',
-    description: '授予在弹幕游戏中展现卓越技巧的复旦大学东方社团成员，表彰其对东方游戏的热爱与精通。'
   },
   {
     id: 'sjtuc',
-    name: '创作之星勋章',
-    schoolName: '上海交通大学',
     color: '#003876',
     secondaryColor: '#c53330',
     logoPath: '/School-Logos/上海交通大学.webp',
-    description: '授予在同人创作领域表现突出的上海交通大学东方社团成员，表彰其对东方文化传播的杰出贡献。'
-  }
-];
+  },
+] as const;
 
 export default function BadgesPage() {
   const t = useTranslations('badges');
+  const badges = badgeDesigns.map(design => ({
+    ...design,
+    schoolName: t(`${design.id}.school`),
+    name: t(`${design.id}.name`),
+    description: t(`${design.id}.description`),
+  }));
 
   return (
     <div className="badge-collection min-h-screen bg-black text-white flex flex-col">
@@ -124,11 +109,11 @@ export default function BadgesPage() {
                             </div>
 
                             {/* 底部学校名称 */}
-                            <div className="absolute bottom-[15%] text-center w-full">
-                              <div className="text-white text-xs font-bold" lang="zh">
+                            <div className="absolute inset-x-[8%] bottom-[15%] text-center leading-tight">
+                              <div className="text-white text-xs font-bold">
                                 {badge.schoolName}
                               </div>
-                              <div className="text-white text-[0.6rem] opacity-90" lang="zh">
+                              <div className="text-white text-[0.6rem] opacity-90">
                                 {badge.name}
                               </div>
                             </div>
@@ -151,9 +136,9 @@ export default function BadgesPage() {
 
                     <div className="p-5">
                       <h3 className="text-lg font-bold mb-2" style={{
-                        color: badge.secondaryColor
-                      }} lang="zh">{badge.schoolName} · {badge.name}</h3>
-                      <p className="text-gray-400 text-sm line-clamp-3" lang="zh">{badge.description}</p>
+                        color: badge.id === 'sjtuc' ? '#f07970' : badge.secondaryColor
+                      }}>{t('fullTitle', { school: badge.schoolName, name: badge.name })}</h3>
+                      <p className="text-gray-400 text-sm line-clamp-3">{badge.description}</p>
                     </div>
                   </div>
                 </Link>
@@ -162,7 +147,7 @@ export default function BadgesPage() {
           </div>
 
           <div className="mt-12 text-center">
-            <p className="text-gray-500 text-sm">
+            <p className="text-gray-400 text-sm">
               {t('notice')}
             </p>
           </div>

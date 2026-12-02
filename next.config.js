@@ -4,18 +4,43 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  env: { SCTA_DOCUMENT_PATHS: JSON.stringify(require('./scripts/document-paths.cjs')()) },
+  // Give ordinary browsers, link previewers and preservation crawlers the same <head>.
+  htmlLimitedBots: /.*/,
   outputFileTracingRoot: __dirname,
   experimental: { globalNotFound: true },
+  async rewrites() {
+    // The public Chinese edition shares the same static templates as /en and /ja.
+    // Rewrite only document paths. Fonts, originals, manifests and unknown routes keep their own URLs.
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/zh' },
+        ...['activities', 'activities-library', 'schools', 'about', 'badges'].map((section) => ({
+          source: '/' + section + '/:rest*',
+          destination: '/zh/' + section + '/:rest*',
+        })),
+      ],
+    };
+  },
   async redirects() {
-    return [{
-      source: '/:locale/sitemap.xml',
-      destination: '/sitemap.xml',
-      permanent: true,
-    }, {
-      source: '/content/activities/lingang-th03/:art(stage-2-poster|schedule).jpg',
-      destination: '/content/activities/lingang-th03/:art-full.webp',
-      permanent: true,
-    }];
+    return [
+      { source: '/zh', destination: '/', permanent: true },
+      {
+        source: '/zh/:rest((?!manifest\\.webmanifest$|sitemap\\.xml$).+)',
+        destination: '/:rest',
+        permanent: true,
+      },
+      {
+        source: '/:locale/sitemap.xml',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
+      {
+        source: '/content/activities/lingang-th03/:art(stage-2-poster|schedule).jpg',
+        destination: '/content/activities/lingang-th03/:art-full.webp',
+        permanent: true,
+      },
+    ];
   },
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -40,6 +65,6 @@ const nextConfig = {
       },
     ];
   },
-}
+};
 
-module.exports = withNextIntl(nextConfig)
+module.exports = withNextIntl(nextConfig);
