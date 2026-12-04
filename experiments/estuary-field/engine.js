@@ -676,6 +676,7 @@
     canvas.addEventListener('click', () => {
       if (morph < 0.15) { morphTo(1); return; }
       if (hover) showSchool(hover.school, hover.id);
+      else if (mode === 'school') resumeStory();
     });
     canvas.style.touchAction = 'pan-y';
 
@@ -832,38 +833,41 @@
     }
 
     function showSchool(sid, campusId) {
-      const c0 = cById[campusId] || campuses.find(c => c.school === sid);
+      const schoolCampuses = campuses.filter(c => c.school === sid);
+      const c0 = cById[campusId] || schoolCampuses[0];
       if (!c0) return;
       if (hasDoll && morph < 0.95) morphTo(1, 1.35);
       mode = 'school';
       const t = clock + 0.02;
       clearLights(t);
-      arcs.forEach(a => { if (a.d[10] > t) a.d[10] = t; a.end = Math.min(a.end, t + 3); });
+      // Gracefully pause & let flying arcs finish smoothly along their tails
+      arcs.forEach(a => { if (a.d[10] > t) a.d[10] = t; a.end = Math.min(a.end, t + 1.8); });
       for (let j = pinBase; j < pinBase + 64; j++) if (marks[j * MK + 5] > t) marks[j * MK + 5] = t;
-      const evs = events.filter(e => e.schools.includes(sid));
-      const seen = new Set(); let i = 0;
+
       const tail = t + 1e6;
-      lightCampus(c0.id, t, tail);
-      for (const e of evs) {
-        const k = venueKey(e); if (seen.has(k)) continue; seen.add(k);
-        const d = Math.hypot(e.w[0] - c0.w[0], e.w[1] - c0.w[1]);
-        const t0 = t + 0.08 * i++;
-        if (d > 3) addArc(c0.w, e.w, t0, tail, 0);
-        raisePin(e.w, t0 + (d > 3 ? 1.0 + d / 420 : 0.2), tail, 5 * S);
-        addArc(e.w, e.w, t0 + (d > 3 ? 0.5 + d / 420 : 0), tail, 1, 0, 0, 5 * S, 1.1);
-      }
+      const pinH = 8.4 * S;
+      // Pin EVERY campus of the selected school across Shanghai with staggered lacquered crimson pins!
+      schoolCampuses.forEach((c, idx) => {
+        const t0 = t + idx * 0.08;
+        lightCampus(c.id, t0, tail);
+        addArc(c.w, c.w, t0, tail, 1, 0, 0, pinH, 1.3);
+        raisePin(c.w, t0 + 0.14, tail, pinH);
+      });
       uploadMarks();
-      opts.onSchool && opts.onSchool(sid, c0, evs);
+      const evs = events.filter(e => e.schools.includes(sid));
+      opts.onSchool && opts.onSchool(sid, c0, evs, schoolCampuses);
       kick();
     }
     function resumeStory() {
       if (mode === 'story') return;
       mode = 'story';
       const t = clock;
-      arcs.forEach(a => { if (a.d[10] > t) a.d[10] = t; a.end = Math.min(a.end, t + 3); });
+      arcs.forEach(a => { if (a.d[10] > t) a.d[10] = t; a.end = Math.min(a.end, t + 1.6); });
       for (let i = pinBase; i < pinBase + 64; i++) if (marks[i * MK + 5] > t) marks[i * MK + 5] = t;
       clearLights(t); uploadMarks();
-      nextAt = clock + 0.9;
+      nextAt = clock + 0.55;
+      nextAmbientAt = clock + 0.35;
+      opts.onResume && opts.onResume();
       kick();
     }
     function goto(delta) {
