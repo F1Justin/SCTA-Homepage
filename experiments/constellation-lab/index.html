@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCTA 动态品牌主视觉实验室 · 学社星图 / 河口浮雕 / 学院天球仪</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500..700;1,500..700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'SCTA Serif';
+      src: url('/fonts/editorial-zh.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    :root {
+      --crimson: #990033;
+      --crimson-bright: #F2386B;
+      --gold: #FFB310;
+      --sky: #56A0D3;
+      --garamond: 'EB Garamond', 'Hoefler Text', 'Baskerville', Georgia, serif;
+      --zh-serif: 'SCTA Serif', 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+      /* Dark Observatory default tokens */
+      --bg: #0C101A;
+      --panel: #121827;
+      --panel-alt: #182033;
+      --text: #F4F1EA;
+      --text-soft: #B4BDD0;
+      --border: rgba(244, 241, 234, 0.16);
+      --border-strong: rgba(244, 241, 234, 0.32);
+      --accent: #FFBE2E;
+      --accent-red: #F2386B;
+    }
+    body.theme-light {
+      --bg: #F4F0E6;
+      --panel: #FAF8F3;
+      --panel-alt: #EFECE3;
+      --text: #17131A;
+      --text-soft: #4F4851;
+      --border: rgba(23, 19, 26, 0.16);
+      --border-strong: rgba(23, 19, 26, 0.34);
+      --accent: #990033;
+      --accent-red: #990033;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.28s ease, color 0.28s ease;
+    }
+
+    /* Top Architectural Studio Header */
+    .studio-top {
+      background: var(--panel);
+      border-bottom: 2px solid var(--crimson);
+      height: 76px;
+    }
+    .studio-top-inner {
+      max-width: 1600px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 2.6vw, 34px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+    .brand-id img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FAF8F3;
+      padding: 2px;
+    }
+    .brand-id strong {
+      font-family: var(--zh-serif);
+      font-size: 20px;
+      display: block;
+      line-height: 1.1;
+    }
+    .brand-id span {
+      font-family: var(--garamond);
+      font-size: 14.5px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    /* 3 Distinct Artwork Switcher */
+    .art-tabs {
+      display: inline-flex;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+    }
+    .art-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      padding: 9px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .art-tab + .art-tab { border-left: 1px solid var(--border); }
+    .art-tab em {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 14.5px;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .art-tab:hover { color: var(--text); }
+    .art-tab.active {
+      background: var(--crimson);
+      color: #FAF8F3;
+    }
+    .art-tab.active em { color: var(--gold); opacity: 1; }
+
+    .theme-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--panel-alt);
+      color: var(--text);
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { border-color: var(--gold); }
+
+    /* Main Split Viewport: 3D WebGL2 Canvas (Left) + Hypergraph Event Story Panel (Right) */
+    .workspace {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(360px, 440px);
+      height: calc(100vh - 76px);
+      overflow: hidden;
+    }
+
+    /* 3D WebGL2 Stage */
+    .gl-stage {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      border-right: 1.5px solid var(--border);
+    }
+    .gl-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Floating Top-Left Artwork Manifesto Badge */
+    .stage-title-overlay {
+      position: absolute;
+      left: 26px;
+      top: 22px;
+      z-index: 4;
+      pointer-events: none;
+      max-width: 440px;
+    }
+    .stage-kicker {
+      font-family: var(--garamond);
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .stage-h2 {
+      margin: 4px 0 0;
+      font-family: var(--zh-serif);
+      font-size: clamp(28px, 2.8vw, 40px);
+      font-weight: 700;
+      line-height: 1.12;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+    }
+    body.theme-light .stage-h2 { text-shadow: none; }
+    .stage-hint {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    /* Bottom-Left Interaction Legend */
+    .stage-footer-bar {
+      position: absolute;
+      left: 24px;
+      bottom: 20px;
+      z-index: 4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 14px;
+      background: rgba(18, 24, 39, 0.80);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-soft);
+    }
+    body.theme-light .stage-footer-bar {
+      background: rgba(250, 248, 243, 0.88);
+    }
+    .stage-footer-bar span b { color: var(--text); font-weight: 700; }
+    .dot-swatch {
+      width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px;
+    }
+
+    /* Right Panel: Live SCTA Hypergraph Event Storyteller */
+    .story-panel {
+      height: 100%;
+      overflow-y: auto;
+      background: var(--panel);
+      padding: 22px 24px 86px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Active Event Spotlight Card */
+    .now-playing {
+      border: 1.5px solid var(--border-strong);
+      background: var(--panel-alt);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .np-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .np-controls {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .np-controls button {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .np-controls button:hover { border-color: var(--gold); color: var(--gold); }
+
+    .np-body {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .np-poster {
+      width: 92px;
+      height: auto;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      display: block;
+      transition: transform 0.14s ease;
+    }
+    .np-poster:hover { transform: scale(1.03); }
+    .np-title {
+      margin: 0;
+      font-family: var(--zh-serif);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .np-meta {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .np-meta time {
+      font-family: var(--garamond);
+      font-size: 16px;
+      color: var(--accent-red);
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    .np-schools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .school-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      padding: 5px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .school-pill:hover, .school-pill.focused {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #FAF8F3;
+    }
+
+    /* Playlist of All Real Cross-Campus Hypergraph Events */
+    .section-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .section-cap h3 {
+      margin: 0;
+      font-family: var(--zh-serif);
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .section-cap span {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--text-soft);
+    }
+
+    .playlist-rows {
+      display: grid;
+      gap: 8px;
+    }
+    .pl-row {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pl-row:hover { border-color: var(--gold); }
+    .pl-row.active {
+      border-color: var(--crimson);
+      background: var(--panel-alt);
+      border-left: 4px solid var(--crimson);
+    }
+    .pl-date {
+      font-family: var(--garamond);
+      font-size: 15.5px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pl-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .pl-arcs {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--sky);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1040px) {
+      .workspace { grid-template-columns: 1fr; height: auto; overflow: visible; }
+      .gl-stage { height: 64vh; min-height: 480px; border-right: 0; border-bottom: 1.5px solid var(--border); }
+      .story-panel { height: auto; overflow: visible; }
+      .art-tab em { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-top">
+    <div class="studio-top-inner">
+      <div class="brand-id" data-brand-mask>
+        <img src="/Logos/submark_1%E6%A0%85%E6%A0%BC%E7%89%88%E5%BD%A9%E8%89%B2%E5%B8%A6%E8%BE%B9%E8%B7%9D.png" alt="SCTA" />
+        <div>
+          <strong>SCTA 动态主视觉实验室</strong>
+          <span>WebGL2 GLSL · Real Hypergraph Arc Storytelling</span>
+        </div>
+      </div>
+
+      <div class="art-tabs" role="tablist" aria-label="三套动态图形作品">
+        <button type="button" class="art-tab" data-art="relief">A · 悬浮河口浮雕 <em>Relief</em></button>
+        <button type="button" class="art-tab active" data-art="constellation">B · 学社星图 <em>Constellation</em></button>
+        <button type="button" class="art-tab" data-art="armillary">C · 学院天球仪 <em>Armillary</em></button>
+      </div>
+
+      <button type="button" class="theme-btn" id="themeToggleBtn">切换：象牙石材底</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: Full GPU WebGL2 + Crisp Screen HUD -->
+    <section class="gl-stage">
+      <div class="stage-title-overlay">
+        <div class="stage-kicker" id="artKicker">COLLEGIATE CONSTELLATION · 33 CAMPUSES</div>
+        <h1 class="stage-h2" id="artHeading">学社星图</h1>
+        <p class="stage-hint" id="artDesc">地理约束下的三维高校星团网络——每一道升起的贝塞尔弧线，都是一场真实发生过的跨校联合活动。</p>
+      </div>
+
+      <canvas id="glCanvas" aria-label="WebGL2 三维动态点云与弧线画布"></canvas>
+      <canvas id="hudCanvas" aria-label="高校星点与交互层"></canvas>
+
+      <div class="stage-footer-bar">
+        <span><i class="dot-swatch" style="background:#F2386B"></i><b>参与高校 / 活动场地</b></span>
+        <span><i class="dot-swatch" style="background:#FFB310"></i><b>33 所高校节点</b></span>
+        <span>拖动旋转视角 · 滚轮缩放 · 悬停点阵局部微浮 · 点击高校节点触发历史弧线</span>
+      </div>
+    </section>
+
+    <!-- Right: Real SCTA Hypergraph Event Story Panel -->
+    <aside class="story-panel">
+      <div class="now-playing" id="nowPlayingBox"></div>
+
+      <div>
+        <div class="section-cap">
+          <h3>历届跨校联合活动弧线</h3>
+          <span>Hypergraph Chronicle</span>
+        </div>
+        <div class="playlist-rows" id="playlistRows" style="margin-top:12px"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/scta-data.js"></script>
+  <script src="/shanghai-geo.js"></script>
+  <script src="/constellation/hypergraph-data.js"></script>
+  <script src="/constellation/webgl-constellation-engine.js"></script>
+  <script src="/studio.js"></script>
+  <script>
+    (function () {
+      initSCTAStudio('constellation');
+      const HG = window.SCTA_HYPERGRAPH;
+      const SCTA = window.SCTA_DATA;
+      const schoolById = new Map(HG.schools.map(s => [s.id, s]));
+
+      const artMeta = {
+        relief: {
+          kicker: 'FLOATING ESTUARY RELIEF · 3D TOPOGRAPHIC POINT CLOUD',
+          title: '悬浮河口浮雕',
+          desc: '倾斜三维空间中的长三角概化地形浮雕：紧支撑局部点阵随指针微浮放大，跨校活动贝塞尔弧线跃升于河口之上。',
+        },
+        constellation: {
+          kicker: 'COLLEGIATE CONSTELLATION · TOPOLOGICAL STAR NETWORK',
+          title: '学社星图',
+          desc: '地理约束下的三维高校星团网络——保留五角场、松江、临港、闵行、徐汇的空间方位，以三原色流光弧线重放上高联历史。',
+        },
+        armillary: {
+          kicker: 'COLLEGIATE ARMILLARY SPHERE · 31°14′ N, 121°28′ E',
+          title: '学院天球仪',
+          desc: '古典铜质天球仪与 Stripe 式三维点阵球体的融合：三道倾斜经纬黄道环缓缓旋进，球面弧线勾勒魔都高校同人流动。',
+        },
+      };
+
+      const glCanvas = document.getElementById('glCanvas');
+      const hudCanvas = document.getElementById('hudCanvas');
+      const themeBtn = document.getElementById('themeToggleBtn');
+      let engine = null;
+
+      function renderNowPlaying(ev, focusSchoolObj = null) {
+        const box = document.getElementById('nowPlayingBox');
+        const st = engine ? engine.getState() : { autoPlay: true };
+
+        if (focusSchoolObj) {
+          const relEvents = HG.events.filter(e => e.arcSchoolIds.includes(focusSchoolObj.id));
+          box.innerHTML = `
+            <div class="np-top">
+              <span>★ 聚焦高校节点 · 历史联动弧线</span>
+              <div class="np-controls">
+                <button type="button" id="btnClearSchool">返回活动轮播 ✕</button>
+              </div>
+            </div>
+            <div>
+              <h2 class="np-title">${escapeHtml(focusSchoolObj.name)}</h2>
+              <div class="np-meta">
+                收录校区：${escapeHtml(focusSchoolObj.campuses.join(' / '))}<br />
+                社团群聊：${escapeHtml(focusSchoolObj.communities.join(' · ') || '见成员名录')}<br />
+                坐标：${focusSchoolObj.lat.toFixed(4)}° N, ${focusSchoolObj.lon.toFixed(4)}° E
+              </div>
+            </div>
+            <div style="font-size:14px;color:var(--text-soft)">关联活动（${relEvents.length} 场）：</div>
+            <div class="np-schools">
+              ${relEvents.slice(0, 6).map(e => `<button type="button" class="school-pill" data-open-ev="${escapeHtml(e.id)}">${escapeHtml(e.title)}</button>`).join('')}
+            </div>
+          `;
+          box.querySelector('#btnClearSchool').addEventListener('click', () => engine.focusSchool(null));
+          box.querySelectorAll('[data-open-ev]').forEach(b => b.addEventListener('click', () => {
+            const idx = SCTA.activities.findIndex(a => a.slug === b.dataset.openEv);
+            if (idx >= 0) window.SCTAStudio.openLightbox(SCTA.activities, idx);
+          }));
+          return;
+        }
+
+        if (!ev) return;
+        const schools = ev.arcSchoolIds.map(id => schoolById.get(id)).filter(Boolean);
+        box.innerHTML = `
+          <div class="np-top">
+            <span>● 正在重放真实超图弧线 · ${ev.arcSchoolIds.length} 校汇聚</span>
+            <div class="np-controls">
+              <button type="button" id="btnPrevEv">◀</button>
+              <button type="button" id="btnTogglePlay">${st.autoPlay ? '暂停' : '轮播'}</button>
+              <button type="button" id="btnNextEv">▶</button>
+            </div>
+          </div>
+          <div class="np-body">
+            ${ev.poster
+              ? `<img class="np-poster" id="npPosterImg" src="${encodeURI(ev.poster)}" alt="${escapeHtml(ev.title)}" title="点击查看原比例海报" />`
+              : `<div style="width:92px;height:120px;background:var(--crimson);color:#FFF;display:grid;place-items:center;font-weight:700;padding:8px;font-size:13px">${escapeHtml(ev.title)}</div>`}
+            <div>
+              <h2 class="np-title">${escapeHtml(ev.title)}</h2>
+              <div class="np-meta">
+                <time>${ev.date}</time>${escapeHtml(ev.category)}<br />
+                场地：${escapeHtml(ev.venue)}
+              </div>
+            </div>
+          </div>
+          <div class="np-schools">
+            ${schools.map(s => `<button type="button" class="school-pill" data-sid="${escapeHtml(s.id)}">${escapeHtml(s.name)}</button>`).join('')}
+          </div>
+        `;
+
+        box.querySelector('#btnPrevEv').addEventListener('click', () => engine.selectStoryEvent(engine.getState().storyIdx - 1));
+        box.querySelector('#btnNextEv').addEventListener('click', () => engine.selectStoryEvent(engine.getState().storyIdx + 1));
+        box.querySelector('#btnTogglePlay').addEventListener('click', () => engine.toggleAutoPlay());
+        const img = box.querySelector('#npPosterImg');
+        if (img) {
+          img.addEventListener('click', () => {
+            const idx = SCTA.activities.findIndex(a => a.slug === ev.id);
+            if (idx >= 0) window.SCTAStudio.openLightbox(SCTA.activities, idx);
+          });
+        }
+        box.querySelectorAll('[data-sid]').forEach(b => {
+          b.addEventListener('click', () => engine.focusSchool(b.dataset.sid));
+        });
+      }
+
+      function renderPlaylist(activeId) {
+        if (!engine) return;
+        const el = document.getElementById('playlistRows');
+        el.innerHTML = engine.playlist.map((ev, i) => `
+          <div class="pl-row ${ev.id === activeId ? 'active' : ''}" data-pidx="${i}">
+            <span class="pl-date">${ev.date}</span>
+            <span class="pl-title">${escapeHtml(ev.title)}</span>
+            <span class="pl-arcs">${ev.arcSchoolIds.length} 校弧线</span>
+          </div>
+        `).join('');
+        el.querySelectorAll('.pl-row').forEach(r => {
+          r.addEventListener('click', () => engine.selectStoryEvent(Number(r.dataset.pidx)));
+        });
+      }
+
+      function syncChrome(st) {
+        document.body.classList.toggle('theme-light', !st.isDark);
+        themeBtn.textContent = st.isDark ? '切换：象牙石材底' : '切换：深空观测底';
+        document.querySelectorAll('.art-tab').forEach(t => t.classList.toggle('active', t.dataset.art === st.artwork));
+        const m = artMeta[st.artwork];
+        if (m) {
+          document.getElementById('artKicker').textContent = m.kicker;
+          document.getElementById('artHeading').textContent = m.title;
+          document.getElementById('artDesc').textContent = m.desc;
+        }
+        if (!st.focusedSchoolId) renderNowPlaying(st.activeEvent, null);
+      }
+
+      engine = window.SCTAConstellationEngine.createConstellationEngine(glCanvas, hudCanvas, {
+        onStateChange: syncChrome,
+        onEventChange(ev) {
+          renderNowPlaying(ev, null);
+          renderPlaylist(ev.id);
+        },
+        onFocusSchool(schoolObj) {
+          renderNowPlaying(engine.getState().activeEvent, schoolObj);
+        },
+      });
+
+      syncChrome(engine.getState());
+      renderPlaylist(engine.getState().activeEvent.id);
+
+      document.querySelectorAll('.art-tab').forEach(t => {
+        t.addEventListener('click', () => engine.setArtwork(t.dataset.art));
+      });
+      themeBtn.addEventListener('click', () => engine.setTheme(!engine.getState().isDark));
+    })();
+  </script>
+</body>
+</html>

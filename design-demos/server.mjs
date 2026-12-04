@@ -7,6 +7,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
 const rebirthPublic = path.join(repoRoot, '.worktrees/rebirth/public');
 const mainPublic = path.join(repoRoot, 'public');
+const constellationDir = path.join(repoRoot, '.worktrees/visual-exploration/experiments/constellation-lab');
+const estuaryDir = path.join(repoRoot, '.worktrees/visual-exploration/experiments/estuary-atlas');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -31,6 +33,20 @@ function resolveFile(urlPath) {
     return null;
   }
   if (decoded === '/' || decoded === '') decoded = '/index.html';
+  if (decoded === '/constellation' || decoded === '/constellation/') decoded = '/constellation/index.html';
+  if (decoded === '/estuary-atlas' || decoded === '/estuary-atlas/') decoded = '/estuary-atlas/index.html';
+
+  if (decoded.startsWith('/constellation/')) {
+    const rel = path.normalize(decoded.slice('/constellation/'.length)).replace(/^(\.\.[/\\])+/, '');
+    const cand = path.join(constellationDir, rel);
+    if (cand.startsWith(constellationDir) && fs.existsSync(cand) && fs.statSync(cand).isFile()) return cand;
+  }
+  if (decoded.startsWith('/estuary-atlas/')) {
+    const rel = path.normalize(decoded.slice('/estuary-atlas/'.length)).replace(/^(\.\.[/\\])+/, '');
+    const cand = path.join(estuaryDir, rel);
+    if (cand.startsWith(estuaryDir) && fs.existsSync(cand) && fs.statSync(cand).isFile()) return cand;
+  }
+
   const clean = path.normalize(decoded).replace(/^(\.\.[/\\])+/, '').replace(/^[/\\]+/, '');
 
   const roots = [__dirname, rebirthPublic, mainPublic];

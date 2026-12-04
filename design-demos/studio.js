@@ -239,7 +239,8 @@
         <a href="/demo-c.html" class="${activeKey === 'c' ? 'active' : ''}">C · 波普墨点</a>
         <a href="/demo-d.html" class="${activeKey === 'd' ? 'active' : ''}">D · 学院波普</a>
         <a href="/demo-e.html" class="${activeKey === 'e' ? 'active' : ''}">E · 和洋点云</a>
-        <a href="/point-field-lab.html" class="${activeKey === 'lab1' ? 'active' : ''}">Lab 1 · 地理粒子场 ★</a>
+        <a href="/point-field-lab.html" class="${activeKey === 'lab1' ? 'active' : ''}">Lab 1</a>
+        <a href="/constellation/" class="${activeKey === 'constellation' ? 'active' : ''}">WebGL2 星图弧线 ★</a>
         <button type="button" id="sctaBlindToggle" title="遮盖站名与 Logo 检验品牌视觉辨识度">遮标盲测</button>
         <button type="button" id="sctaMinToggle" title="收起/展开切换栏">收起</button>
       `;
