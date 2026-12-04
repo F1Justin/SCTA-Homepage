@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长江口点场</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone:#F2EEE6; --ink:#1D1A17; --ink-2:#4A443D; --crimson:#990033; --gold:#FFB310; --sky:#3F7DB0;
+    --serif:'Noto Serif SC','Songti SC',serif; --latin:'EB Garamond',Garamond,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--stone);color:var(--ink);font-family:var(--serif)}
+  .stage{position:relative;height:100svh;min-height:640px;overflow:hidden}
+  .field{position:absolute;inset:0}
+  .ef-canvas{display:block}
+  .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .field.live .poster{display:none}
+
+  .act{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(24px,5vh,56px);max-width:min(420px,36vw);pointer-events:none}
+  .act time{font:500 italic 19px/1 var(--latin);color:var(--crimson);letter-spacing:.01em}
+  .act h2{margin:.3em 0 .25em;font:900 clamp(26px,3vw,40px)/1.15 var(--serif);letter-spacing:.01em}
+  .act p{margin:0;font:500 17px/1.6 var(--serif);color:var(--ink-2)}
+  .act .n{font:500 17px/1 var(--latin);color:var(--ink-2);font-variant-numeric:oldstyle-nums}
+  .act.swap{opacity:0;transform:translateY(6px)}
+  .act{transition:opacity .45s ease, transform .45s ease}
+
+  .controls{position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(20px,5vh,56px);display:flex;align-items:center;gap:8px}
+  .controls button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;font:600 18px/1 var(--latin);background:var(--stone)}
+  .controls button.morph-pill{width:auto;padding:0 16px;border-radius:999px;font:700 14.5px/1 var(--serif);letter-spacing:.02em}
+  .controls button:hover{background:var(--ink);color:var(--stone)}
+  .controls button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+  .tip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--ink);color:var(--stone);padding:7px 11px 8px;font:700 16px/1.25 var(--serif);white-space:nowrap;opacity:0;transition:opacity .12s}
+  .tip small{display:block;font:500 14px/1.3 var(--serif);opacity:.78}
+  .tip.on{opacity:1}
+
+  .card{position:absolute;top:clamp(16px,4vh,48px);right:clamp(16px,4vw,56px);width:min(380px,calc(100% - 32px));background:var(--stone);border:2px solid var(--ink);padding:22px 24px 20px;box-shadow:8px 8px 0 var(--ink);display:none}
+  .card.on{display:block}
+  .card h3{margin:0 0 4px;font:900 28px/1.2 var(--serif)}
+  .card .sub{font:500 16px/1.5 var(--serif);color:var(--ink-2);margin-bottom:14px}
+  .card ol{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+  .card li{display:grid;grid-template-columns:5.4em 1fr;gap:10px;padding:9px 0;border-bottom:1px solid rgba(29,26,23,.18);font:600 16px/1.4 var(--serif)}
+  .card li time{font:500 italic 16px/1.4 var(--latin);color:var(--crimson)}
+  .card button{all:unset;cursor:pointer;position:absolute;top:10px;right:12px;width:36px;height:36px;display:grid;place-items:center;font:400 26px/1 var(--latin)}
+  .card button:focus-visible{outline:3px solid var(--sky)}
+
+  .lab{position:absolute;top:16px;left:16px;display:flex;gap:6px;font:600 14px/1 var(--serif)}
+  .lab a{color:var(--ink);text-decoration:none;padding:8px 10px;border:1.5px solid var(--ink);background:var(--stone)}
+  .lab a[aria-current]{background:var(--ink);color:var(--stone)}
+
+  noscript .note{position:absolute;left:16px;bottom:16px;font:500 16px/1.5 var(--serif)}
+  @media (max-width:720px){ .card{top:auto;bottom:16px} }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="field" id="field">
+    <img class="poster" src="poster.svg" alt="长江口与上海点阵图，金色为 SCTA 成员高校校区">
+  </div>
+  <div class="act" id="act" aria-live="polite"></div>
+  <div class="controls" id="controls" hidden>
+    <button class="morph-pill" id="morphToggle" aria-label="切换上海人形与长江口点场">化作长江口</button>
+    <button id="prev" aria-label="上一场">‹</button>
+    <button id="play" aria-label="暂停">❙❙</button>
+    <button id="next" aria-label="下一场">›</button>
+  </div>
+  <div class="tip" id="tip"></div>
+  <aside class="card" id="card" aria-live="polite"><button id="close" aria-label="关闭">×</button><div id="cardBody"></div></aside>
+  <nav class="lab" id="lab" hidden></nav>
+</main>
+<script src="engine.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const field = document.getElementById('field');
+  const act = document.getElementById('act'), tip = document.getElementById('tip'), card = document.getElementById('card');
+  const fmt = d => { const [y, m, dd] = d.split('-'); return `${y}.${m}.${dd}`; };
+  let ef;
+  const morphBtn = document.getElementById('morphToggle');
+  try {
+    ef = await EstuaryField.mount(field, {
+      radius: +(q.get('r') || 2.9), grow: +(q.get('g') || 1.9), lift: +(q.get('lift') || 1.5),
+      tilt: +(q.get('tilt') || 56),
+      estFov: +(q.get('fov') || 34),
+      intro: !q.has('morph') && q.get('intro') !== '0',
+      holdDoll: +(q.get('hold') || 2.65),
+      morphDur: +(q.get('dur') || 4.0),
+      shift: () => innerWidth > 900 ? [0.22, 0.02] : [0, 0.12], margin: 0.94, zoom: innerWidth > 900 ? 1.76 : 1.48,
+      onMorph(st) {
+        if (st === 'doll') {
+          morphBtn.textContent = '散作长江口';
+          act.classList.remove('swap');
+          act.innerHTML = `<time>Shanghai Collegiate Touhou Association</time><h2>上海人形</h2><p>轻触点阵感受三维浮雕起伏<br>点击或稍候，化作上海长江口点场</p>`;
+        } else if (st === 'morphing') {
+          morphBtn.textContent = '演化中…';
+        } else {
+          morphBtn.textContent = '重聚上海人形';
+        }
+      },
+      onHover(c, p) {
+        if (!c) { tip.classList.remove('on'); return; }
+        const s = ef.meta.schools[c.school];
+        tip.innerHTML = `${s.name}<small>${c.name} · ${s.communities.length ? s.communities.length + ' 个社群' : '社群待补'}</small>`;
+        tip.style.left = p[0] + 'px'; tip.style.top = p[1] + 'px'; tip.classList.add('on');
+      },
+      onAct(e, i, n) {
+        act.classList.add('swap');
+        setTimeout(() => {
+          const names = e.kind === 'all' ? '上海高校 ONLY · 面向全体成员高校' : e.schools.map(s => ef.meta.schools[s]?.name).filter(Boolean).join('、');
+          act.innerHTML = `<time>${fmt(e.date)}</time> <span class="n">· ${i + 1}/${n}</span><h2>${e.title.replace(/\s*[|｜]\s*/, '<br>')}</h2><p>${names}${e.venue ? '<br>' + e.venue.split('，')[0] : ''}</p>`;
+          act.classList.remove('swap');
+        }, 260);
+      },
+      onSchool(sid, c, evs) {
+        const s = ef.meta.schools[sid];
+        document.getElementById('cardBody').innerHTML = `<h3>${s.name}</h3><div class="sub">${c.name}${s.campuses.length > 1 ? ` 等 ${s.campuses.length} 个校区` : ''}<br>${s.communities.join('、') || '社群待补'}</div>
+          <ol>${evs.slice().reverse().map(e => `<li><time>${fmt(e.date)}</time><span>${e.title}</span></li>`).join('') || '<li><span></span><span>尚无收录活动</span></li>'}</ol>`;
+        card.classList.add('on'); act.classList.add('swap');
+      },
+    });
+  } catch (err) { console.warn(err); return; }
+  field.classList.add('live');
+  if (q.has('morph')) ef.setMorph(parseFloat(q.get('morph')));
+  document.getElementById('controls').hidden = false;
+  morphBtn.onclick = () => { card.classList.remove('on'); ef.toggleMorph(); };
+  let paused = false;
+  const play = document.getElementById('play');
+  play.onclick = () => { paused = !paused; ef.pause(paused); play.textContent = paused ? '▶' : '❙❙'; play.setAttribute('aria-label', paused ? '播放' : '暂停'); };
+  document.getElementById('prev').onclick = () => { card.classList.remove('on'); ef.goto(-1); };
+  document.getElementById('next').onclick = () => { card.classList.remove('on'); ef.goto(1); };
+  document.getElementById('close').onclick = () => { card.classList.remove('on'); ef.resumeStory(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && card.classList.contains('on')) document.getElementById('close').click(); });
+
+  // lens comparison strip: ?lab=1
+  if (q.has('lab')) {
+    const lab = document.getElementById('lab'); lab.hidden = false;
+    const presets = [['镜头', 'r=2.9&g=1.9&lift=1.5'], ['仅放大', 'r=2.9&g=1.9&lift=0'], ['大镜', 'r=4.5&g=2.2&lift=2'], ['旧 Lab 1 半径', 'r=17&g=1.6&lift=1']];
+    lab.innerHTML = presets.map(([n, p]) => `<a href="?lab=1&${p}"${location.search.includes(p) ? ' aria-current="true"' : ''}>${n}</a>`).join('');
+  }
+})();
+</script>
+</body>
+</html>
