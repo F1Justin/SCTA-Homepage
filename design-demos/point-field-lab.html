@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 1 · 上海高校地理粒子场 & 爱丽丝数字雕塑 — SCTA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500..700;1,500..700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'SCTA Serif';
+      src: url('/fonts/editorial-zh.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    :root {
+      --crimson: #990033;
+      --crimson-deep: #6E0024;
+      --gold: #FFB310;
+      --sky: #56A0D3;
+      --ink: #17131A;
+      --ink-body: #2A242E;
+      --muted: #564E58;
+      --stone: #EFECE3;
+      --stone-hi: #FAF8F3;
+      --border: #17131A;
+      --border-soft: rgba(23, 19, 26, 0.22);
+      --garamond: 'EB Garamond', 'Hoefler Text', 'Baskerville', Georgia, serif;
+      --zh-serif: 'SCTA Serif', 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--stone);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Architectural Monumental Top Entablature (Weighty Collegiate Header) */
+    .entablature {
+      background: var(--ink);
+      color: var(--stone-hi);
+      border-bottom: 4px solid var(--crimson);
+    }
+    .entablature-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px clamp(18px, 3vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .lab-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .lab-brand img {
+      width: 42px;
+      height: 42px;
+      background: var(--stone-hi);
+      border-radius: 50%;
+      padding: 2px;
+    }
+    .lab-brand h1 {
+      margin: 0;
+      font-family: var(--zh-serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+    .lab-brand span {
+      display: block;
+      font-family: var(--garamond);
+      font-size: 15px;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    /* Mode Tabs in Header */
+    .mode-switch {
+      display: inline-flex;
+      border: 2px solid rgba(250, 248, 243, 0.45);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .mode-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--stone-hi);
+      padding: 10px 20px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .mode-switch button + button { border-left: 1.5px solid rgba(250, 248, 243, 0.25); }
+    .mode-switch button.active {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .archive-toggle-btn {
+      border: 1.5px solid rgba(250, 248, 243, 0.45);
+      background: transparent;
+      color: var(--stone-hi);
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .archive-toggle-btn.active {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: var(--ink);
+    }
+
+    /* Main Split Workspace: Monumental Particle Canvas (Left) + Cultural GIS Inspector (Right) */
+    .lab-workspace {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(360px, 460px);
+      height: calc(100vh - 82px);
+      overflow: hidden;
+      border-left: 1.5px solid var(--border-soft);
+      border-right: 1.5px solid var(--border-soft);
+      background: var(--stone-hi);
+    }
+
+    /* Canvas Arena */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      border-right: 2px solid var(--ink);
+      background: var(--stone-hi);
+      position: relative;
+    }
+
+    /* Top Scale & Cluster Navigation Bar */
+    .scale-bar {
+      padding: 14px 20px;
+      border-bottom: 1.5px solid var(--border-soft);
+      background: var(--stone);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .scale-btn {
+      border: 1.5px solid var(--ink);
+      background: var(--stone-hi);
+      color: var(--ink);
+      padding: 7px 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .scale-btn:hover { background: var(--gold); }
+    .scale-btn.active { background: var(--crimson); color: var(--stone-hi); border-color: var(--crimson); }
+    .scale-btn.hub-btn { font-weight: 600; font-size: 14px; border-color: var(--border-soft); }
+    .scale-btn.hub-btn.active { background: var(--ink); color: var(--gold); border-color: var(--ink); }
+    .scale-divider {
+      width: 1.5px;
+      height: 22px;
+      background: var(--border-soft);
+      margin: 0 4px;
+    }
+
+    /* Interactive Particle Field Canvas Container */
+    .canvas-wrap {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: radial-gradient(circle at 50% 48%, #FCFBF7 0%, #EFECE3 100%);
+      overflow: hidden;
+    }
+    .canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .static-svg-wrap {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      background: var(--stone-hi);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .static-svg-wrap.active { display: flex; }
+    .static-svg-wrap svg { max-width: 100%; max-height: calc(100% - 40px); height: auto; }
+
+    /* Clean Legend Pill inside bottom-left of Canvas */
+    .map-legend {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      background: rgba(250, 248, 243, 0.94);
+      border: 1.5px solid var(--border-soft);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--ink-body);
+      pointer-events: none;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); display: inline-block; }
+
+    /* Physics Tuning Drawer at bottom of Stage */
+    .physics-bar {
+      border-top: 1.5px solid var(--border-soft);
+      background: var(--stone);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+    .phys-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .phys-item input[type="range"] {
+      width: 92px;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+    .phys-val {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--crimson);
+      min-width: 34px;
+    }
+
+    /* Right Column: Cultural GIS Inspector (Large, Authoritative Readable Typography!) */
+    .inspector-col {
+      height: 100%;
+      min-height: 0;
+      padding: 24px 26px 96px;
+      overflow-y: auto;
+      background: var(--stone-hi);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .insp-kicker {
+      font-family: var(--garamond);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+    .insp-title {
+      margin: 6px 0 0;
+      font-family: var(--zh-serif);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .insp-lead {
+      margin: 10px 0 0;
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: var(--ink-body);
+    }
+
+    /* Campus Identity Card */
+    .campus-header-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--stone);
+      border: 2px solid var(--ink);
+    }
+    .campus-header-card img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      background: #FFF;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .campus-header-card h2 {
+      margin: 0;
+      font-family: var(--zh-serif);
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .campus-coord {
+      margin-top: 4px;
+      font-family: var(--garamond);
+      font-size: 16px;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .info-block {
+      border-top: 2px solid var(--ink);
+      padding-top: 14px;
+    }
+    .info-block h3 {
+      margin: 0 0 12px;
+      font-family: var(--zh-serif);
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .info-block h3 span {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 15.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .group-card {
+      padding: 12px 14px;
+      background: var(--stone);
+      border-left: 4px solid var(--crimson);
+      margin-bottom: 10px;
+    }
+    .group-card strong { font-size: 16.5px; display: block; }
+    .group-card p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+    .group-id { font-family: var(--mono); font-size: 13.5px; color: var(--crimson); margin-top: 4px; display: inline-block; }
+
+    /* Spatial Neighbors List */
+    .neighbor-list {
+      display: grid;
+      gap: 8px;
+    }
+    .neighbor-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-soft);
+      background: #FFF;
+      cursor: pointer;
+      font-size: 15.5px;
+      font-weight: 600;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .neighbor-row:hover { background: var(--gold); border-color: var(--ink); }
+    .neighbor-km { font-family: var(--garamond); font-size: 16px; font-weight: 700; color: var(--crimson); white-space: nowrap; flex-shrink: 0; margin-left: 10px; }
+
+    /* Linked Event Poster Cards inside Inspector */
+    .event-poster-list {
+      display: grid;
+      gap: 12px;
+    }
+    .mini-event-card {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding: 10px;
+      border: 1.5px solid var(--ink);
+      background: #FFF;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .mini-event-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--crimson);
+    }
+    .mini-event-card img {
+      width: 74px;
+      height: auto;
+      max-height: 104px;
+      object-fit: contain;
+      display: block;
+      border: 1px solid var(--border-soft);
+    }
+    .mini-event-card strong { font-size: 16px; display: block; line-height: 1.3; }
+    .mini-event-card span { font-size: 14px; color: var(--muted); display: block; margin-top: 4px; }
+
+    /* Hub Overview Cards */
+    .hub-list { display: grid; gap: 10px; }
+    .hub-card {
+      padding: 13px 15px;
+      border: 1.5px solid var(--border-soft);
+      background: #FFF;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .hub-card:hover { border-color: var(--ink); background: var(--stone); transform: translateX(3px); }
+    .hub-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .hub-card-top strong { font-family: var(--zh-serif); font-size: 18px; }
+    .hub-card-top span { font-family: var(--garamond); font-size: 15px; color: var(--crimson); font-weight: 600; }
+    .hub-card p { margin: 5px 0 0; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+
+    .back-overview-btn {
+      align-self: flex-start;
+      border: 1.5px solid var(--ink);
+      background: var(--stone);
+      padding: 7px 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .back-overview-btn:hover { background: var(--gold); }
+
+    @media (max-width: 1040px) {
+      .lab-workspace { grid-template-columns: 1fr; height: auto; overflow: visible; }
+      .stage-col { border-right: 0; border-bottom: 2px solid var(--ink); height: auto; }
+      .canvas-wrap { min-height: 520px; height: 64vh; }
+      .inspector-col { height: auto; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <header class="entablature">
+    <div class="entablature-inner">
+      <div class="lab-brand" data-brand-mask>
+        <img src="/Logos/submark_1%E6%A0%85%E6%A0%BC%E7%89%88%E5%BD%A9%E8%89%B2%E5%B8%A6%E8%BE%B9%E8%B7%9D.png" alt="SCTA" />
+        <div>
+          <h1>SCTA 地理与徽章粒子场实验室</h1>
+          <span>Lab 01 · Real Shanghai GeoJSON × Gaussian Damped-Spring Particle Physics</span>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="mode-switch" role="tablist">
+          <button type="button" class="active" id="tabGeoMode">上海高校地理粒子场</button>
+          <button type="button" id="tabSculptureMode">爱丽丝无环数字雕塑</button>
+        </div>
+        <button type="button" class="archive-toggle-btn" id="btnStaticSvg">无 JS 静态 SVG 归档降级</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-workspace">
+    <!-- LEFT: Interactive Particle Field Arena -->
+    <section class="stage-col">
+      <div class="scale-bar" id="scaleBar">
+        <button type="button" class="scale-btn" data-scale="delta">长三角格局</button>
+        <button type="button" class="scale-btn active" data-scale="shanghai">上海全市</button>
+        <span class="scale-divider" aria-hidden="true"></span>
+        <div id="hubButtons" style="display:inline-flex;flex-wrap:wrap;gap:6px"></div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="labCanvas" aria-label="上海高校真实地理与爱丽丝粒子场交互画布"></canvas>
+        <div class="static-svg-wrap" id="staticSvgWrap">
+          <div style="font-size:15px;font-weight:700;color:var(--crimson)">静态 HTML/SVG 归档降级视图（关闭 JavaScript / Internet Archive 十年保存兼容）</div>
+          <div id="staticSvgMount" style="width:100%;height:100%;display:grid;place-items:center"></div>
+        </div>
+
+        <div class="map-legend" id="mapLegend">
+          <span class="leg-item"><i class="leg-dot" style="background:#990033"></i>近期活动主办高校</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#FFB310"></i>30 所成员高校坐标</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#4492CC;border-color:#4492CC"></i>黄浦江与东海海域</span>
+          <span style="color:var(--muted);font-size:13.5px">移动鼠标体验局部高斯磁力浮起 · 点击节点看社团与海报</span>
+        </div>
+      </div>
+
+      <div class="physics-bar" aria-label="高斯弹簧物理参数调节">
+        <label class="phys-item">
+          <span>点距</span>
+          <input type="range" id="pSpacing" min="8" max="16" step="1" value="11" />
+          <span class="phys-val" id="vSpacing">11px</span>
+        </label>
+        <label class="phys-item">
+          <span>影响半径 σ</span>
+          <input type="range" id="pSigma" min="55" max="170" step="5" value="105" />
+          <span class="phys-val" id="vSigma">105</span>
+        </label>
+        <label class="phys-item">
+          <span>跟随磁力</span>
+          <input type="range" id="pFollow" min="0" max="0.48" step="0.02" value="0.24" />
+          <span class="phys-val" id="vFollow">0.24</span>
+        </label>
+        <label class="phys-item">
+          <span>放大浮起</span>
+          <input type="range" id="pLift" min="0.3" max="1.8" step="0.05" value="0.90" />
+          <span class="phys-val" id="vLift">0.90×</span>
+        </label>
+        <label class="phys-item">
+          <span>岸线显隐</span>
+          <input type="range" id="pCoast" min="0" max="0.6" step="0.05" value="0.30" />
+          <span class="phys-val" id="vCoast">30%</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- RIGHT: Cultural GIS & Sculpture Inspector -->
+    <aside class="inspector-col" id="inspectorCol"></aside>
+  </main>
+
+  <script src="/scta-data.js"></script>
+  <script src="/shanghai-geo.js"></script>
+  <script src="/particle-lab-engine.js"></script>
+  <script src="/studio.js"></script>
+  <script>
+    (function () {
+      initSCTAStudio('lab1');
+      const SCTA = window.SCTA_DATA;
+      const canvas = document.getElementById('labCanvas');
+      const inspector = document.getElementById('inspectorCol');
+      const scaleBar = document.getElementById('scaleBar');
+      const mapLegend = document.getElementById('mapLegend');
+      let engine = null;
+
+      function renderInspectorOverview(hubId = null) {
+        if (engine && engine.getState().mode === 'sculpture') {
+          inspector.innerHTML = `
+            <div>
+              <div class="insp-kicker">Digital Particle Sculpture</div>
+              <h2 class="insp-title">无环爱丽丝三原色点云雕塑</h2>
+              <p class="insp-lead">
+                彻底移除外圈虚弱的细红双线圆环与雷达轨道，让绯红（#990033）、金黄（#FFB310）、天蓝（#56A0D3）三原色离散粒子自由悬浮在建筑石材空间中。
+              </p>
+              <p class="insp-lead">
+                在左侧画布上缓缓拂过鼠标：每个点都在实时解算高斯衰减场 <code>exp(-d²/2σ²)</code> 与二阶阻尼弹簧方程，带动邻近粒子如丝绸与浮光般起伏回弹。
+              </p>
+            </div>
+            <div class="info-block">
+              <h3>物理机制说明 <span>Spring-Mass Physics</span></h3>
+              <div class="group-card">
+                <strong>零刚体摇晃，纯局部形变</strong>
+                <p>主体锚定在石材空间中央，仅鼠标影响半径 σ 内的粒子随指针微浮、放大并产生柔和邻域波纹。</p>
+              </div>
+              <div class="group-card" style="border-left-color:#FFB310">
+                <strong>试着调一调左下角滑杆</strong>
+                <p>把「点距」拉大到 14px 更接近疏朗的报纸印刷墨点；收紧到 9px 则更具高精度数字浮雕质感。</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const hubs = engine ? engine.hubs : window.SHANGHAI_GEO.hubs;
+        const activeHub = hubId ? hubs.find(h => h.id === hubId) : null;
+        const hubCampuses = activeHub && engine ? engine.campuses.filter(c => c.hub === activeHub.id) : [];
+
+        if (activeHub) {
+          inspector.innerHTML = `
+            <button type="button" class="back-overview-btn" id="btnBackAll">← 返回上海全市 30 校总览</button>
+            <div>
+              <div class="insp-kicker">${escapeHtml(activeHub.en)}</div>
+              <h2 class="insp-title">${escapeHtml(activeHub.name)}</h2>
+              <p class="insp-lead">${escapeHtml(activeHub.desc)}</p>
+            </div>
+            <div class="info-block">
+              <h3>片区成员高校 <span>${hubCampuses.length} Campuses</span></h3>
+              <div class="neighbor-list">
+                ${hubCampuses.map(c => `
+                  <div class="neighbor-row" data-cid="${escapeHtml(c.id)}">
+                    <span>${escapeHtml(c.name)}</span>
+                    <span class="neighbor-km">${c.events.length} 场活动 →</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          inspector.querySelector('#btnBackAll').addEventListener('click', () => {
+            engine.selectCampus(null, false);
+            engine.focusScale('shanghai');
+            renderInspectorOverview(null);
+          });
+          inspector.querySelectorAll('[data-cid]').forEach(el => {
+            el.addEventListener('click', () => engine.selectCampus(el.dataset.cid, false));
+          });
+          return;
+        }
+
+        const upcoming = SCTA.activities.filter(a => a.upcoming).sort((a, b) => a.date.localeCompare(b.date));
+        const slugToCampus = {
+          'lingang-th03': 'shmtu',
+          '第五届东方南堂界遇': 'sjtu',
+          '东方雪华祭': 'dhu',
+        };
+
+        inspector.innerHTML = `
+          <div>
+            <div class="insp-kicker">Shanghai Collegiate Cultural GIS</div>
+            <h2 class="insp-title">三十所高校的真实地理版图</h2>
+            <p class="insp-lead">
+              严格基于真实测绘的上海十六区边界、崇明三岛、黄浦江大拐弯、杭州湾与 30 校精确经纬度生成。点击地图任意金点/红点，或选择下方八大高校聚落即可双向探索社团与历届活动。
+            </p>
+          </div>
+
+          <div class="info-block">
+            <h3>近期活动定位 <span>December 2026</span></h3>
+            <div class="neighbor-list">
+              ${upcoming.slice(0, 3).map(ev => `
+                <div class="neighbor-row" data-jump-campus="${slugToCampus[ev.slug] || 'fudan'}">
+                  <div>
+                    <div>${escapeHtml(ev.title)}</div>
+                    <div style="font-size:13.5px;color:var(--muted);font-weight:500">${ev.date} · ${escapeHtml(ev.venue)}</div>
+                  </div>
+                  <span class="neighbor-km">定位 ↗</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h3>上海八大高校聚落 <span>Spatial Clusters</span></h3>
+            <div class="hub-list">
+              ${hubs.map(h => {
+                const cnt = engine ? engine.campuses.filter(c => c.hub === h.id).length : 0;
+                return `
+                  <div class="hub-card" data-hub="${h.id}">
+                    <div class="hub-card-top">
+                      <strong>${escapeHtml(h.name)}</strong>
+                      <span>${cnt} 校 · ${escapeHtml(h.en)}</span>
+                    </div>
+                    <p>${escapeHtml(h.desc)}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        inspector.querySelectorAll('[data-hub]').forEach(el => {
+          el.addEventListener('click', () => {
+            engine.focusScale(el.dataset.hub);
+            renderInspectorOverview(el.dataset.hub);
+          });
+        });
+        inspector.querySelectorAll('[data-jump-campus]').forEach(el => {
+          el.addEventListener('click', () => {
+            engine.selectCampus(el.dataset.jumpCampus, true);
+          });
+        });
+      }
+
+      function renderCampusDetail(c) {
+        if (!c) {
+          renderInspectorOverview(engine ? engine.getState().activeHubId : null);
+          return;
+        }
+        const neighbors = engine.campuses
+          .filter(x => x.id !== c.id)
+          .map(x => ({ x, km: engine.haversineKm(c.lon, c.lat, x.lon, x.lat) }))
+          .sort((a, b) => a.km - b.km)
+          .slice(0, 4);
+
+        inspector.innerHTML = `
+          <button type="button" class="back-overview-btn" id="btnBackOverview">← 返回片区与全市总览</button>
+
+          <div class="campus-header-card">
+            ${c.logo ? `<img src="${encodeURI(c.logo)}" alt="${escapeHtml(c.name)}" />` : ''}
+            <div>
+              <h2>${escapeHtml(c.name)}</h2>
+              <div style="font-size:14.5px;color:var(--muted);margin-top:2px">${escapeHtml(c.district)} · ${escapeHtml(c.campus)}</div>
+              <div class="campus-coord">${c.lat.toFixed(4)}° N, ${c.lon.toFixed(4)}° E</div>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h3>东方同好社团与群聊 <span>${c.groups.length} Entries</span></h3>
+            ${c.groups.length ? c.groups.map(g => `
+              <div class="group-card">
+                <strong>${escapeHtml(g.name || '校内东方同好群')}</strong>
+                <p>${escapeHtml(g.desc || '')}</p>
+                <span class="group-id">QQ 群：${escapeHtml(g.id)}</span>
+              </div>
+            `).join('') : '<p style="font-size:15px;color:var(--muted)">该校社团条目见成员通讯录。</p>'}
+          </div>
+
+          <div class="info-block">
+            <h3>最近邻近高校 <span>Spatial Topology</span></h3>
+            <div class="neighbor-list">
+              ${neighbors.map(({ x, km }) => `
+                <div class="neighbor-row" data-cid="${escapeHtml(x.id)}">
+                  <span>${escapeHtml(x.name)}</span>
+                  <span class="neighbor-km">${km.toFixed(1)} km</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h3>关联历届活动海报 <span>${c.events.length} Records</span></h3>
+            ${c.events.length ? `
+              <div class="event-poster-list">
+                ${c.events.map(ev => `
+                  <div class="mini-event-card" data-slug="${escapeHtml(ev.slug)}">
+                    ${ev.poster ? `<img src="${encodeURI(ev.poster)}" alt="${escapeHtml(ev.title)}" />` : '<div style="width:74px;height:90px;background:var(--gold);display:grid;place-items:center;font-weight:800">文字</div>'}
+                    <div>
+                      <strong>${escapeHtml(ev.title)}</strong>
+                      <span>${ev.date} · ${escapeHtml(ev.category)}</span>
+                      <span>${escapeHtml(ev.venue)}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : '<p style="font-size:15px;color:var(--muted)">暂未单独署名的跨校参与档案，可点击邻近高校查看同片区联合例会。</p>'}
+          </div>
+        `;
+
+        inspector.querySelector('#btnBackOverview').addEventListener('click', () => {
+          engine.selectCampus(null, false);
+          engine.focusScale('shanghai');
+          renderInspectorOverview(null);
+        });
+        inspector.querySelectorAll('[data-cid]').forEach(el => {
+          el.addEventListener('click', () => engine.selectCampus(el.dataset.cid, true));
+        });
+        inspector.querySelectorAll('[data-slug]').forEach(el => {
+          el.addEventListener('click', () => {
+            const idx = SCTA.activities.findIndex(a => a.slug === el.dataset.slug);
+            if (idx >= 0) window.SCTAStudio.openLightbox(SCTA.activities, idx);
+          });
+        });
+      }
+
+      // Initialize Engine
+      window.SCTAParticleLab.createLabEngine(canvas, {
+        onSelectCampus(c) {
+          renderCampusDetail(c);
+        },
+        onStateChange(st) {
+          document.getElementById('tabGeoMode').classList.toggle('active', st.mode === 'geo');
+          document.getElementById('tabSculptureMode').classList.toggle('active', st.mode === 'sculpture');
+          scaleBar.style.display = st.mode === 'geo' ? 'flex' : 'none';
+          mapLegend.style.display = st.mode === 'geo' ? 'flex' : 'none';
+          document.querySelectorAll('#scaleBar button[data-scale]').forEach(b => {
+            b.classList.toggle('active', b.dataset.scale === st.activeScale);
+          });
+        },
+      }).then(eng => {
+        engine = eng;
+        // Populate 8 Hub buttons
+        document.getElementById('hubButtons').innerHTML = eng.hubs.map(h =>
+          `<button type="button" class="scale-btn hub-btn" data-scale="${h.id}">${escapeHtml(h.name)}</button>`
+        ).join('');
+        document.querySelectorAll('#scaleBar button[data-scale]').forEach(b => {
+          b.addEventListener('click', () => {
+            const sc = b.dataset.scale;
+            eng.focusScale(sc);
+            renderInspectorOverview(sc === 'delta' || sc === 'shanghai' ? null : sc);
+          });
+        });
+        document.getElementById('staticSvgMount').innerHTML = eng.buildStaticArchiveSVG();
+        renderInspectorOverview(null);
+      });
+
+      // Top Mode Tabs
+      document.getElementById('tabGeoMode').addEventListener('click', () => {
+        if (!engine) return;
+        engine.setMode('geo');
+        renderInspectorOverview(engine.getState().activeHubId);
+      });
+      document.getElementById('tabSculptureMode').addEventListener('click', () => {
+        if (!engine) return;
+        engine.setMode('sculpture');
+        renderInspectorOverview(null);
+      });
+
+      // Static SVG Fallback Toggle
+      document.getElementById('btnStaticSvg').addEventListener('click', (e) => {
+        const on = document.getElementById('staticSvgWrap').classList.toggle('active');
+        e.target.classList.toggle('active', on);
+        e.target.textContent = on ? '返回动态粒子场' : '无 JS 静态 SVG 归档降级';
+      });
+
+      // Physics Sliders
+      function bindRange(id, valId, key, fmt) {
+        const el = document.getElementById(id);
+        const out = document.getElementById(valId);
+        el.addEventListener('input', () => {
+          const v = Number(el.value);
+          out.textContent = fmt(v);
+          if (engine) engine.updateParam(key, v);
+        });
+      }
+      bindRange('pSpacing', 'vSpacing', 'dotSpacing', v => v + 'px');
+      bindRange('pSigma', 'vSigma', 'sigma', v => String(v));
+      bindRange('pFollow', 'vFollow', 'followStrength', v => v.toFixed(2));
+      bindRange('pLift', 'vLift', 'liftScale', v => v.toFixed(2) + '×');
+      bindRange('pCoast', 'vCoast', 'coastAlpha', v => Math.round(v * 100) + '%');
+    })();
+  </script>
+</body>
+</html>

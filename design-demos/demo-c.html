@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo C · Pop Matsuri 波普墨点祭典 — 上海高校东方联合会 SCTA</title>
+  <style>
+    @font-face {
+      font-family: 'SCTA Print';
+      src: url('/fonts/scta-print.woff2') format('woff2');
+      font-weight: 400 900;
+      font-display: swap;
+    }
+    :root {
+      --red: #990033;
+      --pop-red: #D4003C;
+      --gold: #FFB310;
+      --sky: #56A0D3;
+      --ink: #141118;
+      --cream: #FFF9EB;
+      --wall: #F5EEDB;
+      --display: 'SCTA Print', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+
+    /* Pop Art Header */
+    .pop-head {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--cream);
+      border-bottom: 3px solid var(--ink);
+    }
+    .pop-head-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 10px clamp(14px, 2.5vw, 32px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pop-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .pop-brand-mark {
+      width: 40px;
+      height: 40px;
+      background: var(--gold);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      display: grid;
+      place-items: center;
+      padding: 3px;
+    }
+    .pop-brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .pop-brand strong { font-family: var(--display); font-size: 20px; font-weight: 900; display: block; line-height: 1.05; }
+    .pop-brand span { font: 800 10px/1 var(--mono); color: var(--red); letter-spacing: 0.08em; }
+    .pop-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pop-nav a {
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 13.5px;
+      padding: 7px 14px;
+      border: 2px solid transparent;
+      transition: all 0.12s ease;
+    }
+    .pop-nav a:hover, .pop-nav a.active {
+      background: var(--gold);
+      border-color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .pop-head-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: #FFFDF7;
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 8px 15px;
+      font-weight: 900;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .pop-head-cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+
+    /* =========================================================================
+       SHOWSTOPPER POP-ART BEN-DAY HALFTONE SCTA EMBLEM HERO
+       ========================================================================= */
+    .pop-hero {
+      position: relative;
+      border-bottom: 3.5px solid var(--ink);
+      background-color: var(--cream);
+      background-image: radial-gradient(rgba(20, 17, 24, 0.12) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+      overflow: hidden;
+    }
+    .pop-hero-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.08fr);
+      min-height: clamp(560px, 76vh, 720px);
+    }
+
+    /* Left Column: Comic Typography + Perforated Upcoming Tickets */
+    .hero-copy-col {
+      padding: clamp(24px, 3.6vw, 48px) clamp(16px, 3vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      border-right: 3.5px solid var(--ink);
+      background:
+        radial-gradient(rgba(153, 0, 51, 0.08) 1.4px, transparent 1.4px) 0 0 / 12px 12px,
+        var(--cream);
+      position: relative;
+      z-index: 2;
+    }
+    .pop-sticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .sticker {
+      display: inline-block;
+      padding: 6px 11px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      font: 900 11.5px/1 var(--mono);
+      letter-spacing: 0.05em;
+    }
+    .st-red { background: var(--red); color: #FFFDF7; transform: rotate(-1.5deg); }
+    .st-gold { background: var(--gold); color: var(--ink); transform: rotate(1deg); }
+    .st-sky { background: var(--sky); color: var(--ink); transform: rotate(-0.8deg); }
+
+    .pop-h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(44px, 5.8vw, 86px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .pop-h1 .stroke-pop {
+      display: inline-block;
+      color: var(--red);
+      text-shadow: 4px 4px 0 var(--gold), 6px 6px 0 var(--ink);
+    }
+    .pop-subhead {
+      margin: 14px 0 0;
+      font-size: clamp(15px, 1.35vw, 18.5px);
+      font-weight: 700;
+      line-height: 1.6;
+      max-width: 42ch;
+      background: var(--cream);
+      padding: 10px 14px;
+      border-left: 6px solid var(--sky);
+      border-top: 2px solid var(--ink);
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* Perforated Live Event Tickets */
+    .tickets-stack {
+      display: grid;
+      gap: 10px;
+    }
+    .ticket-label {
+      font: 900 11px/1 var(--mono);
+      letter-spacing: 0.1em;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+    .ticket-card {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      align-items: stretch;
+      border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      background: #FFFDF7;
+      cursor: pointer;
+      transition: transform 0.13s ease, box-shadow 0.13s ease;
+    }
+    .ticket-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 var(--red);
+    }
+    .ticket-stub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-right: 2.5px dashed var(--ink);
+      font-family: var(--mono);
+      font-weight: 900;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .ticket-stub b { font-size: 19px; letter-spacing: -0.02em; }
+    .ticket-stub span { font-size: 10px; opacity: 0.88; }
+    .ticket-body {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .ticket-body strong { font-size: 15px; font-weight: 900; line-height: 1.25; }
+    .ticket-body small { font-size: 12px; color: #544B52; margin-top: 3px; }
+    .ticket-go {
+      display: grid;
+      place-items: center;
+      padding: 0 14px;
+      font: 900 18px/1 var(--mono);
+      border-left: 2px solid var(--ink);
+      background: var(--cream);
+    }
+
+    /* Right Column: POP-ART HALFTONE SCTA EMBLEM STAGE */
+    .hero-pop-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(18px, 2.6vw, 32px);
+      background: var(--gold);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    /* Tadanori Yokoo radiant comic sunburst behind the halftone Alice emblem */
+    .sunburst-bg {
+      position: absolute;
+      inset: -30%;
+      z-index: 0;
+      background: repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(255, 255, 255, 0.28) 0deg 10deg,
+        transparent 10deg 20deg
+      );
+      animation: slowSpin 75s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    /* Ben-Day halftone gradient overlay on top of sunburst */
+    .benday-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image: radial-gradient(rgba(153, 0, 51, 0.24) 2.2px, transparent 2.2px);
+      background-size: 11px 11px;
+      mask-image: radial-gradient(circle at 50% 50%, transparent 25%, black 88%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 25%, black 88%);
+      pointer-events: none;
+    }
+
+    .stage-topbar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .stage-badge {
+      background: var(--ink);
+      color: var(--gold);
+      font: 900 11px/1 var(--mono);
+      padding: 6px 10px;
+      letter-spacing: 0.08em;
+    }
+    .pop-mode-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .pop-mode-btn {
+      border: 2px solid var(--ink);
+      background: var(--cream);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+    .pop-mode-btn:hover { background: var(--sky); }
+    .pop-mode-btn.active {
+      background: var(--red);
+      color: #FFFDF7;
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* Main Halftone Art Canvas Frame */
+    .halftone-hero-frame {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+    }
+    .single-canvas-wrap {
+      position: relative;
+      width: min(460px, 100%);
+      background: var(--cream);
+      border: 3.5px solid var(--ink);
+      box-shadow: 11px 11px 0 var(--ink);
+      padding: 12px;
+      transition: transform 0.2s ease;
+    }
+    .single-canvas-wrap canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .comic-callout {
+      position: absolute;
+      right: -14px;
+      top: -16px;
+      background: var(--sky);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 7px 12px;
+      font: 900 12px/1.1 var(--mono);
+      transform: rotate(5deg);
+      z-index: 4;
+    }
+    .comic-caption-strip {
+      position: absolute;
+      left: -12px;
+      bottom: -14px;
+      background: var(--red);
+      color: #FFFDF7;
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 7px 13px;
+      font-weight: 900;
+      font-size: 13px;
+      transform: rotate(-2deg);
+      z-index: 4;
+    }
+
+    /* Warhol 2x2 Silkscreen Quad Mode */
+    .warhol-quad {
+      display: none;
+      width: min(500px, 100%);
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--ink);
+      padding: 10px;
+      border: 3.5px solid var(--ink);
+      box-shadow: 11px 11px 0 var(--red);
+    }
+    .warhol-quad.active { display: grid; }
+    .warhol-quad canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 2px solid var(--ink);
+    }
+
+    .stage-bottombar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 800 11px/1.2 var(--mono);
+      background: var(--cream);
+      border: 2.5px solid var(--ink);
+      padding: 8px 12px;
+      box-shadow: 4px 4px 0 var(--ink);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stage-bottombar .dots { display: inline-flex; gap: 5px; align-items: center; }
+    .stage-bottombar .dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--ink); display: inline-block; }
+
+    /* Scrolling Matsuri Marquee Ticker */
+    .matsuri-ticker {
+      background: var(--ink);
+      color: var(--gold);
+      border-bottom: 3.5px solid var(--ink);
+      overflow: hidden;
+      padding: 11px 0;
+      white-space: nowrap;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: 0.04em;
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 32px;
+      animation: tickerMove 36s linear infinite;
+    }
+    .ticker-track span b { color: var(--sky); margin-right: 8px; font-family: var(--mono); font-size: 13px; }
+    .ticker-track span em { font-style: normal; color: #FF4D79; }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =========================================================================
+       FREE CAMPUS BULLETIN POSTER WALL
+       ========================================================================= */
+    .wrap {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 clamp(14px, 2.5vw, 32px);
+    }
+    .wall-intro {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .wall-intro h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(34px, 4.5vw, 62px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+    }
+    .wall-intro h2 span {
+      display: inline-block;
+      background: var(--gold);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 2px 12px;
+      margin-right: 8px;
+    }
+    .wall-controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pop-toggle {
+      border: 2.5px solid var(--ink);
+      background: var(--cream);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .pop-toggle.active { background: var(--sky); }
+
+    .pop-filter-bar {
+      margin-top: 20px;
+      background: var(--wall);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .pf-btn {
+      border: 2px solid var(--ink);
+      background: var(--cream);
+      padding: 6px 13px;
+      font-weight: 900;
+      font-size: 12.5px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .pf-btn:hover { background: var(--gold); }
+    .pf-btn.active { background: var(--red); color: #FFFDF7; }
+    .pf-btn.yr.active { background: var(--sky); color: var(--ink); }
+    .pf-search {
+      margin-left: auto;
+      border: 2.5px solid var(--ink);
+      background: #FFF;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      width: 220px;
+      outline: none;
+    }
+
+    /* Free Hand-Pasted Poster Wall (Original Aspect Ratios!) */
+    .matsuri-wall {
+      margin-top: 26px;
+      padding: clamp(16px, 2.5vw, 28px);
+      background-color: var(--wall);
+      background-image:
+        radial-gradient(rgba(20, 17, 24, 0.14) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+    }
+    .m-col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .pasted-poster {
+      background: #FFFDF7;
+      border: 2.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      position: relative;
+      cursor: pointer;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.18s cubic-bezier(.2,.9,.3,1), box-shadow 0.18s ease;
+    }
+    .matsuri-wall.straight .pasted-poster { transform: rotate(0deg); }
+    .pasted-poster:hover {
+      transform: rotate(0deg) translate(-4px, -6px) scale(1.015);
+      box-shadow: 10px 10px 0 var(--red);
+      z-index: 5;
+    }
+    .pasted-poster[data-tone="gold"]:hover { box-shadow: 10px 10px 0 var(--gold); }
+    .pasted-poster[data-tone="sky"]:hover { box-shadow: 10px 10px 0 var(--sky); }
+
+    /* Colored Masking Tape / Campus Tab Sticker */
+    .tape-tab {
+      position: absolute;
+      top: -12px;
+      left: 14px;
+      z-index: 2;
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      font: 900 11px/1 var(--mono);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .tape-red { background: var(--red); color: #FFFDF7; }
+    .tape-gold { background: var(--gold); color: var(--ink); }
+    .tape-sky { background: var(--sky); color: var(--ink); }
+
+    .pasted-img-box {
+      padding: 12px 10px 0;
+    }
+    .pasted-img-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1.5px solid rgba(20, 17, 24, 0.25);
+    }
+    .pasted-text-flyer {
+      aspect-ratio: 3 / 4;
+      background: var(--gold);
+      border: 2px solid var(--ink);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--display);
+    }
+    .pasted-info {
+      padding: 10px 12px 12px;
+    }
+    .pasted-info h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 900;
+      line-height: 1.28;
+    }
+    .pasted-info-foot {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #544B52;
+      gap: 6px;
+    }
+    .pasted-ratio {
+      font: 800 10.5px/1 var(--mono);
+      background: var(--cream);
+      border: 1.5px solid var(--ink);
+      padding: 3px 5px;
+      color: var(--ink);
+    }
+
+    /* Fast Speed Index View */
+    .pop-index {
+      display: none;
+      margin-top: 24px;
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      background: #FFFDF7;
+    }
+    .pop-index.active { display: block; }
+    .pop-idx-row {
+      display: grid;
+      grid-template-columns: 104px 56px minmax(0, 1.4fr) minmax(0, 1fr) 90px;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      border-bottom: 2px solid var(--ink);
+      cursor: pointer;
+    }
+    .pop-idx-row:last-child { border-bottom: 0; }
+    .pop-idx-row:hover { background: var(--gold); }
+    .pop-idx-date { font: 900 12.5px/1 var(--mono); color: var(--red); }
+    .pop-idx-thumb {
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--ink);
+      background: var(--cream);
+      display: grid;
+      place-items: center;
+      padding: 2px;
+    }
+    .pop-idx-thumb img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+
+    /* Campus Sticker Parade */
+    .parade-section {
+      margin-top: 52px;
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--sky);
+      background: #FFFDF7;
+      padding: clamp(20px, 3vw, 34px);
+    }
+    .parade-grid {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+    .campus-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px 7px 8px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      background: var(--cream);
+      font-weight: 900;
+      font-size: 13px;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .campus-sticker:hover {
+      transform: translate(-2px, -2px);
+      background: var(--gold);
+      box-shadow: 5px 5px 0 var(--red);
+    }
+    .campus-sticker img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      background: #FFF;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      padding: 2px;
+    }
+
+    .pop-foot {
+      margin: 48px 0 88px;
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--red);
+      background: var(--ink);
+      color: var(--cream);
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .pop-foot h3 { margin: 0 0 6px; font-family: var(--display); font-size: 28px; color: var(--gold); }
+    .pop-foot p { margin: 0; font-size: 13.5px; color: #DDD4C8; max-width: 56ch; line-height: 1.6; }
+
+    @media (max-width: 1020px) {
+      .pop-hero-inner { grid-template-columns: 1fr; }
+      .hero-copy-col { border-right: 0; border-bottom: 3.5px solid var(--ink); }
+    }
+    @media (max-width: 720px) {
+      .pop-nav { display: none; }
+      .pop-idx-row { grid-template-columns: 88px 1fr; }
+      .pop-idx-thumb, .pop-idx-venue, .pop-idx-cat { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="pop-head">
+    <div class="pop-head-inner">
+      <a class="pop-brand" href="#top" data-brand-mask>
+        <div class="pop-brand-mark"><img src="/Logos/%E4%B8%8A%E6%B5%B7.png" alt="SCTA" /></div>
+        <div>
+          <strong>上海高校东方联合会</strong>
+          <span>POP MATSURI · BEN-DAY EDITION</span>
+        </div>
+      </a>
+      <nav class="pop-nav">
+        <a href="#hero" class="active">波普主视觉</a>
+        <a href="#street">自由海报街</a>
+        <a href="#campuses">30 高校贴纸墙</a>
+      </nav>
+      <a class="pop-head-cta" href="#street">浏览全部 36 场 ↓</a>
+    </div>
+  </header>
+
+  <!-- SHOWSTOPPER POP-ART HALFTONE SCTA EMBLEM HERO -->
+  <section class="pop-hero" id="hero">
+    <div class="pop-hero-inner">
+      <!-- Left: Bold Pop Copy + Perforated Live Event Tickets -->
+      <div class="hero-copy-col">
+        <div>
+          <div class="pop-sticker-row">
+            <span class="sticker st-red">POP ART · BEN-DAY DOTS</span>
+            <span class="sticker st-gold">30 SHANGHAI CAMPUSES</span>
+            <span class="sticker st-sky">EST. 2023.11</span>
+          </div>
+          <h1 class="pop-h1" style="margin-top:18px" data-brand-mask>
+            <span class="stroke-pop">幻想乡</span>的弹幕<br />现实中的交流
+          </h1>
+          <p class="pop-subhead">
+            把红、黄、蓝三原色和印刷墨点直接打进 SCTA 爱丽丝徽标——这里没有高冷策展墙，只有 30 所上海高校社团自由生长的东方同人祭典与全比例海报街！
+          </p>
+        </div>
+
+        <div class="tickets-stack">
+          <div class="ticket-label">★ UPCOMING DECEMBER 2026 · 近期活动实景票根（点击看海报）</div>
+          <div id="popTickets"></div>
+        </div>
+      </div>
+
+      <!-- Right: Monumental Halftone Ink-Dot SCTA Emblem Stage -->
+      <div class="hero-pop-stage" id="popStage">
+        <div class="sunburst-bg" aria-hidden="true"></div>
+        <div class="benday-overlay" aria-hidden="true"></div>
+
+        <div class="stage-topbar">
+          <span class="stage-badge">LIVE SILKSCREEN HALFTONE ENGINE</span>
+          <div class="pop-mode-bar" id="popModeBar">
+            <button type="button" class="pop-mode-btn active" data-mode="scta">原标三原色网点</button>
+            <button type="button" class="pop-mode-btn" data-mode="warhol">沃霍尔 2×2 四联</button>
+            <button type="button" class="pop-mode-btn" data-mode="yokoo">横尾忠则荧光版</button>
+            <button type="button" class="pop-mode-btn" data-mode="action">动感魔导书徽标</button>
+          </div>
+        </div>
+
+        <div class="halftone-hero-frame" data-brand-mask>
+          <div class="single-canvas-wrap" id="singleWrap">
+            <span class="comic-callout" id="comicCallout">15° / 0° / 75°<br />INK DOTS!</span>
+            <canvas id="popHeroCanvas" aria-label="波普印刷墨点风格 SCTA 徽标主视觉"></canvas>
+            <span class="comic-caption-strip" id="comicCaption">SCTA ALICE · 丝网三原色版</span>
+          </div>
+          <div class="warhol-quad" id="warholQuad">
+            <canvas id="wq0"></canvas>
+            <canvas id="wq1"></canvas>
+            <canvas id="wq2"></canvas>
+            <canvas id="wq3"></canvas>
+          </div>
+        </div>
+
+        <div class="stage-bottombar">
+          <span class="dots">
+            <i style="background:#990033"></i>
+            <i style="background:#FFB310"></i>
+            <i style="background:#56A0D3"></i>
+            <i style="background:#141118"></i>
+            <span style="margin-left:4px">REAL SCTA LOGO → ROTATED BEN-DAY PLATES</span>
+          </span>
+          <span id="plateStatus">CLICK MODES ABOVE TO RE-INK ↗</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATSURI TICKER -->
+  <div class="matsuri-ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- FREE POSTER STREET -->
+  <main class="wrap" id="street">
+    <div class="wall-intro">
+      <div>
+        <h2><span>自由海报街</span>36 场活动原比例全览</h2>
+      </div>
+      <div class="wall-controls-top">
+        <button type="button" class="pop-toggle active" id="btnTiltToggle">自由张贴微倾：开</button>
+        <button type="button" class="pop-toggle active" id="btnPopWall">海报墙视图</button>
+        <button type="button" class="pop-toggle" id="btnPopIndex">极速年代索引</button>
+      </div>
+    </div>
+
+    <div class="pop-filter-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:6px" id="popCatBar"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px" id="popYearBar"></div>
+      <input class="pf-search" type="search" id="popSearch" placeholder="搜活动名 / 社团 / 校名..." />
+    </div>
+
+    <div class="matsuri-wall" id="matsuriWall"></div>
+    <div class="pop-index" id="popIndex"></div>
+
+    <!-- CAMPUS STICKER PARADE -->
+    <section class="parade-section" id="campuses">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
+        <h2 style="margin:0;font-family:var(--display);font-size:clamp(26px,3.2vw,42px)">上海 30 高校东方社团贴纸墙</h2>
+        <span class="sticker st-red" style="transform:none">30 CAMPUSES UNITED</span>
+      </div>
+      <div class="parade-grid" id="paradeGrid"></div>
+    </section>
+
+    <footer class="pop-foot" data-brand-mask>
+      <div>
+        <h3>上海高校东方联合会 · SCTA</h3>
+        <p>Demo C《Pop Matsuri · 波普墨点祭典》：将真实的 SCTA 爱丽丝与魔导书徽标经由真实多色网点分色引擎转化为波普丝网 Hero 视觉，并辅以横尾忠则放射张力、实景撕票与自由张贴原比例海报街，彻底释放民间同人联合体的鲜活生命力。</p>
+      </div>
+      <div style="display:flex;gap:8px">
+        <span class="sticker st-red" style="transform:none">#990033</span>
+        <span class="sticker st-gold" style="transform:none">#FFB310</span>
+        <span class="sticker st-sky" style="transform:none">#56A0D3</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/scta-data.js"></script>
+  <script src="/halftone.js"></script>
+  <script src="/studio.js"></script>
+  <script>
+    (function () {
+      initSCTAStudio('c');
+      const { activities, schools } = window.SCTA_DATA;
+      const { renderSCTAHalftone } = window.SCTAHalftone;
+
+      // 1. Pop-Art Halftone SCTA Emblem Hero Modes!
+      const stageEl = document.getElementById('popStage');
+      const singleWrap = document.getElementById('singleWrap');
+      const warholQuad = document.getElementById('warholQuad');
+      const heroCanvas = document.getElementById('popHeroCanvas');
+      const callout = document.getElementById('comicCallout');
+      const caption = document.getElementById('comicCaption');
+      const statusEl = document.getElementById('plateStatus');
+
+      let warholRendered = false;
+
+      async function setPopMode(mode) {
+        document.querySelectorAll('#popModeBar button').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === mode);
+        });
+
+        if (mode === 'warhol') {
+          singleWrap.style.display = 'none';
+          warholQuad.classList.add('active');
+          stageEl.style.background = '#990033';
+          statusEl.textContent = 'ANDY WARHOL 2×2 SILKSCREEN QUAD';
+          if (!warholRendered) {
+            warholRendered = true;
+            const configs = [
+              { id: 'wq0', bg: '#FFB310', paper: '#FFF9EB', red: '#990033', gold: '#FF5A00', blue: '#0077CC', ink: '#141118' },
+              { id: 'wq1', bg: '#56A0D3', paper: '#FFF9EB', red: '#D90429', gold: '#FFD000', blue: '#141118', ink: '#141118' },
+              { id: 'wq2', bg: '#D4003C', paper: '#FFF9EB', red: '#141118', gold: '#00E5FF', blue: '#FFB310', ink: '#141118' },
+              { id: 'wq3', bg: '#FFF9EB', paper: '#FFFFFF', red: '#990033', gold: '#FFB310', blue: '#56A0D3', ink: '#141118' },
+            ];
+            await Promise.all(configs.map(c => renderSCTAHalftone(document.getElementById(c.id), {
+              src: '/Logos/%E4%B8%8A%E6%B5%B7.png',
+              size: 320,
+              dotStep: 6.2,
+              palette: c,
+              shift: { red: [2, -2], gold: [-2, 1], blue: [2, 2], ink: [0, 0] },
+              drawOutline: true,
+              bgDots: true,
+              bgDotColor: 'rgba(20, 17, 24, 0.14)',
+            })));
+          }
+          return;
+        }
+
+        warholQuad.classList.remove('active');
+        singleWrap.style.display = 'block';
+
+        if (mode === 'scta') {
+          stageEl.style.background = '#FFB310';
+          callout.innerHTML = '15° / 0° / 75°<br />INK DOTS!';
+          caption.textContent = 'SCTA ALICE · 原标三原色网点版';
+          statusEl.textContent = 'CLASSIC SCTA RYB BEN-DAY SCREENPRINT';
+          await renderSCTAHalftone(heroCanvas, {
+            src: '/Logos/%E4%B8%8A%E6%B5%B7.png',
+            size: 560,
+            dotStep: 7.4,
+            palette: { bg: '#FFF9EB', paper: '#FFFFFF', red: '#990033', gold: '#FFB310', blue: '#56A0D3', ink: '#141118' },
+            shift: { red: [3, -2], gold: [-2, 1], blue: [2, 3], ink: [0, 0] },
+            drawOutline: true,
+            bgDots: true,
+            bgDotColor: 'rgba(153, 0, 51, 0.16)',
+          });
+        } else if (mode === 'yokoo') {
+          stageEl.style.background = '#56A0D3';
+          callout.innerHTML = 'YOKOO<br />MATSURI!';
+          caption.textContent = 'TADANORI YOKOO · 荧光波普套色';
+          statusEl.textContent = 'HIGH-VOLTAGE YOKOO OVERPRINT';
+          await renderSCTAHalftone(heroCanvas, {
+            src: '/Logos/%E4%B8%8A%E6%B5%B7.png',
+            size: 560,
+            dotStep: 8.2,
+            palette: { bg: '#FFE600', paper: '#FFFDF7', red: '#E6005C', gold: '#FF8C00', blue: '#0066FF', ink: '#141118' },
+            shift: { red: [5, -3], gold: [-4, 2], blue: [4, 5], ink: [0, 0] },
+            drawOutline: true,
+            bgDots: true,
+            bgDotColor: 'rgba(230, 0, 92, 0.24)',
+          });
+        } else if (mode === 'action') {
+          stageEl.style.background = '#990033';
+          callout.innerHTML = 'SHANGHAI<br />DOLL LANCE!';
+          caption.textContent = 'SUBMARK 02 · 魔导书与上海人形波普版';
+          statusEl.textContent = 'ACTION EMBLEM HALFTONE EDITION';
+          await renderSCTAHalftone(heroCanvas, {
+            src: '/Logos/submark_2%E6%A0%85%E6%A0%BC%E7%89%88%E6%97%A0%E8%BE%B9%E8%B7%9D.png',
+            size: 560,
+            dotStep: 7.2,
+            palette: { bg: '#FFF9EB', paper: '#FFFFFF', red: '#990033', gold: '#FFB310', blue: '#56A0D3', ink: '#141118' },
+            shift: { red: [3, -2], gold: [-2, 2], blue: [2, 3], ink: [0, 0] },
+            drawOutline: true,
+            bgDots: true,
+            bgDotColor: 'rgba(86, 160, 211, 0.25)',
+          });
+        }
+      }
+
+      document.querySelectorAll('#popModeBar button').forEach(btn => {
+        btn.addEventListener('click', () => setPopMode(btn.dataset.mode));
+      });
+      setPopMode('scta');
+
+      // 2. Perforated Upcoming Tickets
+      const upcoming = activities.filter(a => a.upcoming).sort((a, b) => a.date.localeCompare(b.date));
+      const stubStyles = [
+        'background:#990033;color:#FFFDF7',
+        'background:#FFB310;color:#141118',
+        'background:#56A0D3;color:#141118',
+      ];
+      document.getElementById('popTickets').innerHTML = upcoming.slice(0, 3).map((ev, i) => `
+        <div class="ticket-card" data-slug="${escapeHtml(ev.slug)}">
+          <div class="ticket-stub" style="${stubStyles[i % 3]}">
+            <span>2026</span>
+            <b>${ev.date.slice(5).replace('-', '.')}</b>
+          </div>
+          <div class="ticket-body">
+            <strong>${escapeHtml(ev.title)}</strong>
+            <small>${escapeHtml(ev.venue)}</small>
+          </div>
+          <div class="ticket-go">↗</div>
+        </div>
+      `).join('');
+      document.querySelectorAll('.ticket-card').forEach(el => {
+        el.addEventListener('click', () => {
+          const i = activities.findIndex(a => a.slug === el.dataset.slug);
+          if (i >= 0) window.SCTAStudio.openLightbox(activities, i);
+        });
+      });
+
+      // 3. Marquee Ticker
+      const tickerItems = activities.slice(0, 12).map(a =>
+        `<span><b>${a.date}</b>${escapeHtml(a.title)} <em>★</em></span>`
+      ).join('');
+      document.getElementById('tickerTrack').innerHTML = tickerItems + tickerItems;
+
+      // 4. Free Poster Wall + Speed Index
+      let state = { cat: '全部', year: '全部', q: '', view: 'wall', tilted: true };
+      const cats = ['全部', '例会', 'LIVE', 'THO', '社团活动'];
+      const years = ['全部', '2026', '2025', '2024', '2023', '2020', '2019'];
+
+      function renderFilters() {
+        document.getElementById('popCatBar').innerHTML = cats.map(c =>
+          `<button type="button" class="pf-btn ${state.cat === c ? 'active' : ''}" data-cat="${c}">${c}</button>`
+        ).join('');
+        document.getElementById('popYearBar').innerHTML = years.map(y =>
+          `<button type="button" class="pf-btn yr ${state.year === y ? 'active' : ''}" data-year="${y}">${y === '全部' ? '全年份' : y}</button>`
+        ).join('');
+        document.querySelectorAll('#popCatBar button').forEach(b => b.addEventListener('click', () => {
+          state.cat = b.dataset.cat; renderFilters(); render();
+        }));
+        document.querySelectorAll('#popYearBar button').forEach(b => b.addEventListener('click', () => {
+          state.year = b.dataset.year; renderFilters(); render();
+        }));
+      }
+
+      function getFiltered() {
+        const q = state.q.trim().toLowerCase();
+        return activities.filter(a => {
+          if (state.cat !== '全部' && a.category !== state.cat) return false;
+          if (state.year !== '全部' && a.year !== state.year) return false;
+          if (q && !`${a.title} ${a.venue} ${a.schools.join(' ')} ${a.year}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function getColCount() {
+        const w = window.innerWidth;
+        if (w < 600) return 1;
+        if (w < 920) return 2;
+        if (w < 1260) return 3;
+        return 4;
+      }
+
+      const tones = [
+        { cls: 'tape-red', tone: 'red' },
+        { cls: 'tape-gold', tone: 'gold' },
+        { cls: 'tape-sky', tone: 'sky' },
+      ];
+      const tilts = [-1.4, 1.1, -0.7, 1.3, -1.0, 0.8, -1.2, 0.9];
+
+      function renderWall(list) {
+        const wall = document.getElementById('matsuriWall');
+        wall.classList.toggle('straight', !state.tilted);
+        const colCount = getColCount();
+        const cols = Array.from({ length: colCount }, () => ({ items: [], h: 0 }));
+
+        list.forEach((ev, idx) => {
+          const shortest = cols.reduce((a, b) => (a.h <= b.h ? a : b));
+          shortest.items.push({ ev, idx });
+          shortest.h += ev.poster ? (1 / Math.max(0.5, Math.min(2.0, ev.ratio))) + 0.36 : 1.45;
+        });
+
+        wall.innerHTML = cols.map(col => `
+          <div class="m-col">
+            ${col.items.map(({ ev, idx }) => {
+              const t = tones[idx % 3];
+              const tilt = tilts[idx % tilts.length];
+              const badgeText = (ev.schools[0] ? ev.schools[0].replace('上海', '') : ev.category) + ' · ' + ev.year;
+              return `
+                <article class="pasted-poster" data-tone="${t.tone}" data-idx="${idx}" style="--tilt:${tilt}deg">
+                  <span class="tape-tab ${t.cls}">${escapeHtml(badgeText)}</span>
+                  <div class="pasted-img-box">
+                    ${ev.poster
+                      ? `<img src="${encodeURI(ev.poster)}" width="${ev.width}" height="${ev.height}" loading="lazy" alt="${escapeHtml(ev.title)}" />`
+                      : `<div class="pasted-text-flyer"><span>${ev.date}</span><strong style="font-size:24px;line-height:1.15">${escapeHtml(ev.title)}</strong><span style="font-size:12px">历史文字档案</span></div>`}
+                  </div>
+                  <div class="pasted-info">
+                    <h3>${escapeHtml(ev.title)}</h3>
+                    <div class="pasted-info-foot">
+                      <span>${ev.date} · ${escapeHtml(ev.category)}</span>
+                      <span class="pasted-ratio">${ev.poster ? ev.ratio.toFixed(2) + ':1' : 'TEXT'}</span>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `).join('');
+
+        wall.querySelectorAll('.pasted-poster').forEach(card => {
+          card.addEventListener('click', () => {
+            window.SCTAStudio.openLightbox(list, Number(card.dataset.idx));
+          });
+        });
+      }
+
+      function renderIndex(list) {
+        const el = document.getElementById('popIndex');
+        el.innerHTML = list.map((ev, idx) => `
+          <div class="pop-idx-row" data-idx="${idx}">
+            <span class="pop-idx-date">${ev.date}</span>
+            <span class="pop-idx-thumb">${ev.poster ? `<img src="${encodeURI(ev.poster)}" loading="lazy" alt="" />` : '文'}</span>
+            <strong style="font-size:15px">${escapeHtml(ev.title)}</strong>
+            <span class="pop-idx-venue" style="font-size:13px;color:#544B52">${escapeHtml(ev.venue)}</span>
+            <span class="pop-idx-cat sticker st-gold" style="transform:none;justify-self:end">${escapeHtml(ev.category)}</span>
+          </div>
+        `).join('');
+        el.querySelectorAll('.pop-idx-row').forEach(r => r.addEventListener('click', () => {
+          window.SCTAStudio.openLightbox(list, Number(r.dataset.idx));
+        }));
+      }
+
+      function render() {
+        const list = getFiltered();
+        const wall = document.getElementById('matsuriWall');
+        const idxEl = document.getElementById('popIndex');
+        if (state.view === 'wall') {
+          wall.style.display = 'flex';
+          idxEl.classList.remove('active');
+          renderWall(list);
+        } else {
+          wall.style.display = 'none';
+          idxEl.classList.add('active');
+          renderIndex(list);
+        }
+      }
+
+      document.getElementById('btnTiltToggle').addEventListener('click', e => {
+        state.tilted = !state.tilted;
+        e.target.classList.toggle('active', state.tilted);
+        e.target.textContent = state.tilted ? '自由张贴微倾：开' : '自由张贴微倾：关';
+        document.getElementById('matsuriWall').classList.toggle('straight', !state.tilted);
+      });
+      document.getElementById('btnPopWall').addEventListener('click', () => {
+        state.view = 'wall';
+        document.getElementById('btnPopWall').classList.add('active');
+        document.getElementById('btnPopIndex').classList.remove('active');
+        render();
+      });
+      document.getElementById('btnPopIndex').addEventListener('click', () => {
+        state.view = 'index';
+        document.getElementById('btnPopIndex').classList.add('active');
+        document.getElementById('btnPopWall').classList.remove('active');
+        render();
+      });
+      document.getElementById('popSearch').addEventListener('input', e => {
+        state.q = e.target.value; render();
+      });
+
+      let lastCols = getColCount();
+      window.addEventListener('resize', () => {
+        const c = getColCount();
+        if (c !== lastCols) { lastCols = c; if (state.view === 'wall') render(); }
+      });
+
+      // Campus Sticker Parade
+      document.getElementById('paradeGrid').innerHTML = schools.map(s => `
+        <span class="campus-sticker">
+          <img src="${encodeURI(s.logo)}" loading="lazy" alt="${escapeHtml(s.name)}" />
+          <span>${escapeHtml(s.name)}</span>
+        </span>
+      `).join('');
+
+      renderFilters();
+      render();
+    })();
+  </script>
+</body>
+</html>

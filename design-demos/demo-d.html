@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo D · Collegiate Pop 学院波普 — 上海高校东方联合会 SCTA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'SCTA Serif';
+      src: url('/fonts/editorial-zh.woff2') format('woff2');
+      font-weight: 400 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'SCTA Print';
+      src: url('/fonts/scta-print.woff2') format('woff2');
+      font-weight: 400 900;
+      font-display: swap;
+    }
+    :root {
+      --crimson: #990033;
+      --gold: #FFB310;
+      --sky: #56A0D3;
+      --ink: #141118;
+      --ivory: #FAF6EC;
+      --paper: #FFFDF8;
+      --muted: #5A5157;
+      --garamond: 'EB Garamond', 'Cormorant Garamond', 'Garamond', 'Hoefler Text', 'Baskerville', 'SCTA Serif', 'Songti SC', 'STSong', Georgia, serif;
+      --zh-serif: 'SCTA Serif', 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif;
+      --pop-sans: 'SCTA Print', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+
+    /* Classical University Gazette Top Banner + Mondrian RYB Accent Strip */
+    .gazette-top {
+      background: var(--ink);
+      color: var(--ivory);
+      border-bottom: 3px solid var(--gold);
+      font-family: var(--garamond);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .gazette-top-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 7px clamp(16px, 3vw, 36px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .gazette-top em {
+      font-style: italic;
+      color: var(--gold);
+      text-transform: none;
+      letter-spacing: 0.04em;
+      font-size: 14.5px;
+    }
+    .ryb-pip {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .ryb-pip i { width: 10px; height: 10px; display: block; }
+
+    /* Sticky Collegiate Header (Double-Ruled Diploma Hairline) */
+    .col-head {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 246, 236, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 4px double var(--ink);
+    }
+    .col-head-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 11px clamp(16px, 3vw, 36px);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+    }
+    .col-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+    }
+    .col-brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      display: block;
+    }
+    .col-brand-zh {
+      font-family: var(--zh-serif);
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+    }
+    .col-brand-en {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 13.5px;
+      letter-spacing: 0.03em;
+      color: var(--crimson);
+      margin-top: 2px;
+    }
+    .col-nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      align-items: center;
+    }
+    .col-nav a {
+      text-decoration: none;
+      font-family: var(--zh-serif);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 4px 2px;
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.1;
+    }
+    .col-nav a small {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    .col-nav a:hover small, .col-nav a.active small { color: var(--crimson); }
+    .col-nav a.active::after, .col-nav a:hover::after {
+      content: '';
+      position: absolute;
+      left: -4px; right: -4px; bottom: -5px;
+      height: 3px;
+      background: var(--gold);
+      border-bottom: 1.5px solid var(--crimson);
+    }
+    .col-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--crimson);
+      color: var(--paper);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--gold);
+      padding: 9px 16px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      transition: transform 0.13s ease, box-shadow 0.13s ease;
+    }
+    .col-cta-pill:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--sky); }
+
+    .wrap {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 36px);
+    }
+
+    /* =========================================================================
+       COLLEGIATE POP HERO: Garamond Academic Charter × Pop Ben-Day Halftone
+       ========================================================================= */
+    .cp-hero {
+      margin-top: 22px;
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 9px 9px 0 var(--ink);
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.04fr);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Inner classical diploma hairline border */
+    .cp-hero::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(20, 17, 24, 0.22);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Left: Classical Garamond + Songti Manifesto colliding with Pop Stamps & Programme */
+    .cp-left {
+      padding: clamp(28px, 4vw, 52px) clamp(22px, 3.4vw, 44px);
+      border-right: 3px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      position: relative;
+      background: var(--paper);
+    }
+    .charter-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(20, 17, 24, 0.25);
+      flex-wrap: wrap;
+    }
+    .charter-eyebrow .roman {
+      font-family: var(--garamond);
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--crimson);
+    }
+    .pop-wuu-stamp {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 4px 10px;
+      font: 900 11.5px/1 var(--mono);
+      transform: rotate(-2deg);
+    }
+
+    .cp-headline-block { margin-top: 6px; }
+    .cp-h1 {
+      margin: 0;
+      font-family: var(--zh-serif);
+      font-weight: 800;
+      font-size: clamp(40px, 5vw, 74px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .cp-h1 .highlight-pop {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+    .cp-h1 .highlight-pop::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 6px;
+      height: 0.36em;
+      background: var(--gold);
+      z-index: -1;
+    }
+    .cp-latin-sub {
+      margin: 12px 0 0;
+      font-family: var(--garamond);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(20px, 2.3vw, 31px);
+      line-height: 1.22;
+      color: var(--crimson);
+      letter-spacing: 0.01em;
+    }
+    .cp-latin-sub b {
+      font-style: normal;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cp-body {
+      margin: 16px 0 0;
+      font-size: 15px;
+      line-height: 1.78;
+      color: #2E282F;
+      max-width: 46ch;
+    }
+    .cp-body .wuu-chip {
+      display: inline-block;
+      background: var(--sky);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      font: 800 12px/1 var(--mono);
+      padding: 2px 6px;
+      margin: 0 2px;
+      vertical-align: 1px;
+      transform: rotate(-3deg);
+    }
+
+    /* Classical Concert Programme Ledger with Pop Primary Number Tabs */
+    .programme-ledger {
+      border-top: 3px double var(--ink);
+      padding-top: 14px;
+    }
+    .ledger-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .ledger-cap strong {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--crimson);
+    }
+    .ledger-cap span {
+      font: 800 10.5px/1 var(--mono);
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .prog-row {
+      display: grid;
+      grid-template-columns: 36px 82px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(20, 17, 24, 0.22);
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .prog-row:last-child { border-bottom: 0; }
+    .prog-row:hover {
+      background: var(--gold);
+      transform: translateX(4px);
+    }
+    .prog-no {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-family: var(--garamond);
+      font-style: italic;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .prog-date {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 19px;
+      font-variant-numeric: oldstyle-nums;
+      color: var(--crimson);
+      white-space: nowrap;
+    }
+    .prog-title {
+      font-family: var(--zh-serif);
+      font-weight: 800;
+      font-size: 15.5px;
+      line-height: 1.25;
+      display: block;
+    }
+    .prog-venue {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .prog-arrow {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    /* Right: POP-ART HALFTONE SCTA CREST STAGE + ROTATING GARAMOND SEAL RING */
+    .cp-right {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(20px, 2.8vw, 32px);
+      background-color: var(--crimson);
+      overflow: hidden;
+      isolation: isolate;
+      transition: background-color 0.25s ease;
+    }
+    /* Ben-Day halftone field across the crimson academic banner */
+    .cp-dots-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: radial-gradient(rgba(255, 179, 16, 0.34) 2px, transparent 2px);
+      background-size: 11px 11px;
+      mask-image: radial-gradient(circle at 50% 48%, rgba(0,0,0,0.22) 18%, black 82%);
+      -webkit-mask-image: radial-gradient(circle at 50% 48%, rgba(0,0,0,0.22) 18%, black 82%);
+      pointer-events: none;
+    }
+    /* Diagonal Collegiate Ivy Repp-Tie Accent Ribbon in corner */
+    .repp-ribbon {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 170px;
+      height: 170px;
+      z-index: 1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--gold) 0 12px,
+        var(--ink) 12px 15px,
+        var(--sky) 15px 27px,
+        var(--ink) 27px 30px
+      );
+      clip-path: polygon(35% 0, 100% 0, 100% 65%);
+      opacity: 0.92;
+    }
+
+    .cp-stage-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .plate-roman {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 4px 11px;
+    }
+    .cp-modes {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .cp-mode-btn {
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.12s ease;
+    }
+    .cp-mode-btn:hover { background: var(--gold); }
+    .cp-mode-btn.active { background: var(--ink); color: var(--gold); border-color: var(--gold); }
+
+    /* Emblem Medallion: Rotating Garamond Circular Seal + Live Pop Halftone Canvas */
+    .crest-arena {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 18px 0;
+    }
+    .crest-medallion {
+      position: relative;
+      width: min(440px, 94%);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+    }
+    .garamond-ring-svg {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      animation: orbitSeal 58s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes orbitSeal {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .crest-plate-card {
+      width: 78%;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--gold), 13px 13px 0 var(--ink);
+      padding: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .crest-plate-card canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .crest-plate-footer {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(20, 17, 24, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--garamond);
+    }
+    .crest-plate-footer em { font-size: 14px; font-weight: 700; color: var(--crimson); }
+    .crest-plate-footer span { font: 800 10px/1 var(--mono); color: var(--muted); }
+
+    /* Two pinned real uncropped mini-posters on bottom of Hero Right */
+    .hero-pinned-strip {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 12px;
+      align-items: end;
+    }
+    .pinned-mini {
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 7px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .pinned-mini:hover { transform: translate(-2px, -3px); box-shadow: 7px 7px 0 var(--gold); }
+    .pinned-mini img {
+      height: 64px;
+      width: auto;
+      display: block;
+      border: 1px solid rgba(20, 17, 24, 0.25);
+      flex-shrink: 0;
+    }
+    .pinned-mini strong {
+      font-family: var(--zh-serif);
+      font-size: 13px;
+      display: block;
+      line-height: 1.25;
+    }
+    .pinned-mini small {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--crimson);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       THE CAMPUS BULLETIN ARCHIVE (Classical Double-Rule Poise × Wild Posters)
+       ========================================================================= */
+    .archive-banner {
+      margin-top: 48px;
+      border-top: 4px double var(--ink);
+      border-bottom: 2.5px solid var(--ink);
+      padding: 22px 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .archive-banner-title .en-kicker {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 20px;
+      color: var(--crimson);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .archive-banner-title h2 {
+      margin: 0;
+      font-family: var(--zh-serif);
+      font-weight: 800;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1.04;
+    }
+    .cp-view-switch {
+      display: inline-flex;
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--paper);
+    }
+    .cp-view-switch button {
+      border: 0;
+      background: transparent;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .cp-view-switch button + button { border-left: 2px solid var(--ink); }
+    .cp-view-switch button.active { background: var(--gold); color: var(--ink); }
+
+    /* Filter Ribbon */
+    .cp-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 0;
+      border-bottom: 1.5px solid rgba(20, 17, 24, 0.25);
+    }
+    .cpf-pill {
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .cpf-pill:hover { background: var(--gold); }
+    .cpf-pill.active { background: var(--crimson); color: var(--paper); }
+    .cpf-pill.shape.active { background: var(--sky); color: var(--ink); }
+    .cp-search {
+      margin-left: auto;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      padding: 7px 12px;
+      font-size: 13px;
+      width: 220px;
+      outline: none;
+    }
+
+    /* Free Original-Aspect-Ratio Masonry Wall */
+    .cp-wall {
+      margin-top: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .cp-col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .cp-poster-card {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 rgba(20, 17, 24, 0.14);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cp-poster-card:hover {
+      transform: translate(-3px, -4px);
+      box-shadow: 8px 8px 0 var(--crimson);
+      z-index: 3;
+    }
+    .cp-poster-card[data-accent="gold"]:hover { box-shadow: 8px 8px 0 var(--gold); }
+    .cp-poster-card[data-accent="sky"]:hover { box-shadow: 8px 8px 0 var(--sky); }
+
+    /* Classical Plate Header + Pop Color Seal */
+    .cp-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 11px;
+      border-bottom: 1px solid rgba(20, 17, 24, 0.22);
+    }
+    .cp-plate-id {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .cp-pop-badge {
+      font: 800 10.5px/1 var(--mono);
+      padding: 3px 7px;
+      border: 1.5px solid var(--ink);
+    }
+    .pb-red { background: var(--crimson); color: var(--paper); }
+    .pb-gold { background: var(--gold); color: var(--ink); }
+    .pb-sky { background: var(--sky); color: var(--ink); }
+
+    .cp-card-img {
+      padding: 10px 10px 0;
+    }
+    .cp-card-img img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(20, 17, 24, 0.14);
+    }
+    .cp-text-plaque {
+      aspect-ratio: 3 / 4;
+      background: var(--gold);
+      border: 2px solid var(--ink);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cp-text-plaque strong { font-family: var(--zh-serif); font-size: 24px; line-height: 1.2; }
+    .cp-card-foot {
+      padding: 11px 12px 13px;
+    }
+    .cp-card-foot h3 {
+      margin: 0;
+      font-family: var(--zh-serif);
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.32;
+    }
+    .cp-card-sub {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .cp-card-sub em {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 14px;
+      font-variant-numeric: oldstyle-nums;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    /* Collegiate Pop Interlude Plaque (Garamond Italic Monumental Year on Pop Primary Plate) */
+    .anno-plaque {
+      border: 2.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 20px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .anno-plaque::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(20, 17, 24, 0.25);
+      pointer-events: none;
+    }
+    .anno-plaque.ap-crimson { background: var(--crimson); color: var(--paper); }
+    .anno-plaque.ap-crimson::after { border-color: rgba(255, 253, 248, 0.35); }
+    .anno-plaque.ap-gold { background: var(--gold); color: var(--ink); }
+    .anno-plaque.ap-sky { background: var(--sky); color: var(--ink); }
+    .anno-kicker {
+      font-family: var(--garamond);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 11.5px;
+      opacity: 0.9;
+    }
+    .anno-year {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 0.98;
+      margin: 6px 0;
+    }
+    .anno-copy {
+      font-family: var(--zh-serif);
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    /* Chronological Academic Index with Live Poster Preview */
+    .cp-index-wrap {
+      display: none;
+      margin-top: 22px;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 370px);
+      gap: 28px;
+      align-items: start;
+    }
+    .cp-index-wrap.active { display: grid; }
+    .cp-idx-list {
+      border-top: 3px double var(--ink);
+      background: var(--paper);
+      border-left: 2px solid var(--ink);
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+    .cp-idx-row {
+      display: grid;
+      grid-template-columns: 98px minmax(0, 1.4fr) minmax(0, 1fr) 74px;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(20, 17, 24, 0.18);
+      cursor: pointer;
+    }
+    .cp-idx-row:hover, .cp-idx-row.selected { background: var(--gold); }
+    .cp-idx-date {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 16.5px;
+      font-variant-numeric: oldstyle-nums;
+      color: var(--crimson);
+    }
+    .cp-idx-title { font-family: var(--zh-serif); font-weight: 800; font-size: 15px; }
+    .cp-idx-venue { font-size: 12.5px; color: var(--muted); }
+    .cp-idx-ratio { font: 700 11px/1 var(--mono); text-align: right; }
+
+    .cp-idx-preview {
+      position: sticky;
+      top: 90px;
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--sky);
+      padding: 16px;
+    }
+    .cp-idx-preview img {
+      display: block;
+      width: 100%;
+      max-height: 430px;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid rgba(20, 17, 24, 0.2);
+    }
+
+    /* Collegiate Roll: 30 Campus Circles */
+    .roll-section {
+      margin-top: 60px;
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--gold);
+      background: var(--paper);
+      padding: clamp(22px, 3vw, 38px);
+      position: relative;
+    }
+    .roll-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 3px double var(--ink);
+    }
+    .roll-head h2 { margin: 0; font-family: var(--zh-serif); font-size: clamp(26px, 3vw, 38px); }
+    .roll-head em { font-family: var(--garamond); font-style: italic; font-size: 20px; color: var(--crimson); }
+    .roll-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
+      gap: 12px;
+    }
+    .roll-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border: 1.5px solid rgba(20, 17, 24, 0.35);
+      background: var(--ivory);
+      transition: all 0.14s ease;
+    }
+    .roll-card:hover {
+      background: var(--gold);
+      border-color: var(--ink);
+      box-shadow: 4px 4px 0 var(--crimson);
+      transform: translate(-2px, -2px);
+    }
+    .roll-card img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      background: #FFF;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .roll-card strong { font-family: var(--zh-serif); font-size: 14.5px; display: block; line-height: 1.25; }
+    .roll-card span { font-size: 11.5px; color: var(--muted); display: block; margin-top: 2px; }
+
+    .cp-foot {
+      margin: 52px 0 90px;
+      border: 3px solid var(--ink);
+      background: var(--ink);
+      color: var(--ivory);
+      padding: 30px 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cp-foot h3 {
+      margin: 0 0 6px;
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 30px;
+      color: var(--gold);
+    }
+    .cp-foot p { margin: 0; font-size: 13.5px; color: #D8D1C7; max-width: 58ch; line-height: 1.65; }
+
+    @media (max-width: 1040px) {
+      .cp-hero { grid-template-columns: 1fr; }
+      .cp-left { border-right: 0; border-bottom: 3px solid var(--ink); }
+      .cp-index-wrap.active { grid-template-columns: 1fr; }
+      .cp-idx-preview { position: static; }
+    }
+    @media (max-width: 720px) {
+      .col-head-inner { grid-template-columns: 1fr auto; }
+      .col-nav { display: none; }
+      .hero-pinned-strip { grid-template-columns: 1fr; }
+      .cp-idx-row { grid-template-columns: 84px 1fr; }
+      .cp-idx-venue, .cp-idx-ratio { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gazette-top">
+    <div class="gazette-top-inner">
+      <span data-brand-mask>SHANGHAI COLLEGIATE TOUHOU ASSOCIATION · <em>Est. Nov. MMXXIII</em></span>
+      <span class="ryb-pip">
+        <em style="margin-right:8px">Vol. IV — Collegiate Pop Edition</em>
+        <i style="background:#990033"></i>
+        <i style="background:#FFB310"></i>
+        <i style="background:#56A0D3"></i>
+      </span>
+    </div>
+  </div>
+
+  <header class="col-head">
+    <div class="col-head-inner">
+      <a class="col-brand" href="#top" data-brand-mask>
+        <img src="/Logos/submark_1%E6%A0%85%E6%A0%BC%E7%89%88%E5%BD%A9%E8%89%B2%E5%B8%A6%E8%BE%B9%E8%B7%9D.png" alt="SCTA 校徽" />
+        <div>
+          <div class="col-brand-zh">上海高校东方联合会</div>
+          <div class="col-brand-en">Shanghai Collegiate Touhou Association</div>
+        </div>
+      </a>
+      <nav class="col-nav">
+        <a href="#top" class="active">学院波普<small>Collegiate Pop</small></a>
+        <a href="#bulletin">海报公告栏<small>Poster Archive</small></a>
+        <a href="#bulletin" id="navToLedger">编年索引<small>Chronicle</small></a>
+        <a href="#roll">成员高校<small>30 Campuses</small></a>
+      </nav>
+      <a class="col-cta-pill" href="#bulletin">浏览 36 场原稿 ↓</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- COLLEGIATE POP HERO -->
+    <section class="cp-hero">
+      <div class="cp-left">
+        <div>
+          <div class="charter-eyebrow">
+            <span class="roman">Anno MMXIX — MMXXVI · XXX Campuses</span>
+            <span class="pop-wuu-stamp">GARAMOND × BEN-DAY POP!</span>
+          </div>
+
+          <div class="cp-headline-block" data-brand-mask>
+            <h1 class="cp-h1">
+              幻想乡的<span class="highlight-pop">弹幕</span>，<br />现实中的交流。
+            </h1>
+            <p class="cp-latin-sub">
+              <b>Danmaku</b> in Gensokyo, <em>Fellowship</em> across Shanghai’s Campuses.
+            </p>
+            <p class="cp-body">
+              地处上海爱丽丝幻乐团字面上的应许之地<span class="wuu-chip">（雾）</span>。用古典 Garamond 的学院庄严铭刻 2019 年以来的每一场聚会，用红黄蓝波普墨点与原比例海报墙，留住三十所高校社团自由生长的同人灵魂。
+            </p>
+          </div>
+        </div>
+
+        <div class="programme-ledger">
+          <div class="ledger-cap">
+            <strong>December Programme · 近期活动节目单</strong>
+            <span>CLICK ANY ROW FOR FULL POSTER ↗</span>
+          </div>
+          <div id="programmeRows"></div>
+        </div>
+      </div>
+
+      <div class="cp-right" id="cpStage">
+        <div class="cp-dots-bg" id="cpDotsBg" aria-hidden="true"></div>
+        <div class="repp-ribbon" aria-hidden="true"></div>
+
+        <div class="cp-stage-top">
+          <span class="plate-roman" id="cpPlateRoman">Plate I · Crimson Pop Crest</span>
+          <div class="cp-modes" id="cpModeBar">
+            <button type="button" class="cp-mode-btn active" data-mode="crimson">绯红波普徽章</button>
+            <button type="button" class="cp-mode-btn" data-mode="sky">晴空撞色版</button>
+            <button type="button" class="cp-mode-btn" data-mode="ivory1984">1984 学院象牙</button>
+            <button type="button" class="cp-mode-btn" data-mode="seal">圆形校徽网点</button>
+          </div>
+        </div>
+
+        <div class="crest-arena" data-brand-mask>
+          <div class="crest-medallion">
+            <!-- Rotating Classical Garamond Seal Ring -->
+            <svg class="garamond-ring-svg" viewBox="0 0 400 400" aria-hidden="true">
+              <defs>
+                <path id="sctaSealPath" d="M 200,200 m -168,0 a 168,168 0 1,1 336,0 a 168,168 0 1,1 -336,0" />
+              </defs>
+              <text id="sealRingText" fill="#FFFDF8" font-family="EB Garamond, Baskerville, Georgia, serif" font-size="14.5" font-weight="600" letter-spacing="4.2">
+                <textPath href="#sctaSealPath" startOffset="0%">
+                  ✦ SHANGHAI COLLEGIATE TOUHOU ASSOCIATION ✦ EST. MMXXIII ✦ COLLEGIATE POP ARCHIVE ✦
+                </textPath>
+              </text>
+            </svg>
+
+            <div class="crest-plate-card" id="crestPlateCard">
+              <canvas id="cpHalftoneCanvas" aria-label="学院波普网点 SCTA 徽标"></canvas>
+              <div class="crest-plate-footer">
+                <em id="cpPlateCap">Alice Margatroid · RYB Halftone</em>
+                <span>18° / 8° / 75°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-pinned-strip" id="heroPinnedStrip"></div>
+      </div>
+    </section>
+
+    <!-- FREE ORIGINAL-RATIO CAMPUS BULLETIN POSTER ARCHIVE -->
+    <section id="bulletin">
+      <div class="archive-banner">
+        <div class="archive-banner-title">
+          <span class="en-kicker">Campus Bulletin &amp; Exhibition Plates · 2019–2026</span>
+          <h2>自由海报公告栏 · 36 场原比例实录</h2>
+        </div>
+        <div class="cp-view-switch" role="tablist">
+          <button type="button" class="active" id="cpBtnWall">校园公告海报墙</button>
+          <button type="button" id="cpBtnIndex">编年学术索引</button>
+        </div>
+      </div>
+
+      <div class="cp-filter-bar">
+        <div style="display:flex;flex-wrap:wrap;gap:6px" id="cpCatBar"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px" id="cpShapeBar"></div>
+        <input class="cp-search" type="search" id="cpSearch" placeholder="检索活动、学校、场馆..." />
+      </div>
+
+      <div class="cp-wall" id="cpWall"></div>
+
+      <div class="cp-index-wrap" id="cpIndexWrap">
+        <div class="cp-idx-list" id="cpIdxList"></div>
+        <aside class="cp-idx-preview" id="cpIdxPreview"></aside>
+      </div>
+    </section>
+
+    <!-- COLLEGIATE ROLL -->
+    <section class="roll-section" id="roll">
+      <div class="roll-head">
+        <h2>成员高校社团名录</h2>
+        <em>Collegiate Roll · XXX Institutions</em>
+      </div>
+      <div class="roll-grid" id="rollGrid"></div>
+    </section>
+
+    <footer class="cp-foot" data-brand-mask>
+      <div>
+        <h3>Collegiate Pop · Shanghai Collegiate Touhou Association</h3>
+        <p>Demo D《Collegiate Pop · 学院波普》：保留 Garamond 纤细锐利的古典衬线、斜体与旧式数字骨相，与红黄蓝 Ben-Day 波普印刷网点、旋转校徽铭文及 100% 原比例自由海报墙形成高张力二重奏——一本正经地办最自由的高校东方同人祭典。</p>
+      </div>
+      <div class="ryb-pip" style="gap:8px">
+        <span style="background:#990033;color:#FFFDF8;padding:6px 10px;border:2px solid #FAF6EC;font:700 11px/1 var(--mono)">#990033</span>
+        <span style="background:#FFB310;color:#141118;padding:6px 10px;border:2px solid #FAF6EC;font:700 11px/1 var(--mono)">#FFB310</span>
+        <span style="background:#56A0D3;color:#141118;padding:6px 10px;border:2px solid #FAF6EC;font:700 11px/1 var(--mono)">#56A0D3</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/scta-data.js"></script>
+  <script src="/halftone.js"></script>
+  <script src="/studio.js"></script>
+  <script>
+    (function () {
+      initSCTAStudio('d');
+      const { activities, schools } = window.SCTA_DATA;
+      const { renderSCTAHalftone } = window.SCTAHalftone;
+
+      const monthNames = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
+      function formatGaramondDate(iso) {
+        const parts = iso.split('-');
+        if (parts.length < 3) return iso;
+        const m = monthNames[Math.max(0, Number(parts[1]) - 1)] || parts[1];
+        return `${m} ${parts[2]}`;
+      }
+      function toRoman(num) {
+        const map = [[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+        let n = num, out = '';
+        for (const [v, s] of map) { while (n >= v) { out += s; n -= v; } }
+        return out;
+      }
+
+      // 1. Upcoming Concert Programme Ledger
+      const upcoming = activities.filter(a => a.upcoming).sort((a, b) => a.date.localeCompare(b.date));
+      const numColors = [
+        'background:#990033;color:#FFFDF8',
+        'background:#FFB310;color:#141118',
+        'background:#56A0D3;color:#141118',
+      ];
+      document.getElementById('programmeRows').innerHTML = upcoming.slice(0, 3).map((ev, i) => `
+        <div class="prog-row" data-slug="${escapeHtml(ev.slug)}">
+          <span class="prog-no" style="${numColors[i % 3]}">${toRoman(i + 1)}</span>
+          <span class="prog-date">${formatGaramondDate(ev.date)}</span>
+          <div>
+            <span class="prog-title">${escapeHtml(ev.title)}</span>
+            <span class="prog-venue">${escapeHtml(ev.venue)}</span>
+          </div>
+          <span class="prog-arrow">→</span>
+        </div>
+      `).join('');
+      document.querySelectorAll('.prog-row').forEach(r => {
+        r.addEventListener('click', () => {
+          const i = activities.findIndex(a => a.slug === r.dataset.slug);
+          if (i >= 0) window.SCTAStudio.openLightbox(activities, i);
+        });
+      });
+
+      // 2. Hero Pinned Real Uncropped Posters (Wide 1.78 + Upcoming 0.72)
+      const wideEv = activities.find(a => a.slug === 'mingzhuyan-2026') || activities.find(a => a.shape === 'landscape');
+      const nextEv = upcoming[0] || activities[0];
+      document.getElementById('heroPinnedStrip').innerHTML = [wideEv, nextEv].filter(Boolean).map(ev => `
+        <div class="pinned-mini" data-slug="${escapeHtml(ev.slug)}">
+          <img src="${encodeURI(ev.poster)}" alt="${escapeHtml(ev.title)}" />
+          <div>
+            <strong>${escapeHtml(ev.title)}</strong>
+            <small>${formatGaramondDate(ev.date)}, ${ev.year} · ${ev.ratio.toFixed(2)}:1</small>
+          </div>
+        </div>
+      `).join('');
+      document.querySelectorAll('.pinned-mini').forEach(el => {
+        el.addEventListener('click', () => {
+          const i = activities.findIndex(a => a.slug === el.dataset.slug);
+          if (i >= 0) window.SCTAStudio.openLightbox(activities, i);
+        });
+      });
+
+      // 3. Collegiate Pop Halftone Crest Switcher
+      const cpStage = document.getElementById('cpStage');
+      const cpDotsBg = document.getElementById('cpDotsBg');
+      const sealRingText = document.getElementById('sealRingText');
+      const cpPlateRoman = document.getElementById('cpPlateRoman');
+      const cpPlateCap = document.getElementById('cpPlateCap');
+      const cpCanvas = document.getElementById('cpHalftoneCanvas');
+
+      async function setCrestMode(mode) {
+        document.querySelectorAll('#cpModeBar button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+        if (mode === 'crimson') {
+          cpStage.style.backgroundColor = '#990033';
+          cpDotsBg.style.backgroundImage = 'radial-gradient(rgba(255, 179, 16, 0.36) 2px, transparent 2px)';
+          sealRingText.setAttribute('fill', '#FFFDF8');
+          cpPlateRoman.textContent = 'Plate I · Crimson Pop Crest';
+          cpPlateCap.textContent = 'Alice Margatroid · RYB Halftone';
+          await renderSCTAHalftone(cpCanvas, {
+            src: '/Logos/%E4%B8%8A%E6%B5%B7.png',
+            size: 500,
+            dotStep: 7.0,
+            palette: { bg: '#FFFDF8', paper: '#FFFFFF', red: '#990033', gold: '#FFB310', blue: '#56A0D3', ink: '#141118' },
+            shift: { red: [3, -2], gold: [-2, 1], blue: [2, 3], ink: [0, 0] },
+            drawOutline: true,
+            bgDots: true,
+            bgDotColor: 'rgba(153, 0, 51, 0.14)',
+          });
+        } else if (mode === 'sky') {
+          cpStage.style.backgroundColor = '#56A0D3';
+          cpDotsBg.style.backgroundImage = 'radial-gradient(rgba(153, 0, 51, 0.28) 2px, transparent 2px)';
+          sealRingText.setAttribute('fill', '#141118');
+          cpPlateRoman.textContent = 'Plate II · Cambridge Sky Pop';
+          cpPlateCap.textContent = 'Collegiate Sky · Screenprint';
+          await renderSCTAHalftone(cpCanvas, {
+            src: '/Logos/%E4%B8%8A%E6%B5%B7.png',
+            size: 500,
+            dotStep: 7.2,
+            palette: { bg: '#FFF9EB', paper: '#FFFFFF', red: '#C40042', gold: '#FFB310', blue: '#2E86C1', ink: '#141118' },
+            shift: { red: [4, -2], gold: [-3, 2], blue: [2, 3], ink: [0, 0] },
+            drawOutline: true,
+            bgDots: true,
+            bgDotColor: 'rgba(86, 160, 211, 0.24)',
+          });
+        } else if (mode === 'ivory1984') {
+          cpStage.style.backgroundColor = '#FFB310';
+          cpDotsBg.style.backgroundImage = 'radial-gradient(rgba(20, 17, 24, 0.16) 1.8px, transparent 1.8px)';
+          sealRingText.setAttribute('fill', '#141118');
+          cpPlateRoman.textContent = 'Plate III · 1984 Garamond Pop';
+          cpPlateCap.textContent = 'Think Different · Gensokyo';
+          await renderSCTAHalftone(cpCanvas, {
+            src: '/Logos/%E4%B8%8A%E6%B5%B7.png',
+            size: 500,
+            dotStep: 6.4,
+            palette: { bg: '#FAF6EC', paper: '#FFFFFF', red: '#990033', gold: '#FFB310', blue: '#56A0D3', ink: '#141118' },
+            shift: { red: [2, -1], gold: [-1, 1], blue: [1, 2], ink: [0, 0] },
+            drawOutline: true,
+            bgDots: false,
+          });
+        } else if (mode === 'seal') {
+          cpStage.style.backgroundColor = '#141118';
+          cpDotsBg.style.backgroundImage = 'radial-gradient(rgba(255, 179, 16, 0.32) 2px, transparent 2px)';
+          sealRingText.setAttribute('fill', '#FFB310');
+          cpPlateRoman.textContent = 'Plate IV · Garamond Seal Halftone';
+          cpPlateCap.textContent = 'Official SCTA Circular Seal';
+          await renderSCTAHalftone(cpCanvas, {
+            src: '/Logos/submark_1%E6%A0%85%E6%A0%BC%E7%89%88%E5%BD%A9%E8%89%B2%E5%B8%A6%E8%BE%B9%E8%B7%9D.png',
+            size: 520,
+            dotStep: 6.2,
+            palette: { bg: '#FFFDF8', paper: '#FFFFFF', red: '#990033', gold: '#FFB310', blue: '#56A0D3', ink: '#141118' },
+            shift: { red: [2, -1], gold: [-1, 1], blue: [2, 2], ink: [0, 0] },
+            drawOutline: false,
+            bgDots: true,
+            bgDotColor: 'rgba(153, 0, 51, 0.12)',
+          });
+        }
+      }
+      document.querySelectorAll('#cpModeBar button').forEach(b => b.addEventListener('click', () => setCrestMode(b.dataset.mode)));
+      setCrestMode('crimson');
+
+      // 4. Bulletin Poster Wall + Academic Chronicle Index
+      let state = { cat: '全部', shape: '全部', q: '', view: 'wall' };
+      const cats = ['全部', '例会', 'LIVE', 'THO', '社团活动'];
+      const shapes = [
+        ['全部', '全比例'],
+        ['landscape', '横幅宽画'],
+        ['tall', '超长竖卷'],
+        ['square', '方形'],
+        ['portrait', '竖版海报'],
+      ];
+
+      function renderFilters() {
+        document.getElementById('cpCatBar').innerHTML = cats.map(c =>
+          `<button type="button" class="cpf-pill ${state.cat === c ? 'active' : ''}" data-cat="${c}">${c}</button>`
+        ).join('');
+        document.getElementById('cpShapeBar').innerHTML = shapes.map(([k, l]) =>
+          `<button type="button" class="cpf-pill shape ${state.shape === k ? 'active' : ''}" data-shape="${k}">${l}</button>`
+        ).join('');
+        document.querySelectorAll('#cpCatBar button').forEach(b => b.addEventListener('click', () => {
+          state.cat = b.dataset.cat; renderFilters(); renderArchive();
+        }));
+        document.querySelectorAll('#cpShapeBar button').forEach(b => b.addEventListener('click', () => {
+          state.shape = b.dataset.shape; renderFilters(); renderArchive();
+        }));
+      }
+
+      function getFiltered() {
+        const q = state.q.trim().toLowerCase();
+        return activities.filter(a => {
+          if (state.cat !== '全部' && a.category !== state.cat) return false;
+          if (state.shape !== '全部' && a.shape !== state.shape) return false;
+          if (q && !`${a.title} ${a.venue} ${a.schools.join(' ')} ${a.year}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function getColCount() {
+        const w = window.innerWidth;
+        if (w < 600) return 1;
+        if (w < 920) return 2;
+        if (w < 1260) return 3;
+        return 4;
+      }
+
+      const accents = [
+        { cls: 'pb-red', accent: 'red' },
+        { cls: 'pb-gold', accent: 'gold' },
+        { cls: 'pb-sky', accent: 'sky' },
+      ];
+
+      function renderWall(list) {
+        const wall = document.getElementById('cpWall');
+        const colCount = getColCount();
+        const cols = Array.from({ length: colCount }, () => ({ items: [], h: 0 }));
+
+        const plaques = new Map([
+          [4, { cls: 'ap-crimson', kicker: 'Collegiate Chronicle', year: '2026', copy: '十一场跨校例会与演出现场，在百年校园里继续生长的东方同人祭典。' }],
+          [12, { cls: 'ap-gold', kicker: 'Typography × Pop', year: 'Garamond', copy: '保留古典衬线纤细锐利的学术骨相，直撞三原色印刷网点与自由海报墙。' }],
+          [22, { cls: 'ap-sky', kicker: 'Original Proportion', year: 'No Crop', copy: '1.78 横幅、0.56 超长竖卷、1:1 方图与标准竖版，全数尊重创作者原边缘。' }],
+        ]);
+        const showPlaques = state.cat === '全部' && state.shape === '全部' && !state.q.trim() && colCount >= 3;
+
+        list.forEach((ev, idx) => {
+          if (showPlaques && plaques.has(idx)) {
+            const p = plaques.get(idx);
+            const shortest = cols.reduce((a, b) => (a.h <= b.h ? a : b));
+            shortest.items.push({ type: 'plaque', data: p });
+            shortest.h += 0.65;
+          }
+          const shortest = cols.reduce((a, b) => (a.h <= b.h ? a : b));
+          shortest.items.push({ type: 'ev', ev, idx });
+          shortest.h += ev.poster ? (1 / Math.max(0.5, Math.min(2.0, ev.ratio))) + 0.38 : 1.45;
+        });
+
+        wall.innerHTML = cols.map(col => `
+          <div class="cp-col">
+            ${col.items.map(it => {
+              if (it.type === 'plaque') {
+                const p = it.data;
+                return `
+                  <div class="anno-plaque ${p.cls}">
+                    <div class="anno-kicker">${p.kicker}</div>
+                    <div class="anno-year">${p.year}</div>
+                    <div class="anno-copy">${p.copy}</div>
+                  </div>
+                `;
+              }
+              const { ev, idx } = it;
+              const ac = accents[idx % 3];
+              return `
+                <article class="cp-poster-card" data-accent="${ac.accent}" data-idx="${idx}">
+                  <div class="cp-card-head">
+                    <span class="cp-plate-id">Plate ${toRoman(idx + 1)}</span>
+                    <span class="cp-pop-badge ${ac.cls}">${escapeHtml(ev.category)} · ${ev.year}</span>
+                  </div>
+                  <div class="cp-card-img">
+                    ${ev.poster
+                      ? `<img src="${encodeURI(ev.poster)}" width="${ev.width}" height="${ev.height}" loading="lazy" alt="${escapeHtml(ev.title)}" />`
+                      : `<div class="cp-text-plaque"><span style="font-family:var(--garamond);font-style:italic;font-size:18px">${formatGaramondDate(ev.date)}, ${ev.year}</span><strong>${escapeHtml(ev.title)}</strong><span style="font:700 11px/1 var(--mono)">TEXT ARCHIVE RECORD</span></div>`}
+                  </div>
+                  <div class="cp-card-foot">
+                    <h3>${escapeHtml(ev.title)}</h3>
+                    <div class="cp-card-sub">
+                      <em>${formatGaramondDate(ev.date)}, ${ev.year}</em>
+                      <span>${ev.poster ? ev.ratio.toFixed(2) + ' : 1' : '无海报原档'}</span>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `).join('');
+
+        wall.querySelectorAll('.cp-poster-card').forEach(c => {
+          c.addEventListener('click', () => window.SCTAStudio.openLightbox(list, Number(c.dataset.idx)));
+        });
+      }
+
+      function renderIdxPreview(ev) {
+        const box = document.getElementById('cpIdxPreview');
+        if (!ev) return;
+        box.innerHTML = `
+          <div style="font-family:var(--garamond);font-style:italic;color:var(--crimson);font-size:15px;margin-bottom:8px">
+            Original Aspect Preview · ${ev.poster ? ev.ratio.toFixed(2) + ' : 1' : 'Text Record'}
+          </div>
+          ${ev.poster
+            ? `<img src="${encodeURI(ev.poster)}" alt="${escapeHtml(ev.title)}" />`
+            : `<div style="aspect-ratio:3/4;background:var(--gold);padding:20px;display:flex;align-items:end;font-family:var(--zh-serif);font-size:22px;font-weight:800">${escapeHtml(ev.title)}</div>`}
+          <h4 style="margin:12px 0 4px;font-family:var(--zh-serif);font-size:17px">${escapeHtml(ev.title)}</h4>
+          <div style="font-size:12.5px;color:var(--muted)">${ev.date} · ${escapeHtml(ev.venue)}</div>
+          <p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#2E282F">${escapeHtml(ev.summary)}</p>
+        `;
+      }
+
+      function renderIndex(list) {
+        const el = document.getElementById('cpIdxList');
+        el.innerHTML = list.map((ev, idx) => `
+          <div class="cp-idx-row ${idx === 0 ? 'selected' : ''}" data-idx="${idx}">
+            <span class="cp-idx-date">${ev.date}</span>
+            <span class="cp-idx-title">${escapeHtml(ev.title)}</span>
+            <span class="cp-idx-venue">${escapeHtml(ev.venue)}</span>
+            <span class="cp-idx-ratio">${ev.poster ? ev.ratio.toFixed(2) + ':1' : 'TEXT'}</span>
+          </div>
+        `).join('');
+        renderIdxPreview(list[0]);
+        el.querySelectorAll('.cp-idx-row').forEach(r => {
+          const idx = Number(r.dataset.idx);
+          r.addEventListener('mouseenter', () => {
+            el.querySelectorAll('.cp-idx-row.selected').forEach(x => x.classList.remove('selected'));
+            r.classList.add('selected');
+            renderIdxPreview(list[idx]);
+          });
+          r.addEventListener('click', () => window.SCTAStudio.openLightbox(list, idx));
+        });
+      }
+
+      function renderArchive() {
+        const list = getFiltered();
+        const wall = document.getElementById('cpWall');
+        const idxWrap = document.getElementById('cpIndexWrap');
+        if (state.view === 'wall') {
+          wall.style.display = 'flex';
+          idxWrap.classList.remove('active');
+          renderWall(list);
+        } else {
+          wall.style.display = 'none';
+          idxWrap.classList.add('active');
+          renderIndex(list);
+        }
+      }
+
+      function setView(v) {
+        state.view = v;
+        document.getElementById('cpBtnWall').classList.toggle('active', v === 'wall');
+        document.getElementById('cpBtnIndex').classList.toggle('active', v === 'index');
+        renderArchive();
+      }
+      document.getElementById('cpBtnWall').addEventListener('click', () => setView('wall'));
+      document.getElementById('cpBtnIndex').addEventListener('click', () => setView('index'));
+      document.getElementById('navToLedger').addEventListener('click', () => setView('index'));
+      document.getElementById('cpSearch').addEventListener('input', e => {
+        state.q = e.target.value; renderArchive();
+      });
+
+      let lastCols = getColCount();
+      window.addEventListener('resize', () => {
+        const c = getColCount();
+        if (c !== lastCols) { lastCols = c; if (state.view === 'wall') renderArchive(); }
+      });
+
+      // Collegiate Roll
+      document.getElementById('rollGrid').innerHTML = schools.map(s => `
+        <div class="roll-card">
+          <img src="${encodeURI(s.logo)}" loading="lazy" alt="${escapeHtml(s.name)}" />
+          <div>
+            <strong>${escapeHtml(s.name)}</strong>
+            <span>${escapeHtml((s.groups[0] && s.groups[0].name) || '成员社团')}</span>
+          </div>
+        </div>
+      `).join('');
+
+      renderFilters();
+      renderArchive();
+    })();
+  </script>
+</body>
+</html>

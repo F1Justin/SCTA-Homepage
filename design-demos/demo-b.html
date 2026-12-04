@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo B · Riso Zine 同人套印本 — 上海高校东方联合会 SCTA</title>
+  <style>
+    @font-face {
+      font-family: 'SCTA Print';
+      src: url('/fonts/scta-print.woff2') format('woff2');
+      font-weight: 400 900;
+      font-display: swap;
+    }
+    :root {
+      --riso-red: #C40042;
+      --riso-gold: #FFBE0B;
+      --riso-blue: #2F8FD6;
+      --ink: #1B171D;
+      --paper: #F4EFE2;
+      --sheet: #FBF8F0;
+      --muted: #655C5F;
+      --rule: rgba(27, 23, 29, 0.22);
+      --display: 'SCTA Print', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(27, 23, 29, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(196, 0, 66, 0.03) 1px, transparent 0);
+      background-size: 16px 16px, 24px 24px;
+      background-position: 0 0, 8px 8px;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    /* Printer's Color Calibration Strip */
+    .press-calib {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px clamp(14px, 3vw, 38px);
+      border-bottom: 1px solid var(--rule);
+      font: 700 10.5px/1 var(--mono);
+      letter-spacing: 0.06em;
+      background: var(--sheet);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .calib-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .calib-swatches i {
+      width: 24px;
+      height: 11px;
+      display: inline-block;
+    }
+    .calib-overprint {
+      display: inline-flex;
+      align-items: center;
+      isolation: isolate;
+    }
+    .calib-overprint b {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      mix-blend-mode: multiply;
+    }
+    .calib-overprint b + b { margin-left: -5px; }
+
+    /* Header */
+    .zine-head {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(244, 239, 226, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .zine-head-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px clamp(14px, 3vw, 38px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .zine-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .zine-brand img { height: 34px; width: auto; }
+    .zine-brand strong {
+      font-family: var(--display);
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .zine-brand span {
+      display: block;
+      font: 700 10px/1.1 var(--mono);
+      color: var(--riso-red);
+      letter-spacing: 0.08em;
+    }
+    .zine-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .zine-nav a {
+      text-decoration: none;
+      padding: 4px 0;
+      position: relative;
+    }
+    .zine-nav a:hover::after, .zine-nav a.active::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 3px;
+      background: var(--riso-red);
+      mix-blend-mode: multiply;
+    }
+    .plate-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 700 11px/1 var(--mono);
+      background: var(--sheet);
+      border: 1px solid var(--ink);
+      padding: 5px 10px;
+    }
+    .plate-ctrl input[type="range"] { width: 76px; accent-color: var(--riso-red); cursor: pointer; }
+
+    .wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 clamp(14px, 3vw, 38px);
+    }
+
+    /* HERO: Open Risograph Zine Spread with Karel Martens Multiply Overprint */
+    .zine-spread {
+      margin-top: 24px;
+      background: var(--sheet);
+      border: 1.5px solid var(--ink);
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      isolation: isolate;
+      overflow: hidden;
+    }
+    /* Printer crop marks */
+    .crop-mark {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .crop-mark::before, .crop-mark::after {
+      content: '';
+      position: absolute;
+      background: var(--ink);
+    }
+    .crop-mark::before { left: 7px; top: 0; width: 1px; height: 15px; }
+    .crop-mark::after { top: 7px; left: 0; width: 15px; height: 1px; }
+    .cm-tl { top: 8px; left: 8px; }
+    .cm-tr { top: 8px; right: 8px; }
+    .cm-bl { bottom: 8px; left: 8px; }
+    .cm-br { bottom: 8px; right: 8px; }
+
+    /* Left spread page: Overprint Typography + Live Halftone Riso Alice */
+    .spread-left {
+      padding: clamp(24px, 3.6vw, 46px);
+      border-right: 1.5px dashed rgba(27, 23, 29, 0.35);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    /* Karel Martens multiply geometric overlays */
+    .overprint-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .op-shape {
+      position: absolute;
+      mix-blend-mode: multiply;
+      transition: transform 0.25s ease;
+    }
+    .op-circle-gold {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 190, 11, 0.55);
+      right: -36px;
+      top: -40px;
+    }
+    .op-bar-blue {
+      width: 140px;
+      height: 280px;
+      background: rgba(47, 143, 214, 0.34);
+      right: 72px;
+      top: 40px;
+    }
+    .op-tri-red {
+      width: 190px;
+      height: 190px;
+      background: rgba(196, 0, 66, 0.24);
+      left: -40px;
+      bottom: 70px;
+      clip-path: polygon(0 100%, 100% 100%, 0 0);
+    }
+
+    .spread-meta {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      font: 700 11px/1.2 var(--mono);
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 10px;
+    }
+    .spread-center {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(150px, 0.85fr);
+      align-items: center;
+      gap: 16px;
+    }
+    .spread-h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(36px, 4.4vw, 66px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+    .spread-h1 .op-word {
+      display: inline-block;
+      position: relative;
+      color: var(--riso-red);
+    }
+    .spread-h1 .op-word::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 3px;
+      top: 2px;
+      color: var(--riso-blue);
+      mix-blend-mode: multiply;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .spread-lead {
+      margin: 14px 0 0;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #342D32;
+      max-width: 38ch;
+    }
+    .riso-emblem-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .riso-emblem-box canvas {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+    .riso-emblem-cap {
+      font: 700 10px/1.2 var(--mono);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Upcoming Print Slips inside left spread */
+    .spread-slips {
+      position: relative;
+      z-index: 2;
+      border-top: 1.5px solid var(--ink);
+      padding-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .slip-row {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--rule);
+      background: rgba(251, 248, 240, 0.85);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .slip-row:hover {
+      background: rgba(255, 190, 11, 0.4);
+      border-color: var(--ink);
+    }
+    .slip-date {
+      font: 800 12px/1 var(--mono);
+      color: var(--riso-red);
+    }
+    .slip-title { font-weight: 800; font-size: 14px; }
+    .slip-venue { font-size: 11.5px; color: var(--muted); display: block; margin-top: 2px; }
+    .slip-arrow { font: 800 13px/1 var(--mono); }
+
+    /* Right spread page: Multi-Proportion Uncropped Proof Pinboard */
+    .spread-right {
+      padding: clamp(20px, 3vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      background:
+        linear-gradient(90deg, rgba(27,23,29,0.03) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(rgba(27,23,29,0.03) 1px, transparent 1px) 0 0 / 28px 28px,
+        var(--sheet);
+    }
+    .proof-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font: 700 11px/1 var(--mono);
+      color: var(--muted);
+    }
+    .proof-trio {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .proof-stack { display: flex; flex-direction: column; gap: 16px; }
+    .proof-sheet {
+      background: #FFF;
+      padding: 8px;
+      border: 1px solid rgba(27, 23, 29, 0.35);
+      box-shadow: 0 10px 26px rgba(27, 23, 29, 0.08);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .proof-sheet:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 8px 0 rgba(196, 0, 66, 0.28);
+    }
+    .proof-sheet img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .proof-tag {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font: 700 10.5px/1.2 var(--mono);
+      color: var(--muted);
+      gap: 6px;
+    }
+    .proof-tag b { color: var(--ink); font-family: var(--sans); font-size: 12px; }
+    .proof-tape {
+      position: absolute;
+      top: -7px;
+      left: 16px;
+      width: 44px;
+      height: 13px;
+      mix-blend-mode: multiply;
+      opacity: 0.78;
+    }
+
+    /* ARCHIVE SECTION: True Justified Horizontal Contact-Sheet Rows + Hover-Preview Index */
+    .archive-head {
+      margin-top: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .archive-head h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(28px, 3.6vw, 48px);
+      line-height: 1;
+      letter-spacing: -0.025em;
+    }
+    .archive-head p {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .mode-tabs {
+      display: inline-flex;
+      border: 1.5px solid var(--ink);
+      background: var(--sheet);
+    }
+    .mode-tabs button {
+      border: 0;
+      background: transparent;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .mode-tabs button + button { border-left: 1.5px solid var(--ink); }
+    .mode-tabs button.active {
+      background: var(--riso-gold);
+      color: var(--ink);
+    }
+
+    /* Filter Ribbon */
+    .riso-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 0;
+      border-bottom: 1px dashed rgba(27, 23, 29, 0.35);
+    }
+    .r-chip {
+      border: 1.5px solid var(--ink);
+      background: var(--sheet);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      isolation: isolate;
+    }
+    .r-chip:hover { background: rgba(47, 143, 214, 0.25); }
+    .r-chip.active { background: var(--riso-red); color: #FFFDF8; border-color: var(--riso-red); }
+    .r-chip.year-chip.active { background: var(--riso-blue); color: #FFFDF8; border-color: var(--riso-blue); }
+    .riso-search {
+      margin-left: auto;
+      border: 1.5px solid var(--ink);
+      background: var(--sheet);
+      padding: 6px 11px;
+      font-size: 13px;
+      width: 210px;
+      outline: none;
+    }
+
+    /* TRUE JUSTIFIED ROWS (Zero-Crop Photographic / Print Contact Sheet) */
+    .justified-wall {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .j-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .j-card {
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease;
+    }
+    .j-card:hover { transform: translateY(-4px); }
+    .j-media {
+      background: #FFF;
+      padding: 7px;
+      border: 1px solid rgba(27, 23, 29, 0.28);
+      box-shadow: 0 5px 14px rgba(27, 23, 29, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .j-card:hover .j-media {
+      border-color: var(--ink);
+      box-shadow: 5px 5px 0 rgba(47, 143, 214, 0.45);
+    }
+    .j-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .j-text-plate {
+      width: 100%;
+      height: 100%;
+      background: var(--riso-gold);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--display);
+      font-weight: 900;
+    }
+    .j-caption {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .j-cap-top {
+      display: flex;
+      justify-content: space-between;
+      font: 700 10.5px/1 var(--mono);
+      color: var(--muted);
+    }
+    .j-cap-title {
+      font-weight: 800;
+      font-size: 13.5px;
+      line-height: 1.3;
+    }
+
+    /* COLOPHON INDEX WITH LIVE HOVER PROOF RAIL */
+    .colophon-wrap {
+      display: none;
+      margin-top: 20px;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 380px);
+      gap: 28px;
+      align-items: start;
+    }
+    .colophon-wrap.active { display: grid; }
+    .colophon-list { border-top: 1.5px solid var(--ink); }
+    .col-row {
+      display: grid;
+      grid-template-columns: 96px 68px minmax(0, 1.4fr) minmax(0, 0.9fr) 56px;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .col-row:hover, .col-row.selected {
+      background: rgba(255, 190, 11, 0.36);
+    }
+    .col-date { font: 700 12px/1 var(--mono); color: var(--riso-red); }
+    .col-plate { font: 700 11px/1 var(--mono); color: var(--muted); }
+    .col-title { font-weight: 800; font-size: 14.5px; }
+    .col-venue { font-size: 12.5px; color: var(--muted); }
+    .col-ratio { font: 700 11px/1 var(--mono); text-align: right; color: var(--riso-blue); }
+
+    .hover-proof-rail {
+      position: sticky;
+      top: 84px;
+      background: var(--sheet);
+      border: 1.5px solid var(--ink);
+      padding: 16px;
+    }
+    .hover-proof-rail img {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      height: auto;
+      object-fit: contain;
+      background: #FFF;
+      border: 1px solid var(--rule);
+    }
+    .hover-proof-meta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule);
+    }
+    .hover-proof-meta h4 { margin: 0; font-size: 16px; font-weight: 900; }
+    .hover-proof-meta p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+
+    /* STAMP SHEET: 30 Campus Circles */
+    .stamps-section {
+      margin-top: 56px;
+      background: var(--sheet);
+      border: 1.5px solid var(--ink);
+      padding: clamp(20px, 3vw, 34px);
+      position: relative;
+    }
+    .stamps-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+    .stamp-card {
+      border: 1px dashed rgba(27, 23, 29, 0.38);
+      padding: 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--paper);
+      transition: background 0.14s ease, border-style 0.14s ease;
+    }
+    .stamp-card:hover {
+      background: rgba(47, 143, 214, 0.2);
+      border-style: solid;
+      border-color: var(--ink);
+    }
+    .stamp-card img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      background: #FFF;
+      border-radius: 50%;
+      padding: 3px;
+      border: 1px solid var(--rule);
+    }
+    .stamp-card strong { font-size: 13px; display: block; line-height: 1.25; }
+    .stamp-card span { font-size: 11px; color: var(--muted); }
+
+    .zine-foot {
+      margin: 44px 0 88px;
+      padding: 24px 0;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .zine-foot strong { color: var(--ink); font-family: var(--display); font-size: 20px; display: block; margin-bottom: 6px; }
+
+    @media (max-width: 1020px) {
+      .zine-spread { grid-template-columns: 1fr; }
+      .spread-left { border-right: 0; border-bottom: 1.5px dashed rgba(27, 23, 29, 0.35); }
+      .colophon-wrap.active { grid-template-columns: 1fr; }
+      .hover-proof-rail { position: static; }
+    }
+    @media (max-width: 680px) {
+      .spread-center { grid-template-columns: 1fr; }
+      .proof-trio { grid-template-columns: 1fr; }
+      .col-row { grid-template-columns: 84px 1fr; }
+      .col-plate, .col-venue, .col-ratio { display: none; }
+      .zine-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="press-calib">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span>SCTA RISOGRAPH EDITION · VOL.04 (2019–2026)</span>
+      <span class="calib-overprint" title="三原色叠印">
+        <b style="background:#C40042"></b>
+        <b style="background:#FFBE0B"></b>
+        <b style="background:#2F8FD6"></b>
+      </span>
+    </div>
+    <div class="calib-swatches" aria-hidden="true">
+      <i style="background:#C40042"></i>
+      <i style="background:rgba(196,0,66,.55)"></i>
+      <i style="background:#FFBE0B"></i>
+      <i style="background:rgba(255,190,11,.55)"></i>
+      <i style="background:#2F8FD6"></i>
+      <i style="background:rgba(47,143,214,.55)"></i>
+      <i style="background:#1B171D"></i>
+    </div>
+  </div>
+
+  <header class="zine-head">
+    <div class="zine-head-inner">
+      <a class="zine-brand" href="#top" data-brand-mask>
+        <img src="/Logos/%E4%B8%8A%E6%B5%B7.png" alt="SCTA" />
+        <div>
+          <strong>上海高校东方联合会</strong>
+          <span>RISO / ZINE · DOUJIN PRESS ARCHIVE</span>
+        </div>
+      </a>
+      <nav class="zine-nav">
+        <a href="#archive" class="active">印张接触表</a>
+        <a href="#archive" id="navColophon">套印索引</a>
+        <a href="#campuses">社团印章页</a>
+      </nav>
+      <label class="plate-ctrl" title="拖动调节红黄蓝三色套印错版偏移">
+        <span>套印偏移 <b id="shiftVal">4px</b></span>
+        <input type="range" id="plateShiftSlider" min="0" max="12" value="4" step="1" />
+      </label>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- OPEN ZINE SPREAD HERO -->
+    <section class="zine-spread">
+      <i class="crop-mark cm-tl"></i>
+      <i class="crop-mark cm-tr"></i>
+      <i class="crop-mark cm-bl"></i>
+      <i class="crop-mark cm-br"></i>
+
+      <div class="spread-left">
+        <div class="overprint-art" aria-hidden="true">
+          <div class="op-shape op-circle-gold" id="opGold"></div>
+          <div class="op-shape op-bar-blue" id="opBlue"></div>
+          <div class="op-shape op-tri-red" id="opRed"></div>
+        </div>
+
+        <div class="spread-meta">
+          <span>PLATE 00 / COVER SPREAD</span>
+          <span>3-COLOR OVERPRINT · RED / GOLD / SKY</span>
+        </div>
+
+        <div class="spread-center">
+          <div data-brand-mask>
+            <h1 class="spread-h1">
+              上海高校<br /><span class="op-word" data-text="东方同人">东方同人</span><br />活态印记
+            </h1>
+            <p class="spread-lead">
+              像一本刚从社团即卖会摊位印出来的三色孔版合志：红、黄、蓝在纸面叠加出意想不到的混色，每一张横幅、方图与长卷海报都按真实印张比例舒展。
+            </p>
+          </div>
+          <div class="riso-emblem-box" data-brand-mask>
+            <canvas id="risoAliceCanvas" aria-label="SCTA 孔版套印网点徽标"></canvas>
+            <span class="riso-emblem-cap">3-PLATE RISO HALFTONE · 拖动右上角滑杆体验错版套印</span>
+          </div>
+        </div>
+
+        <div class="spread-slips" id="upcomingSlips"></div>
+      </div>
+
+      <div class="spread-right">
+        <div class="proof-header">
+          <span>ORIGINAL PROPORTION PROOFS · 真实比例对照样张</span>
+          <span>1.78:1 / 0.72:1 / 0.56:1</span>
+        </div>
+        <div class="proof-trio" id="heroProofTrio"></div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE: JUSTIFIED ROWS vs COLOPHON HOVER-PROOF INDEX -->
+    <section id="archive">
+      <div class="archive-head">
+        <div>
+          <h2>印张海报墙 · CONTACT SHEET</h2>
+          <p>按每张原图的真实像素比例实时排版：横幅拉宽、长卷舒展、绝不裁切一像素；点击任意印张放大检视原稿。</p>
+        </div>
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="active" id="tabJustified">等高比例印张墙</button>
+          <button type="button" id="tabColophon">印刷索引 + 悬停看全图</button>
+        </div>
+      </div>
+
+      <div class="riso-filters">
+        <div style="display:flex;flex-wrap:wrap;gap:6px" id="risoCatFilters"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px" id="risoYearFilters"></div>
+        <input class="riso-search" type="search" id="risoSearch" placeholder="筛选活动 / 高校 / 场地..." />
+      </div>
+
+      <div class="justified-wall" id="justifiedWall"></div>
+
+      <div class="colophon-wrap" id="colophonWrap">
+        <div class="colophon-list" id="colophonList"></div>
+        <aside class="hover-proof-rail" id="hoverProofRail">
+          <div style="font:700 10.5px/1 var(--mono);color:var(--muted);margin-bottom:10px">LIVE PROOF PREVIEW · 悬停条目即刻显影原比例</div>
+          <div id="hoverProofStage"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 30 CAMPUS STAMP SHEET -->
+    <section class="stamps-section" id="campuses">
+      <i class="crop-mark cm-tl"></i>
+      <i class="crop-mark cm-tr"></i>
+      <i class="crop-mark cm-bl"></i>
+      <i class="crop-mark cm-br"></i>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
+        <h2 style="margin:0;font-family:var(--display);font-size:32px">成员高校社团印章页 · 30 CIRCLES</h2>
+        <span style="font:700 11.5px/1 var(--mono);color:var(--riso-red)">SHANGHAI COLLEGIATE DIRECTORY</span>
+      </div>
+      <div class="stamps-grid" id="stampsGrid"></div>
+    </section>
+
+    <footer class="zine-foot" data-brand-mask>
+      <div>
+        <strong>上海高校东方联合会 · SCTA</strong>
+        Demo B《Riso / Zine · 同人套印本》：致敬 Karel Martens 与日本独立同人印刷文化——用真正的三原色 Multiply 叠印与实时等高比例印张排布，赋予民间同人档案手工纸墨的温度与严谨秩序。
+      </div>
+      <div style="font-family:var(--mono);font-size:11.5px">
+        RISO PLATES: #C40042 / #FFBE0B / #2F8FD6<br />
+        36 EVENTS · 35 POSTERS · 30 CAMPUSES
+      </div>
+    </footer>
+  </main>
+
+  <script src="/scta-data.js"></script>
+  <script src="/halftone.js"></script>
+  <script src="/studio.js"></script>
+  <script>
+    (function () {
+      initSCTAStudio('b');
+      const { activities, schools } = window.SCTA_DATA;
+
+      // Live Risograph 3-Plate Halftone SCTA Alice with interactive misregistration slider
+      const risoCanvas = document.getElementById('risoAliceCanvas');
+      const slider = document.getElementById('plateShiftSlider');
+      const shiftValEl = document.getElementById('shiftVal');
+
+      function drawRisoAlice(px) {
+        shiftValEl.textContent = px + 'px';
+        document.getElementById('opGold').style.transform = `translate(${-px}px, ${px * 0.5}px)`;
+        document.getElementById('opBlue').style.transform = `translate(${px * 1.1}px, ${-px * 0.6}px)`;
+        document.getElementById('opRed').style.transform = `translate(${px * 0.6}px, ${px}px)`;
+
+        window.SCTAHalftone.renderSCTAHalftone(risoCanvas, {
+          src: '/Logos/%E4%B8%8A%E6%B5%B7.png',
+          size: 400,
+          dotStep: 6.8,
+          palette: {
+            bg: null,
+            paper: null, // transparent paper so multiply overprints directly onto the zine sheet!
+            red: '#C40042',
+            gold: '#FFBE0B',
+            blue: '#2F8FD6',
+            ink: '#1B171D',
+          },
+          shift: {
+            red: [px, -px * 0.5],
+            gold: [-px * 0.7, px * 0.7],
+            blue: [px * 0.4, px],
+            ink: [0, 0],
+          },
+          drawOutline: false,
+          blend: 'multiply',
+          bgDots: false,
+        });
+      }
+      drawRisoAlice(4);
+      let shiftTimer;
+      slider.addEventListener('input', () => {
+        clearTimeout(shiftTimer);
+        shiftTimer = setTimeout(() => drawRisoAlice(Number(slider.value)), 40);
+      });
+
+      // Upcoming slips
+      const upcoming = activities.filter(a => a.upcoming).sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById('upcomingSlips').innerHTML = upcoming.slice(0, 3).map(ev => `
+        <div class="slip-row" data-slug="${escapeHtml(ev.slug)}">
+          <span class="slip-date">${ev.date.slice(5)}</span>
+          <div>
+            <span class="slip-title">${escapeHtml(ev.title)}</span>
+            <span class="slip-venue">${escapeHtml(ev.venue)}</span>
+          </div>
+          <span class="slip-arrow">↗</span>
+        </div>
+      `).join('');
+      document.querySelectorAll('.slip-row').forEach(row => {
+        row.addEventListener('click', () => {
+          const i = activities.findIndex(a => a.slug === row.dataset.slug);
+          if (i >= 0) window.SCTAStudio.openLightbox(activities, i);
+        });
+      });
+
+      // Right spread: showcase 3 contrasting REAL proportions (wide 1.78, upcoming 0.72, tall 0.56!)
+      const bySlug = s => activities.find(a => a.slug === s);
+      const wideEv = bySlug('mingzhuyan-2026') || activities.find(a => a.shape === 'landscape');
+      const nextEv = upcoming[0] || activities[0];
+      const tallEv = bySlug('東方虹柒錄02-枫梅之行') || activities.find(a => a.shape === 'tall');
+
+      function proofHtml(ev, tapeColor, label) {
+        return `
+          <div class="proof-sheet" data-slug="${escapeHtml(ev.slug)}">
+            <span class="proof-tape" style="background:${tapeColor}"></span>
+            <img src="${encodeURI(ev.poster)}" width="${ev.width}" height="${ev.height}" alt="${escapeHtml(ev.title)}" />
+            <div class="proof-tag">
+              <b>${escapeHtml(ev.title)}</b>
+              <span>${label} · ${ev.ratio.toFixed(2)}:1</span>
+            </div>
+          </div>
+        `;
+      }
+      document.getElementById('heroProofTrio').innerHTML = `
+        <div class="proof-stack">
+          ${wideEv ? proofHtml(wideEv, '#2F8FD6', '横幅') : ''}
+          ${nextEv ? proofHtml(nextEv, '#C40042', '近期') : ''}
+        </div>
+        <div class="proof-stack">
+          ${tallEv ? proofHtml(tallEv, '#FFBE0B', '超长卷') : ''}
+        </div>
+      `;
+      document.querySelectorAll('.proof-sheet').forEach(el => {
+        el.addEventListener('click', () => {
+          const i = activities.findIndex(a => a.slug === el.dataset.slug);
+          if (i >= 0) window.SCTAStudio.openLightbox(activities, i);
+        });
+      });
+
+      // Filters & Justified Row Layout Engine
+      let state = { cat: '全部', year: '全部', q: '', mode: 'justified' };
+      const cats = ['全部', '例会', 'LIVE', 'THO', '社团活动'];
+      const years = ['全部', '2026', '2025', '2024', '2023', '2020', '2019'];
+
+      function renderFilters() {
+        document.getElementById('risoCatFilters').innerHTML = cats.map(c =>
+          `<button type="button" class="r-chip ${state.cat === c ? 'active' : ''}" data-cat="${c}">${c}</button>`
+        ).join('');
+        document.getElementById('risoYearFilters').innerHTML = years.map(y =>
+          `<button type="button" class="r-chip year-chip ${state.year === y ? 'active' : ''}" data-year="${y}">${y === '全部' ? '全年份' : y}</button>`
+        ).join('');
+        document.querySelectorAll('#risoCatFilters button').forEach(b => b.addEventListener('click', () => {
+          state.cat = b.dataset.cat; renderFilters(); renderArchive();
+        }));
+        document.querySelectorAll('#risoYearFilters button').forEach(b => b.addEventListener('click', () => {
+          state.year = b.dataset.year; renderFilters(); renderArchive();
+        }));
+      }
+
+      function getFiltered() {
+        const q = state.q.trim().toLowerCase();
+        return activities.filter(a => {
+          if (state.cat !== '全部' && a.category !== state.cat) return false;
+          if (state.year !== '全部' && a.year !== state.year) return false;
+          if (q && !`${a.title} ${a.venue} ${a.schools.join(' ')} ${a.year}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      // Mathematical Justified Horizontal Print Rows (ZERO CROPPING!)
+      function renderJustified(list) {
+        const container = document.getElementById('justifiedWall');
+        const containerW = Math.max(300, container.clientWidth || (window.innerWidth - 64));
+        const gap = 16;
+        const targetH = containerW < 620 ? 220 : containerW < 1000 ? 270 : 320;
+        const rows = [];
+        let curRow = [];
+        let ratioSum = 0;
+
+        list.forEach((ev, idx) => {
+          const r = ev.poster ? Math.max(0.5, Math.min(2.1, ev.ratio)) : 0.78;
+          curRow.push({ ev, idx, r });
+          ratioSum += r;
+          const projectedW = ratioSum * targetH + (curRow.length - 1) * gap;
+          if (projectedW >= containerW * 0.94 || curRow.length >= 5) {
+            rows.push({ items: curRow, ratioSum, full: true });
+            curRow = [];
+            ratioSum = 0;
+          }
+        });
+        if (curRow.length) {
+          rows.push({ items: curRow, ratioSum, full: false });
+        }
+
+        container.innerHTML = rows.map(row => {
+          const availW = containerW - (row.items.length - 1) * gap;
+          // Exact height so every poster in row matches height with 100% original aspect ratio
+          const rawH = availW / row.ratioSum;
+          const rowH = row.full ? Math.min(430, Math.max(175, rawH)) : Math.min(targetH, rawH);
+
+          return `<div class="j-row">${row.items.map(({ ev, idx, r }) => {
+            const cardW = Math.floor(rowH * r);
+            const mediaH = Math.floor(rowH);
+            const plateNo = 'PL.' + String(idx + 1).padStart(2, '0');
+            return `
+              <article class="j-card" style="width:${cardW}px" data-idx="${idx}">
+                <div class="j-media" style="height:${mediaH}px">
+                  ${ev.poster
+                    ? `<img src="${encodeURI(ev.poster)}" loading="lazy" alt="${escapeHtml(ev.title)}" />`
+                    : `<div class="j-text-plate"><span>${ev.date}</span><div style="font-size:20px;line-height:1.15">${escapeHtml(ev.title)}</div><span style="font-size:11px">无海报档案</span></div>`}
+                </div>
+                <div class="j-caption">
+                  <div class="j-cap-top">
+                    <span>${plateNo} · ${ev.date}</span>
+                    <span>${ev.poster ? ev.ratio.toFixed(2) + ':1' : 'TEXT'}</span>
+                  </div>
+                  <div class="j-cap-title">${escapeHtml(ev.title)}</div>
+                </div>
+              </article>
+            `;
+          }).join('')}</div>`;
+        }).join('');
+
+        container.querySelectorAll('.j-card').forEach(card => {
+          card.addEventListener('click', () => {
+            window.SCTAStudio.openLightbox(list, Number(card.dataset.idx));
+          });
+        });
+      }
+
+      // Colophon Index with live hover proof preview
+      function renderHoverProof(ev) {
+        const stage = document.getElementById('hoverProofStage');
+        if (!ev) return;
+        stage.innerHTML = `
+          ${ev.poster
+            ? `<img src="${encodeURI(ev.poster)}" alt="${escapeHtml(ev.title)}" />`
+            : `<div style="aspect-ratio:4/5;background:var(--riso-gold);padding:20px;display:flex;align-items:end;font:900 24px/1.1 var(--display)">${escapeHtml(ev.title)}</div>`}
+          <div class="hover-proof-meta">
+            <h4>${escapeHtml(ev.title)}</h4>
+            <p>${ev.date} · ${escapeHtml(ev.venue)}${ev.poster ? ` · 比例 ${ev.ratio.toFixed(2)}:1 (${ev.width}×${ev.height})` : ''}</p>
+            <p style="color:var(--ink)">${escapeHtml(ev.summary)}</p>
+          </div>
+        `;
+      }
+
+      function renderColophon(list) {
+        const el = document.getElementById('colophonList');
+        el.innerHTML = list.map((ev, idx) => `
+          <div class="col-row ${idx === 0 ? 'selected' : ''}" data-idx="${idx}">
+            <span class="col-date">${ev.date}</span>
+            <span class="col-plate">PL.${String(idx + 1).padStart(2, '0')}</span>
+            <span class="col-title">${escapeHtml(ev.title)}</span>
+            <span class="col-venue">${escapeHtml(ev.venue)}</span>
+            <span class="col-ratio">${ev.poster ? ev.ratio.toFixed(2) : '—'}</span>
+          </div>
+        `).join('');
+        renderHoverProof(list[0]);
+        el.querySelectorAll('.col-row').forEach(row => {
+          const idx = Number(row.dataset.idx);
+          row.addEventListener('mouseenter', () => {
+            el.querySelectorAll('.col-row.selected').forEach(r => r.classList.remove('selected'));
+            row.classList.add('selected');
+            renderHoverProof(list[idx]);
+          });
+          row.addEventListener('click', () => window.SCTAStudio.openLightbox(list, idx));
+        });
+      }
+
+      function renderArchive() {
+        const list = getFiltered();
+        const jWall = document.getElementById('justifiedWall');
+        const colWrap = document.getElementById('colophonWrap');
+        if (state.mode === 'justified') {
+          jWall.style.display = 'flex';
+          colWrap.classList.remove('active');
+          renderJustified(list);
+        } else {
+          jWall.style.display = 'none';
+          colWrap.classList.add('active');
+          renderColophon(list);
+        }
+      }
+
+      function setMode(m) {
+        state.mode = m;
+        document.getElementById('tabJustified').classList.toggle('active', m === 'justified');
+        document.getElementById('tabColophon').classList.toggle('active', m === 'colophon');
+        renderArchive();
+      }
+      document.getElementById('tabJustified').addEventListener('click', () => setMode('justified'));
+      document.getElementById('tabColophon').addEventListener('click', () => setMode('colophon'));
+      document.getElementById('navColophon').addEventListener('click', () => setMode('colophon'));
+      document.getElementById('risoSearch').addEventListener('input', e => {
+        state.q = e.target.value; renderArchive();
+      });
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { if (state.mode === 'justified') renderArchive(); }, 100);
+      });
+
+      // Campus stamps
+      document.getElementById('stampsGrid').innerHTML = schools.map(s => `
+        <div class="stamp-card">
+          <img src="${encodeURI(s.logo)}" loading="lazy" alt="${escapeHtml(s.name)}" />
+          <div>
+            <strong>${escapeHtml(s.name)}</strong>
+            <span>${escapeHtml((s.groups[0] && s.groups[0].name) || '成员社团')}</span>
+          </div>
+        </div>
+      `).join('');
+
+      renderFilters();
+      renderArchive();
+    })();
+  </script>
+</body>
+</html>

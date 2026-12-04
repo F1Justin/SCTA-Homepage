@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCTA 三套艺术指导方案总览 — 上海高校东方联合会</title>
+  <style>
+    @font-face {
+      font-family: 'SCTA Print';
+      src: url('/fonts/scta-print.woff2') format('woff2');
+      font-weight: 400 900;
+      font-display: swap;
+    }
+    :root {
+      --red: #990033;
+      --gold: #FFB310;
+      --sky: #56A0D3;
+      --ink: #141118;
+      --paper: #F7F3E8;
+      --display: 'SCTA Print', 'PingFang SC', sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      padding: clamp(20px, 4vw, 52px) clamp(16px, 3vw, 40px) 100px;
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 3px solid var(--ink);
+      flex-wrap: wrap;
+    }
+    .top-bar h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(32px, 4.4vw, 56px);
+      line-height: 1.04;
+    }
+    .top-bar p { margin: 10px 0 0; font-size: 15px; color: #4A4249; max-width: 62ch; line-height: 1.65; }
+    .swatches { display: flex; gap: 8px; }
+    .swatches span {
+      padding: 8px 12px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      font: 800 12px/1 var(--mono);
+    }
+    .cards {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #FFFDF8;
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      overflow: hidden;
+    }
+    .card:hover { transform: translate(-4px, -4px); box-shadow: 12px 12px 0 var(--red); }
+    .card-vis {
+      height: 220px;
+      border-bottom: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+    }
+    .card-vis canvas { max-height: 185px; width: auto; height: auto; display: block; }
+    .card-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-tag { font: 800 11px/1 var(--mono); letter-spacing: 0.08em; color: var(--red); }
+    .card-body h2 { margin: 0; font-family: var(--display); font-size: 28px; line-height: 1.1; }
+    .card-body p { margin: 0; font-size: 14px; line-height: 1.65; color: #3A333A; }
+    .card-feats { margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: #241F25; }
+    .card-go {
+      margin-top: auto;
+      padding-top: 14px;
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--red);
+    }
+    @media (max-width: 960px) { .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top-bar">
+      <div data-brand-mask>
+        <h1>SCTA 视觉重启 · 三套高辨识度 Demo</h1>
+        <p>彻底告别“一般通过欧美策展模板”与“1:1 裁切海报”。三套方案全部使用仓库内真实的 36 场活动、35 张原比例海报、30 所上海高校徽标与真实 SCTA 爱丽丝徽标素材。底部悬浮栏可随时切换方案与开启「遮标盲测」。</p>
+      </div>
+      <div class="swatches">
+        <span style="background:#990033;color:#FFFDF8">#990033</span>
+        <span style="background:#FFB310">#FFB310</span>
+        <span style="background:#56A0D3">#56A0D3</span>
+      </div>
+    </header>
+
+    <section class="cards">
+      <a class="card" href="/demo-e.html" style="grid-column:1 / -1;border-color:#990033;box-shadow:8px 8px 0 #990033">
+        <div class="card-body" style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:24px;align-items:center">
+          <div>
+            <span class="card-tag" style="font-size:12px">★ DEMO E · 终极融合标杆 · HAIPAI COLLEGIATE × LIVING 3D POINT-FIELD</span>
+            <h2 style="font-size:34px;margin-top:6px">和洋折衷 · 同源三维点云 × 精致自由贴墙</h2>
+            <p style="margin-top:10px">告别粗黑框与刻意复古扮演：海派百年学府的花岗岩留白与 1px 铜版细线、无框悬浮的长三角海岸线 3D 稀疏点云（30 校金点 + 绯红大头钉 Pin）与稀疏爱丽丝徽章平滑粒子变形，下方接上无粗黑框、精致纸感、稍有摇摆的 35 幅全比例自由拼贴海报墙。</p>
+            <div class="card-go" style="font-size:16px">立即进入 Demo E（推荐首看） →</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;border-left:1px solid rgba(20,17,24,0.2);padding-left:20px">
+            <div><strong>01 · 架构尺度</strong>：圣约翰 / 交大老馆花岗岩比例 + Garamond + 3px 蒙德里安微刻度</div>
+            <div><strong>02 · 同源点云</strong>：长三角海图 ↔ 稀疏爱丽丝徽章 ↔ 球面结界 60fps 三维变形</div>
+            <div><strong>03 · 自由贴墙</strong>：保留 C 版摇摆拼贴灵魂，升级为 B 版精致纸影与半透明和纸胶带</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="/demo-a.html">
+        <div class="card-vis" style="background:linear-gradient(90deg,#F7F3E8 0 65%,#FFB310 65% 82%,#56A0D3 82% 100%)">
+          <canvas id="ovA"></canvas>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">DEMO A · DE STIJL / BROADWAY BOOGIE WOOGIE</span>
+          <h2>律动格构 · Boogie Grid</h2>
+          <p>用蒙德里安《Broadway Boogie Woogie》的彩色节拍线串起上海高校同人网络：三原色构筑建筑骨架，纯净画布归还给自由原比例瀑布墙。</p>
+          <ul class="card-feats">
+            <li>可一键「重排节拍」的活态蒙德里安色带</li>
+            <li>最短列平衡原比例海报墙 + 嵌合原色节奏块</li>
+            <li>支持按比例（横幅/超长卷/方图/竖版）筛选</li>
+          </ul>
+          <div class="card-go">进入 Demo A →</div>
+        </div>
+      </a>
+
+      <a class="card" href="/demo-b.html">
+        <div class="card-vis" style="background:#F4EFE2">
+          <canvas id="ovB"></canvas>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">DEMO B · KAREL MARTENS / RISOGRAPH ZINE</span>
+          <h2>同人套印本 · Riso / Zine</h2>
+          <p>把网站做成社团摊位前刚印好的三色孔版同人合志：真正的 Multiply 叠色混印、实时错版套印滑杆，以及零裁切的等高水平印张接触表。</p>
+          <ul class="card-feats">
+            <li>实时拖动滑杆拉动 R/Y/B 三色网点错版偏移</li>
+            <li>数学等高水平印张墙（1.78 横幅与 0.56 长卷同台）</li>
+            <li>印刷索引目录：悬停行即刻显影原比例样张</li>
+          </ul>
+          <div class="card-go">进入 Demo B →</div>
+        </div>
+      </a>
+
+      <a class="card" href="/demo-c.html">
+        <div class="card-vis" style="background:repeating-conic-gradient(from 0deg at 50% 50%, #FFB310 0 12deg, #FFD25A 12deg 24deg)">
+          <canvas id="ovC"></canvas>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">DEMO C · POP ART HALFTONE / YOKOO MATSURI</span>
+          <h2>波普墨点祭典 · Pop Matsuri</h2>
+          <p>由波普印刷墨点风格 SCTA 爱丽丝徽标绝对主导的 Hero 视觉，支持一键切换沃霍尔 2×2 四联画、横尾忠则荧光版与自由张贴海报街。</p>
+          <ul class="card-feats">
+            <li>真实旋转网点（15°/0°/75°/45°）丝网徽标引擎</li>
+            <li>4 种波普 Hero 版式切换（含 2×2 沃霍尔四联）</li>
+            <li>手贴微倾胶带海报街 + 实景撕票近期活动</li>
+          </ul>
+          <div class="card-go">进入 Demo C →</div>
+        </div>
+      </a>
+
+      <a class="card" href="/demo-d.html">
+        <div class="card-vis" style="background:radial-gradient(rgba(255,179,16,.38) 2px, transparent 2px) 0 0 / 11px 11px, #990033">
+          <canvas id="ovD"></canvas>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">DEMO D · GARAMOND × POP ART HALFTONE</span>
+          <h2>学院波普 · Collegiate Pop</h2>
+          <p>古典 Garamond 纤细斜体、旧式数字与旋转校徽铭文，直撞红黄蓝波普网点爱丽丝与校园公告栏原比例海报墙——一本正经地办最自由的高校同人祭典。</p>
+          <ul class="card-feats">
+            <li>Garamond 古典斜体节目单 + 旋转校徽铭文圆环</li>
+            <li>4 种学院波普主视觉（含圆形校徽直接网点分色）</li>
+            <li>古典图版编号 × 三原色波普徽签自由瀑布墙</li>
+          </ul>
+          <div class="card-go">进入 Demo D →</div>
+        </div>
+      </a>
+    </section>
+  </div>
+
+  <script src="/halftone.js"></script>
+  <script src="/studio.js"></script>
+  <script>
+    initSCTAStudio('index');
+    const { renderSCTAHalftone } = window.SCTAHalftone;
+    renderSCTAHalftone(document.getElementById('ovA'), {
+      src: '/Logos/%E4%B8%8A%E6%B5%B7.png', size: 280, dotStep: 5.5,
+      palette: { bg: null, paper: '#FFFDF8', red: '#990033', gold: '#FFB310', blue: '#56A0D3', ink: '#141118' },
+      shift: { red: [2, -1], gold: [0, 0], blue: [-2, 1], ink: [0, 0] }, drawOutline: true
+    });
+    renderSCTAHalftone(document.getElementById('ovB'), {
+      src: '/Logos/%E4%B8%8A%E6%B5%B7.png', size: 280, dotStep: 6,
+      palette: { bg: null, paper: null, red: '#C40042', gold: '#FFBE0B', blue: '#2F8FD6', ink: '#1B171D' },
+      shift: { red: [6, -3], gold: [-4, 4], blue: [2, 6], ink: [0, 0] }, drawOutline: false, blend: 'multiply'
+    });
+    renderSCTAHalftone(document.getElementById('ovC'), {
+      src: '/Logos/%E4%B8%8A%E6%B5%B7.png', size: 280, dotStep: 6.5,
+      palette: { bg: '#FFF9EB', paper: '#FFFFFF', red: '#D4003C', gold: '#FFB310', blue: '#56A0D3', ink: '#141118' },
+      shift: { red: [3, -2], gold: [-2, 2], blue: [3, 3], ink: [0, 0] }, drawOutline: true, bgDots: true
+    });
+    renderSCTAHalftone(document.getElementById('ovD'), {
+      src: '/Logos/submark_1%E6%A0%85%E6%A0%BC%E7%89%88%E5%BD%A9%E8%89%B2%E5%B8%A6%E8%BE%B9%E8%B7%9D.png', size: 280, dotStep: 5.5,
+      palette: { bg: '#FFFDF8', paper: '#FFFFFF', red: '#990033', gold: '#FFB310', blue: '#56A0D3', ink: '#141118' },
+      shift: { red: [2, -1], gold: [-1, 1], blue: [2, 2], ink: [0, 0] }, drawOutline: false, bgDots: true
+    });
+  </script>
+</body>
+</html>

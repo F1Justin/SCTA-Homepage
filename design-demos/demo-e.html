@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo E · 和洋折衷 × 同源点云 × 自由贴墙 — 上海高校东方联合会 SCTA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'SCTA Serif';
+      src: url('/fonts/editorial-zh.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    :root {
+      /* Haipai Campus Material Palette: Granite White, Brick Crimson, Plane-Tree Gold, Yangtze Sky */
+      --crimson: #990033;
+      --gold: #FFB310;
+      --sky: #56A0D3;
+      --ink: #1A161D;
+      --ink-soft: #4F4851;
+      --stone: #F5F2EB;
+      --paper: #FCFBF7;
+      --hairline: rgba(26, 22, 29, 0.13);
+      --hairline-strong: rgba(26, 22, 29, 0.28);
+      --garamond: 'EB Garamond', 'Cormorant Garamond', 'Garamond', 'Hoefler Text', 'Baskerville', Georgia, serif;
+      --zh-serif: 'SCTA Serif', 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--stone);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+
+    /* Whisper-thin 3px Mondrian / Broadway Boogie Woogie architectural proportion line */
+    .boogie-hairline {
+      height: 3px;
+      display: grid;
+      grid-template-columns: 16fr 1fr 28fr 2fr 12fr 1fr 40fr;
+      width: 100%;
+    }
+    .boogie-hairline i { display: block; height: 100%; }
+
+    /* =========================================================================
+       HEADER: Quiet Haipai Architectural Proportion (No Heavy Boxes)
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(245, 242, 235, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    body.clean-capture .site-header { position: relative; }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px clamp(20px, 3.6vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+    }
+    .brand-link img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-zh {
+      font-family: var(--zh-serif);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+    }
+    .brand-en {
+      font-family: var(--garamond);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+    }
+    .nav-row a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-weight: 500;
+      padding: 4px 0;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+    .nav-row a:hover, .nav-row a.active { color: var(--ink); }
+    .nav-row a.active::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 1.5px;
+      background: var(--crimson);
+    }
+    .lang-links {
+      display: inline-flex;
+      gap: 12px;
+      font-family: var(--garamond);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .lang-links span { cursor: pointer; }
+    .lang-links span.active { color: var(--crimson); font-weight: 600; }
+
+    .wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 3.6vw, 48px);
+    }
+
+    /* =========================================================================
+       HERO: Architectural Scale (Left) × Frameless Floating 3D Point-Field (Right)
+       ========================================================================= */
+    .hero-section {
+      position: relative;
+      min-height: clamp(600px, 84vh, 780px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: clamp(20px, 3vw, 48px);
+      padding: clamp(28px, 4.5vw, 56px) 0 clamp(32px, 5vw, 60px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    /* Left Column: Quiet Architectural Gravitas */
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-coord-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--garamond);
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .coord-dots {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .coord-dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--zh-serif);
+      font-weight: 700;
+      font-size: clamp(40px, 4.8vw, 68px);
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+    .hero-en-subtitle {
+      margin: 14px 0 0;
+      font-family: var(--garamond);
+      font-size: clamp(19px, 2vw, 26px);
+      line-height: 1.35;
+      color: var(--crimson);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+    .hero-en-subtitle em { font-style: italic; color: var(--ink-soft); }
+
+    .hero-prose {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--ink-soft);
+      max-width: 44ch;
+    }
+
+    /* Clean 1px Hairline Upcoming Schedule linked live to 3D Map Pins! */
+    .upcoming-ledger {
+      border-top: 1px solid var(--hairline-strong);
+      padding-top: 16px;
+    }
+    .ledger-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+    }
+    .ledger-label em {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--crimson);
+    }
+    .event-line {
+      display: grid;
+      grid-template-columns: 10px 76px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 10px 12px 6px;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: background 0.18s ease, padding-left 0.18s ease;
+    }
+    .event-line:last-child { border-bottom: 0; }
+    .event-line:hover {
+      background: rgba(255, 253, 248, 0.78);
+      padding-left: 12px;
+    }
+    .event-pin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: block;
+    }
+    .event-date {
+      font-family: var(--garamond);
+      font-size: 17px;
+      font-variant-numeric: oldstyle-nums;
+      color: var(--crimson);
+      white-space: nowrap;
+    }
+    .event-name {
+      font-family: var(--zh-serif);
+      font-weight: 700;
+      font-size: 15.5px;
+      display: block;
+      line-height: 1.3;
+    }
+    .event-venue {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      display: block;
+      margin-top: 2px;
+    }
+    .event-go {
+      font-family: var(--garamond);
+      font-size: 17px;
+      color: var(--ink-soft);
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+    .event-line:hover .event-go { transform: translateX(3px); color: var(--crimson); }
+
+    .hero-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+    }
+    .hero-link-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--crimson);
+      color: var(--paper);
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: background 0.18s ease, transform 0.16s ease;
+    }
+    .hero-link-primary:hover { background: #7D002A; transform: translateY(-1px); }
+    .hero-link-quiet {
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1px solid var(--hairline-strong);
+      padding-bottom: 3px;
+      font-weight: 500;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .hero-link-quiet:hover { color: var(--crimson); border-color: var(--crimson); }
+
+    /* Right Column: FRAMELESS FLOATING 3D DISCRETE POINT-FIELD STAGE */
+    .pointfield-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(460px, 68vh, 660px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .pointfield-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Subtle architectural mode switch beneath the frameless point cloud */
+    .pf-controls {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: rgba(252, 251, 247, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline-strong);
+      z-index: 3;
+    }
+    .pf-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .pf-btn em {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 13px;
+      opacity: 0.78;
+    }
+    .pf-btn:hover { color: var(--ink); }
+    .pf-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .pf-btn.active em { color: var(--gold); opacity: 1; }
+
+    /* Subtle top-right live telemetry readout */
+    .pf-readout {
+      position: absolute;
+      top: 6px;
+      right: 4px;
+      text-align: right;
+      font-family: var(--garamond);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .pf-readout strong {
+      display: block;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--crimson);
+    }
+
+    /* =========================================================================
+       POSTER WALL SECTION: Free Swaying Paper Collage (C's Soul × B's Craft)
+       ========================================================================= */
+    .wall-section {
+      padding: clamp(48px, 6vw, 84px) 0 40px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--zh-serif);
+      font-weight: 700;
+      font-size: clamp(28px, 3.4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+    .section-head p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+      max-width: 56ch;
+      line-height: 1.7;
+    }
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .seg-control {
+      display: inline-flex;
+      border: 1px solid var(--hairline-strong);
+      background: var(--paper);
+    }
+    .seg-control button {
+      border: 0;
+      background: transparent;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .seg-control button + button { border-left: 1px solid var(--hairline); }
+    .seg-control button.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .sway-toggle {
+      border: 1px solid var(--hairline-strong);
+      background: var(--paper);
+      color: var(--ink-soft);
+      padding: 8px 13px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sway-toggle.active {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: rgba(153, 0, 51, 0.04);
+    }
+
+    /* Filter Ribbon: Crisp Hairline Pills */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 0 28px;
+    }
+    .f-chip {
+      border: 1px solid var(--hairline-strong);
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 6px 13px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .f-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .f-chip.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--paper);
+    }
+    .f-chip.shape-c.active {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .filter-search {
+      margin-left: auto;
+      border: 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      background: transparent;
+      padding: 6px 4px;
+      font-size: 13.5px;
+      color: var(--ink);
+      width: 220px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .filter-search:focus { border-color: var(--crimson); }
+
+    /* =========================================================================
+       FREE SWAYING PAPER-COLLAGE MASONRY WALL
+       (Original Ratios · Subtle Organic Sway · Translucent Washi Tape · Zero Heavy Boxes)
+       ========================================================================= */
+    .collage-wall {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(18px, 2.4vw, 32px);
+      padding: 10px 4px 20px;
+    }
+    .collage-col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(26px, 3vw, 40px);
+    }
+    /* Gentle vertical offset on alternate columns so the wall breathes like a real bulletin collage */
+    .collage-col:nth-child(2) { padding-top: 26px; }
+    .collage-col:nth-child(4) { padding-top: 18px; }
+
+    .paper-poster {
+      position: relative;
+      cursor: pointer;
+      transform: rotate(var(--tilt, 0deg));
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.28s ease;
+      will-change: transform;
+    }
+    .collage-wall.aligned .paper-poster {
+      transform: rotate(0deg);
+    }
+    .collage-wall.aligned .collage-col:nth-child(2),
+    .collage-wall.aligned .collage-col:nth-child(4) {
+      padding-top: 0;
+    }
+
+    /* Tactile Paper Touch Hover: gently straightens to 0° & lifts off the limestone wall */
+    .paper-poster:hover {
+      transform: rotate(0deg) translateY(-7px) scale(1.015);
+      z-index: 6;
+    }
+
+    /* Translucent Multiply Washi Tape holding the poster (SCTA Crimson / Gold / Sky) */
+    .washi-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      width: 58px;
+      height: 17px;
+      transform: translateX(-50%) rotate(var(--tape-rot, -1.5deg));
+      mix-blend-mode: multiply;
+      opacity: 0.62;
+      z-index: 3;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .paper-poster:hover .washi-tape { opacity: 0.85; }
+    .tape-crimson { background: rgba(153, 0, 51, 0.72); }
+    .tape-gold { background: rgba(255, 179, 16, 0.85); }
+    .tape-sky { background: rgba(86, 160, 211, 0.78); }
+
+    /* Real archival sheet mount with whisper-light edge & layered physical paper shadow */
+    .paper-sheet {
+      background: var(--paper);
+      padding: 8px;
+      border: 1px solid rgba(26, 22, 29, 0.08);
+      box-shadow:
+        0 1px 2px rgba(26, 22, 29, 0.06),
+        0 10px 26px -6px rgba(26, 22, 29, 0.11);
+      transition: box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+    }
+    .paper-poster:hover .paper-sheet {
+      border-color: rgba(26, 22, 29, 0.18);
+      box-shadow:
+        0 4px 10px rgba(26, 22, 29, 0.08),
+        0 22px 44px -10px rgba(26, 22, 29, 0.18);
+    }
+    .paper-sheet img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .paper-text-only {
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(155deg, #FCFBF7 0%, #F1EBE0 100%);
+      border: 1px solid var(--hairline);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .paper-text-only strong {
+      font-family: var(--zh-serif);
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    /* Whisper-clean caption below poster so artworks remain 95% protagonist */
+    .paper-caption {
+      padding: 11px 4px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .paper-cap-title {
+      font-family: var(--zh-serif);
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .paper-cap-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .paper-cap-meta time {
+      font-family: var(--garamond);
+      font-size: 14px;
+      font-variant-numeric: oldstyle-nums;
+      color: var(--crimson);
+    }
+
+    /* Subtle Year Interlude Card in the Collage Flow (Quiet Haipai Typographic Breath) */
+    .year-interlude {
+      padding: 24px 18px;
+      border-top: 1px solid var(--hairline-strong);
+      border-bottom: 1px solid var(--hairline-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .year-interlude-num {
+      font-family: var(--garamond);
+      font-size: 48px;
+      line-height: 0.95;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .year-interlude p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+    .year-interlude-bar {
+      margin-top: 6px;
+      height: 2.5px;
+      width: 64px;
+    }
+
+    /* =========================================================================
+       COMPLEMENTARY CHRONOLOGICAL INDEX + LIVE HOVER PROOF RAIL
+       ========================================================================= */
+    .chronicle-grid {
+      display: none;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 390px);
+      gap: 36px;
+      align-items: start;
+      margin-top: 8px;
+    }
+    .chronicle-grid.active { display: grid; }
+    .chronicle-list { border-top: 1px solid var(--hairline-strong); }
+    .ch-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1.35fr) minmax(0, 1fr) 64px;
+      align-items: baseline;
+      gap: 14px;
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .ch-row:hover, .ch-row.selected {
+      background: rgba(252, 251, 247, 0.92);
+    }
+    .ch-row.selected .ch-title { color: var(--crimson); }
+    .ch-date {
+      font-family: var(--garamond);
+      font-size: 16px;
+      font-variant-numeric: oldstyle-nums;
+      color: var(--crimson);
+    }
+    .ch-title {
+      font-family: var(--zh-serif);
+      font-weight: 700;
+      font-size: 15px;
+      transition: color 0.14s ease;
+    }
+    .ch-venue { font-size: 12.5px; color: var(--ink-soft); }
+    .ch-ratio {
+      font-family: var(--garamond);
+      font-style: italic;
+      font-size: 13.5px;
+      text-align: right;
+      color: var(--ink-soft);
+    }
+
+    .proof-preview {
+      position: sticky;
+      top: 90px;
+      background: var(--paper);
+      border: 1px solid var(--hairline-strong);
+      padding: 18px;
+      box-shadow: 0 14px 32px -12px rgba(26, 22, 29, 0.12);
+    }
+    .proof-preview img {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      height: auto;
+      object-fit: contain;
+    }
+    .proof-preview h4 {
+      margin: 14px 0 4px;
+      font-family: var(--zh-serif);
+      font-size: 16.5px;
+    }
+    .proof-preview .p-meta {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+    .proof-preview .p-sum {
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    /* =========================================================================
+       30 CAMPUSES ARCHITECTURAL COLONNADE DIRECTORY
+       ========================================================================= */
+    .campuses-section {
+      padding: 56px 0 36px;
+      border-top: 1px solid var(--hairline-strong);
+      margin-top: 44px;
+    }
+    .campus-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      border-top: 1px solid var(--hairline);
+      border-left: 1px solid var(--hairline);
+    }
+    .campus-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(252, 251, 247, 0.48);
+      transition: background 0.18s ease;
+    }
+    .campus-cell:hover { background: var(--paper); }
+    .campus-cell img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: #FFF;
+      border-radius: 50%;
+      padding: 2px;
+      border: 1px solid var(--hairline);
+    }
+    .campus-cell strong {
+      font-family: var(--zh-serif);
+      font-size: 14px;
+      display: block;
+      line-height: 1.25;
+    }
+    .campus-cell span {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin: 48px 0 84px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 28px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+    .site-footer strong {
+      font-family: var(--zh-serif);
+      color: var(--ink);
+      font-size: 18px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .site-footer .en-foot {
+      font-family: var(--garamond);
+      font-size: 15px;
+      color: var(--crimson);
+    }
+
+    @media (max-width: 1020px) {
+      .hero-section { grid-template-columns: 1fr; min-height: auto; padding-top: 24px; }
+      .pointfield-stage { height: 460px; }
+      .chronicle-grid.active { grid-template-columns: 1fr; }
+      .proof-preview { position: static; }
+    }
+    @media (max-width: 720px) {
+      .nav-row { display: none; }
+      .collage-col:nth-child(2), .collage-col:nth-child(4) { padding-top: 0; }
+      .ch-row { grid-template-columns: 82px 1fr; }
+      .ch-venue, .ch-ratio { display: none; }
+      .pf-controls { width: calc(100% - 12px); justify-content: center; }
+      .pf-btn { padding: 7px 9px; font-size: 11.5px; }
+      .pf-btn em { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="boogie-hairline" aria-hidden="true">
+    <i style="background:#990033"></i>
+    <i style="background:#F5F2EB"></i>
+    <i style="background:#FFB310"></i>
+    <i style="background:#F5F2EB"></i>
+    <i style="background:#56A0D3"></i>
+    <i style="background:#F5F2EB"></i>
+    <i style="background:rgba(26,22,29,0.12)"></i>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="#top" data-brand-mask>
+        <img src="/Logos/submark_1%E6%A0%85%E6%A0%BC%E7%89%88%E5%BD%A9%E8%89%B2%E5%B8%A6%E8%BE%B9%E8%B7%9D.png" alt="上海高校东方联合会" />
+        <div>
+          <div class="brand-zh">上海高校东方联合会</div>
+          <div class="brand-en">Shanghai Collegiate Touhou Association</div>
+        </div>
+      </a>
+      <nav class="nav-row" aria-label="主导航">
+        <a href="#top" class="active">概览</a>
+        <a href="#posters">海报墙</a>
+        <a href="#posters" id="navChronicle">编年索引</a>
+        <a href="#campuses">三十校社团</a>
+      </nav>
+      <div class="lang-links" aria-label="语言">
+        <span class="active">中</span>
+        <span>EN</span>
+        <span>日</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- HERO: HAIPAI ARCHITECTURAL PROPORTION × FRAMELESS 3D DISCRETE POINT-FIELD -->
+    <section class="hero-section">
+      <div class="hero-text">
+        <div class="hero-coord-line">
+          <span class="coord-dots" aria-hidden="true">
+            <i style="background:#990033"></i>
+            <i style="background:#FFB310"></i>
+            <i style="background:#56A0D3"></i>
+          </span>
+          <span>31°14′ N, 121°28′ E · EST. 2023.11</span>
+        </div>
+
+        <div data-brand-mask>
+          <h1 class="hero-title">幻想乡的弹幕，<br />现实中的交流。</h1>
+          <p class="hero-en-subtitle">
+            Shanghai Collegiate Touhou Association <em>— East, West, &amp; Gensokyo.</em>
+          </p>
+        </div>
+
+        <p class="hero-prose">
+          地处上海爱丽丝幻乐团字面上的应许之地（雾）。自 2019 年首批校园例会起，三十所上海高校的东方同好社团与自由创作者在此相聚、办展、演出、留档，共筑魔都和洋交汇的活态同人联合体。
+        </p>
+
+        <div class="upcoming-ledger">
+          <div class="ledger-label">
+            <span>近期活动日程 · 悬停定位长三角海图大头钉</span>
+            <em>December 2026</em>
+          </div>
+          <div id="heroUpcomingList"></div>
+        </div>
+
+        <div class="hero-links">
+          <a class="hero-link-primary" href="#posters">浏览 36 场自由海报墙 ↓</a>
+          <a class="hero-link-quiet" href="#campuses">查找 30 所成员高校</a>
+        </div>
+      </div>
+
+      <!-- Right Wing: Frameless Floating Unified 3D Discrete Point-Field -->
+      <div class="pointfield-stage">
+        <div class="pf-readout" id="pfReadout">
+          <strong>长三角高校结界点云</strong>
+          <span>30 Campus Nodes · 3 Active Pins</span>
+        </div>
+
+        <canvas id="sctaPointField" aria-label="长三角海岸线与 SCTA 同源三维稀疏点云"></canvas>
+
+        <div class="pf-controls" role="tablist" aria-label="点云形态切换">
+          <button type="button" class="pf-btn active" data-pf="map">长三角海图 <em>Cartography</em></button>
+          <button type="button" class="pf-btn" data-pf="emblem">徽章点云 <em>Emblem</em></button>
+          <button type="button" class="pf-btn" data-pf="sphere">球面结界 <em>Sphere</em></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTER WALL: REFINED FREE PAPER-COLLAGE (C'S SWAY × B'S DELICATE CRAFT) -->
+    <section class="wall-section" id="posters">
+      <div class="section-head">
+        <div>
+          <h2>自由海报墙</h2>
+          <p>
+            完整收录 36 场活动档案（35 幅原比例真实海报 + 1 份文字原档）——横幅宽画、超长竖卷、方图与经典竖版不裁切一毫米，以轻微手工摇摆与半透明和纸胶带自然拼贴，让作品本身成为色彩的主角。
+          </p>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="sway-toggle active" id="swayToggleBtn">微倾拼贴：开</button>
+          <div class="seg-control" role="tablist">
+            <button type="button" class="active" id="viewCollageBtn">自由海报墙</button>
+            <button type="button" id="viewChronicleBtn">编年索引</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-strip">
+        <div style="display:flex;flex-wrap:wrap;gap:6px" id="eCatFilters"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px" id="eShapeFilters"></div>
+        <input class="filter-search" type="search" id="eSearchInput" placeholder="搜索活动名、学校、场馆…" />
+      </div>
+
+      <div class="collage-wall" id="collageWall"></div>
+
+      <div class="chronicle-grid" id="chronicleGrid">
+        <div class="chronicle-list" id="chronicleList"></div>
+        <aside class="proof-preview" id="proofPreview"></aside>
+      </div>
+    </section>
+
+    <!-- 30 CAMPUS CIRCLES -->
+    <section class="campuses-section" id="campuses">
+      <div class="section-head" style="border-bottom:0;padding-bottom:0">
+        <div>
+          <h2>成员高校社团</h2>
+          <p>覆盖杨浦五角场、徐汇、闵行、松江、临港、奉贤、浦东与崇明的 30 所高校东方同好社团通讯录。</p>
+        </div>
+        <div style="font-family:var(--garamond);font-style:italic;font-size:17px;color:var(--crimson)">
+          30 Collegiate Circles across Shanghai
+        </div>
+      </div>
+      <div class="campus-grid" id="eCampusGrid"></div>
+    </section>
+
+    <div class="boogie-hairline" aria-hidden="true" style="margin-top:52px">
+      <i style="background:#56A0D3"></i>
+      <i style="background:#F5F2EB"></i>
+      <i style="background:#990033"></i>
+      <i style="background:#F5F2EB"></i>
+      <i style="background:#FFB310"></i>
+      <i style="background:#F5F2EB"></i>
+      <i style="background:rgba(26,22,29,0.12)"></i>
+    </div>
+
+    <footer class="site-footer" data-brand-mask>
+      <div>
+        <strong>上海高校东方联合会</strong>
+        <div class="en-foot">Shanghai Collegiate Touhou Association · 31°14′ N, 121°28′ E</div>
+        <p style="margin:8px 0 0;max-width:58ch">
+          Demo E 终极融合标杆：海派百年学府的建筑尺度与花岗岩留白、横跨三个时代的同源三维稀疏点云（长三角铜版海图 ↔ 稀疏三原色爱丽丝徽章 ↔ 球面结界），与无粗黑框、精致纸感、稍有摇摆的 35 幅全比例自由拼贴海报墙。
+        </p>
+      </div>
+      <div style="font-family:var(--garamond);font-size:14.5px;text-align:right">
+        2019 — 2026 Living Archive<br />
+        36 Events · 35 Original Posters · 30 Campuses
+      </div>
+    </footer>
+  </main>
+
+  <script src="/scta-data.js"></script>
+  <script src="/pointfield.js"></script>
+  <script src="/studio.js"></script>
+  <script>
+    (function () {
+      if (location.search.includes('clean=1')) document.body.classList.add('clean-capture');
+      initSCTAStudio('e');
+      const { activities, schools } = window.SCTA_DATA;
+
+      // 1. Initialize Unified 3D Discrete Point-Field
+      const pfCanvas = document.getElementById('sctaPointField');
+      const readoutEl = document.getElementById('pfReadout');
+      const modeReadouts = {
+        map: ['长三角高校结界点云', '19c Copperplate × 21c Point Cloud · 30 Nodes'],
+        emblem: ['SCTA 稀疏三原色徽章点云', 'Engraved Garamond Ring × Discrete Dot Relief'],
+        sphere: ['魔都球面结界投影', '31°14′ N, 121°28′ E · Mandate of Heaven'],
+      };
+
+      let pfController = null;
+      window.SCTAPointField.createPointField(pfCanvas, {
+        initialMode: 'map',
+        onModeChange(mode) {
+          document.querySelectorAll('.pf-btn').forEach(b => b.classList.toggle('active', b.dataset.pf === mode));
+          const [t1, t2] = modeReadouts[mode] || modeReadouts.map;
+          readoutEl.innerHTML = `<strong>${t1}</strong><span>${t2}</span>`;
+        },
+        onHoverCampus(node) {
+          if (node) {
+            readoutEl.innerHTML = `<strong>${escapeHtml(node.name)}</strong><span>${escapeHtml(node.en)} · ${node.lat.toFixed(3)}°N, ${node.lon.toFixed(3)}°E</span>`;
+          } else if (pfController) {
+            const [t1, t2] = modeReadouts[pfController.getMode()] || modeReadouts.map;
+            readoutEl.innerHTML = `<strong>${t1}</strong><span>${t2}</span>`;
+          }
+        },
+        onClickEvent(slug) {
+          const i = activities.findIndex(a => a.slug === slug);
+          if (i >= 0) window.SCTAStudio.openLightbox(activities, i);
+        },
+      }).then(ctrl => {
+        pfController = ctrl;
+      });
+
+      document.querySelectorAll('.pf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (pfController) pfController.setMode(btn.dataset.pf);
+        });
+      });
+
+      // 2. Hero Upcoming Schedule linked live to 3D Yangtze Delta Pins!
+      const upcoming = activities.filter(a => a.upcoming).sort((a, b) => a.date.localeCompare(b.date));
+      const dotColors = ['#990033', '#FFB310', '#56A0D3'];
+      const monthAbbr = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
+      function fmtGaramondDate(iso) {
+        const p = iso.split('-');
+        if (p.length < 3) return iso;
+        return `${monthAbbr[Number(p[1]) - 1] || p[1]} ${p[2]}`;
+      }
+
+      const upEl = document.getElementById('heroUpcomingList');
+      upEl.innerHTML = upcoming.slice(0, 3).map((ev, i) => `
+        <div class="event-line" data-slug="${escapeHtml(ev.slug)}">
+          <i class="event-pin-dot" style="background:${dotColors[i % 3]}"></i>
+          <span class="event-date">${fmtGaramondDate(ev.date)}</span>
+          <div>
+            <span class="event-name">${escapeHtml(ev.title)}</span>
+            <span class="event-venue">${escapeHtml(ev.venue)}</span>
+          </div>
+          <span class="event-go">→</span>
+        </div>
+      `).join('');
+
+      upEl.querySelectorAll('.event-line').forEach(row => {
+        row.addEventListener('mouseenter', () => {
+          if (pfController) pfController.setHighlightEvent(row.dataset.slug);
+        });
+        row.addEventListener('mouseleave', () => {
+          if (pfController) pfController.setHighlightEvent(null);
+        });
+        row.addEventListener('click', () => {
+          const idx = activities.findIndex(a => a.slug === row.dataset.slug);
+          if (idx >= 0) window.SCTAStudio.openLightbox(activities, idx);
+        });
+      });
+
+      // 3. Free Swaying Paper-Collage Wall + Complementary Hover-Proof Chronicle
+      let state = { cat: '全部', shape: '全部', q: '', view: 'collage', sway: true };
+      const cats = ['全部', '例会', 'LIVE', 'THO', '社团活动'];
+      const shapes = [
+        ['全部', '全比例'],
+        ['landscape', '横幅宽画'],
+        ['tall', '超长竖卷'],
+        ['square', '方形'],
+        ['portrait', '竖版海报'],
+      ];
+
+      function renderFilters() {
+        document.getElementById('eCatFilters').innerHTML = cats.map(c =>
+          `<button type="button" class="f-chip ${state.cat === c ? 'active' : ''}" data-cat="${c}">${c}</button>`
+        ).join('');
+        document.getElementById('eShapeFilters').innerHTML = shapes.map(([k, l]) =>
+          `<button type="button" class="f-chip shape-c ${state.shape === k ? 'active' : ''}" data-shape="${k}">${l}</button>`
+        ).join('');
+        document.querySelectorAll('#eCatFilters button').forEach(b => b.addEventListener('click', () => {
+          state.cat = b.dataset.cat; renderFilters(); renderArchive();
+        }));
+        document.querySelectorAll('#eShapeFilters button').forEach(b => b.addEventListener('click', () => {
+          state.shape = b.dataset.shape; renderFilters(); renderArchive();
+        }));
+      }
+
+      function getFiltered() {
+        const q = state.q.trim().toLowerCase();
+        return activities.filter(a => {
+          if (state.cat !== '全部' && a.category !== state.cat) return false;
+          if (state.shape !== '全部' && a.shape !== state.shape) return false;
+          if (q && !`${a.title} ${a.venue} ${a.schools.join(' ')} ${a.year}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function getColCount() {
+        const w = window.innerWidth;
+        if (w < 600) return 1;
+        if (w < 920) return 2;
+        if (w < 1260) return 3;
+        return 4;
+      }
+
+      const tilts = [-1.25, 0.95, -0.65, 1.35, -0.9, 0.75, -1.15, 0.85];
+      const tapeRots = [-2.2, 1.8, -1.2, 2.5, -1.6, 1.1];
+      const tapes = ['tape-crimson', 'tape-gold', 'tape-sky'];
+
+      function renderCollage(list) {
+        const wall = document.getElementById('collageWall');
+        wall.classList.toggle('aligned', !state.sway);
+        const colCount = getColCount();
+        const cols = Array.from({ length: colCount }, () => ({ items: [], h: 0 }));
+
+        const interludes = new Map([
+          [5, { num: '2026', color: '#990033', text: '十一场跨校例会、LIVE 与聚会在上海各高校陆续发生。' }],
+          [14, { num: 'Free', color: '#FFB310', text: '不把任何一张作品压进 1:1 格子——让横幅、长卷与方图各自舒展。' }],
+          [24, { num: '30校', color: '#56A0D3', text: '东洋、西洋与幻想交汇的魔都校园同人共同体。' }],
+        ]);
+        const showInter = state.cat === '全部' && state.shape === '全部' && !state.q.trim() && colCount >= 3;
+
+        list.forEach((ev, idx) => {
+          if (showInter && interludes.has(idx)) {
+            const inter = interludes.get(idx);
+            const shortest = cols.reduce((a, b) => (a.h <= b.h ? a : b));
+            shortest.items.push({ type: 'inter', data: inter });
+            shortest.h += 0.58;
+          }
+          const shortest = cols.reduce((a, b) => (a.h <= b.h ? a : b));
+          shortest.items.push({ type: 'ev', ev, idx });
+          shortest.h += ev.poster ? (1 / Math.max(0.5, Math.min(2.0, ev.ratio))) + 0.34 : 1.45;
+        });
+
+        wall.innerHTML = cols.map(col => `
+          <div class="collage-col">
+            ${col.items.map(it => {
+              if (it.type === 'inter') {
+                const d = it.data;
+                return `
+                  <div class="year-interlude">
+                    <div class="year-interlude-num" style="color:${d.color}">${d.num}</div>
+                    <p>${d.text}</p>
+                    <div class="year-interlude-bar" style="background:${d.color}"></div>
+                  </div>
+                `;
+              }
+              const { ev, idx } = it;
+              const tilt = tilts[idx % tilts.length];
+              const tapeRot = tapeRots[idx % tapeRots.length];
+              const tapeCls = tapes[idx % tapes.length];
+              const schoolText = ev.schools[0] ? ev.schools[0].replace('上海', '') : ev.category;
+              return `
+                <article class="paper-poster" data-idx="${idx}" style="--tilt:${tilt}deg;--tape-rot:${tapeRot}deg">
+                  <span class="washi-tape ${tapeCls}" aria-hidden="true"></span>
+                  <div class="paper-sheet">
+                    ${ev.poster
+                      ? `<img src="${encodeURI(ev.poster)}" width="${ev.width}" height="${ev.height}" loading="lazy" alt="${escapeHtml(ev.title)}" />`
+                      : `<div class="paper-text-only"><span style="font-family:var(--garamond);color:var(--crimson)">${ev.date}</span><strong>${escapeHtml(ev.title)}</strong><span style="font-size:12px;color:var(--ink-soft)">文字档案原录（无海报）</span></div>`}
+                  </div>
+                  <div class="paper-caption">
+                    <div class="paper-cap-title">${escapeHtml(ev.title)}</div>
+                    <div class="paper-cap-meta">
+                      <time dateTime="${ev.date}">${ev.date}</time>
+                      <span>${escapeHtml(schoolText)}</span>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `).join('');
+
+        wall.querySelectorAll('.paper-poster').forEach(el => {
+          el.addEventListener('click', () => {
+            window.SCTAStudio.openLightbox(list, Number(el.dataset.idx));
+          });
+        });
+      }
+
+      function renderProofPreview(ev) {
+        const box = document.getElementById('proofPreview');
+        if (!ev) return;
+        box.innerHTML = `
+          ${ev.poster
+            ? `<img src="${encodeURI(ev.poster)}" alt="${escapeHtml(ev.title)}" />`
+            : `<div style="aspect-ratio:3/4;background:#F1EBE0;padding:20px;display:flex;align-items:end;font-family:var(--zh-serif);font-size:20px;font-weight:700">${escapeHtml(ev.title)}</div>`}
+          <h4>${escapeHtml(ev.title)}</h4>
+          <div class="p-meta">${ev.date} · ${escapeHtml(ev.venue)}${ev.poster ? ` · ${ev.width}×${ev.height} (${ev.ratio.toFixed(2)}:1)` : ''}</div>
+          <p class="p-sum">${escapeHtml(ev.summary)}</p>
+        `;
+      }
+
+      function renderChronicle(list) {
+        const listEl = document.getElementById('chronicleList');
+        listEl.innerHTML = list.map((ev, idx) => `
+          <div class="ch-row ${idx === 0 ? 'selected' : ''}" data-idx="${idx}">
+            <span class="ch-date">${ev.date}</span>
+            <span class="ch-title">${escapeHtml(ev.title)}</span>
+            <span class="ch-venue">${escapeHtml(ev.venue)}</span>
+            <span class="ch-ratio">${ev.poster ? ev.ratio.toFixed(2) + ':1' : '—'}</span>
+          </div>
+        `).join('');
+        renderProofPreview(list[0]);
+        listEl.querySelectorAll('.ch-row').forEach(row => {
+          const idx = Number(row.dataset.idx);
+          row.addEventListener('mouseenter', () => {
+            listEl.querySelectorAll('.ch-row.selected').forEach(r => r.classList.remove('selected'));
+            row.classList.add('selected');
+            renderProofPreview(list[idx]);
+          });
+          row.addEventListener('click', () => window.SCTAStudio.openLightbox(list, idx));
+        });
+      }
+
+      function renderArchive() {
+        const list = getFiltered();
+        const wall = document.getElementById('collageWall');
+        const chron = document.getElementById('chronicleGrid');
+        const updateDom = () => {
+          if (state.view === 'collage') {
+            wall.style.display = 'flex';
+            chron.classList.remove('active');
+            renderCollage(list);
+          } else {
+            wall.style.display = 'none';
+            chron.classList.add('active');
+            renderChronicle(list);
+          }
+        };
+        if (document.startViewTransition) {
+          document.startViewTransition(updateDom);
+        } else {
+          updateDom();
+        }
+      }
+
+      function setView(v) {
+        if (state.view === v) return;
+        state.view = v;
+        document.getElementById('viewCollageBtn').classList.toggle('active', v === 'collage');
+        document.getElementById('viewChronicleBtn').classList.toggle('active', v === 'chronicle');
+        renderArchive();
+      }
+      document.getElementById('viewCollageBtn').addEventListener('click', () => setView('collage'));
+      document.getElementById('viewChronicleBtn').addEventListener('click', () => setView('chronicle'));
+      document.getElementById('navChronicle').addEventListener('click', () => setView('chronicle'));
+      document.getElementById('swayToggleBtn').addEventListener('click', e => {
+        state.sway = !state.sway;
+        e.target.classList.toggle('active', state.sway);
+        e.target.textContent = state.sway ? '微倾拼贴：开' : '微倾拼贴：关';
+        document.getElementById('collageWall').classList.toggle('aligned', !state.sway);
+      });
+      document.getElementById('eSearchInput').addEventListener('input', e => {
+        state.q = e.target.value; renderArchive();
+      });
+
+      let lastCols = getColCount();
+      window.addEventListener('resize', () => {
+        const c = getColCount();
+        if (c !== lastCols) { lastCols = c; if (state.view === 'collage') renderCollage(getFiltered()); }
+      });
+
+      // 4. 30 Campus Circles
+      document.getElementById('eCampusGrid').innerHTML = schools.map(s => `
+        <div class="campus-cell">
+          <img src="${encodeURI(s.logo)}" loading="lazy" alt="${escapeHtml(s.name)}" />
+          <div>
+            <strong>${escapeHtml(s.name)}</strong>
+            <span>${escapeHtml((s.groups[0] && s.groups[0].name) || '成员社团')}</span>
+          </div>
+        </div>
+      `).join('');
+
+      renderFilters();
+      renderCollage(activities);
+    })();
+  </script>
+</body>
+</html>
