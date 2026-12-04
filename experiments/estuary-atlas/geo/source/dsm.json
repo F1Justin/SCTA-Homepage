@@ -1,0 +1,15 @@
+{
+  "rows": 180,
+  "columns": 250,
+  "units": "half-metres above EGM2008; int16 little-endian; row-major north to south",
+  "min_m": -16.07467269897461,
+  "max_m": 206.54022216796875,
+  "tiles": {
+    "Copernicus_DSM_COG_30_N30_00_E120_00_DEM.tif": "a1d1053b3bbc0ab5e30b2af27134b3ce9581b02f634fecd281616a66b42bc091",
+    "Copernicus_DSM_COG_30_N30_00_E121_00_DEM.tif": "be84ad41b47448585a468142956b36af3fc9afa587c5c33dba334c7b9f7b8e4c",
+    "Copernicus_DSM_COG_30_N30_00_E122_00_DEM.tif": "fccce22c7ba284837b282bfae7524e4993a28d9de05dba7d86fd68fe0870d18d",
+    "Copernicus_DSM_COG_30_N31_00_E120_00_DEM.tif": "d61cfd64b560cde5da12b3ec155f0d28993761ffc676c04209edd44a478781e2",
+    "Copernicus_DSM_COG_30_N31_00_E121_00_DEM.tif": "bb676b5a5c96e6270a1f74ca458dce567187972e1ea078df5ebcdb3a4833374c",
+    "Copernicus_DSM_COG_30_N31_00_E122_00_DEM.tif": "41fb6b64e988f0b89c54744f81e814ae36a510b1cce9e7f526a57c30d6325d96"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "errors": [],
+  "navigation": {
+    "load_ms": 90,
+    "dcl_ms": 89.29999999701977,
+    "bytes": 678626,
+    "heap": 2329093
+  },
+  "venueSelected": "上海淳大万丽酒店五楼",
+  "screenActive": 3,
+  "pairedDrag": true,
+  "touchActive": 16,
+  "static": {
+    "schools": 33,
+    "pins": 59,
+    "plate": "geo/engraving.svg",
+    "events": 36
+  },
+  "hovered": 21,
+  "idleCallbacks": 0,
+  "browser": "158.0.8127.108"
+}

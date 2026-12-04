@@ -1,0 +1,1 @@
+{"frame_interval":{"median_ms":16.699999999999932,"p95_ms":16.799999999999955},"js_submit":{"median_ms":0,"p95_ms":0.10000000149011612},"renderer":"ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)","dpr":1,"canvas":[878,541],"sampled_frames":100,"observed_js_heap_if_available":4485067}

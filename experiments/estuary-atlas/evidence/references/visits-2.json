@@ -1,0 +1,38 @@
+{
+  "cluster": [
+    200,
+    "Create and style clusters - MapLibre GL JS",
+    "Skip to content\nNavigation\nMapLibre GL JS\nCreate and style clusters\nSearch\n GitHub\nv6.20.0\n12.2k\n1.4k\nMapLibre GL JS\n GitHub\nv6.20.0\n12.2k\n1.4k\nIntroduction\nPlugins\nStyle Specifications\nAPI\nExamples\nOverview\n3D Terrain\nAdd 3D terrain from q"
+  ],
+  "awards": [
+    200,
+    "Showcase — Information is Beautiful Awards",
+    "Information is Beautiful Awards\nAbout\nNews\nAwards\nFAQs\nEntry Showcase\nNominations\nSponsor\nTwitter\nFacebook\nRegister\nSign In\nAwards\nChallenges\nAll\n2024\n2023\n2022\n2019\n2018\n2017\n2016\n2015\n2014\n2013\n2012\nAll\nWinners\nGold\nShortlist\nSilver\nLongl"
+  ],
+  "atlas": [
+    404,
+    "Page not found · GitHub Pages",
+    "404\n\nFile not found\n\nThe site configured at this address does not contain the requested file.\n\nIf this is your site, make sure that the filename case matches the URL as well as any file permissions.\nFor root URLs (like http://example.com/) "
+  ],
+  "stippling": [
+    200,
+    "Observable",
+    "Observable\nSign up\nPage not found\nThis page either doesn’t exist or you don’t have permission to view it.\nSign in"
+  ],
+  "wind": [
+    404,
+    "Site not found · DreamHost",
+    "Site Not Found\n\nWell, this is awkward. The site you're looking for is not here.\n\nIs this your site? Get more info or contact support.\n\nDreamHost"
+  ],
+  "choropleth": [
+    200,
+    "Choropleth | D3 | Observable",
+    "Observable\nSign up\nD3\nMike Bostock\nSep 23, 2024\nTinker\n10\n1,155\n161\n›\nchart = Choropleth(unemployment, {\n  id: d => d.id,\n  value: d => d.rate,\n  scale: d3.scaleQuantize,\n  domain: [1, 10],\n  range: d3.schemeBlues[9],\n  title: (f, d) => `${"
+  ],
+  "spilhaus": [
+    404,
+    "404 Not Found",
+    "404 Not Found\nnginx/1.30.8"
+  ],
+  "projection": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('svg').first()\u001b[22m\n"
+}

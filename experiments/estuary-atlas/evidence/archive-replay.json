@@ -1,0 +1,20 @@
+{
+  "nearTiles": [
+    "geo/tiles/12-15.webp",
+    "geo/tiles/13-12.webp",
+    "geo/tiles/13-14.webp",
+    "geo/tiles/14-12.webp",
+    "geo/tiles/14-14.webp",
+    "geo/tiles/14-15.webp",
+    "geo/tiles/16-12.webp",
+    "geo/tiles/16-13.webp"
+  ],
+  "school": "sjtu",
+  "plate": "geo/detail.svg",
+  "site": "上海淳大万丽酒店五楼",
+  "frames": [
+    "http://127.0.0.1:4363/atlas/http://atlas.test/?school=sjtu&plate=screen&z=8.00&x=454.9&y=459.2&campus=sjtu-minhang",
+    "http://127.0.0.1:4363/atlas/20261204065331mp_/http://atlas.test/?school=sjtu&plate=screen&z=8.00&x=454.9&y=459.2&campus=sjtu-minhang"
+  ],
+  "externalBlocked": []
+}

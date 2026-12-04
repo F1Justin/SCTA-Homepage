@@ -1,0 +1,30 @@
+{
+  "LC09_L2SP_118039_20261028_20261031_02_T1_SR": {
+    "platform": "LANDSAT_9",
+    "datetime": "2026-10-28T02:25:28.231868Z",
+    "eo:cloud_cover": 30.99,
+    "gsd": null,
+    "bbox": [
+      120.39398230774148,
+      29.250269636666783,
+      122.7394995411908,
+      31.348545454010306
+    ],
+    "preview": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2026/118/039/LC09_L2SP_118039_20261028_20261031_02_T1/LC09_L2SP_118039_20261028_20261031_02_T1_thumb_small.jpeg",
+    "red_band": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2026/118/039/LC09_L2SP_118039_20261028_20261031_02_T1/LC09_L2SP_118039_20261028_20261031_02_T1_SR_B4.TIF"
+  },
+  "S2B_51RUQ_20261031_0_L2A": {
+    "platform": "sentinel-2b",
+    "datetime": "2026-10-31T02:39:09.267000Z",
+    "eo:cloud_cover": 0.049153,
+    "gsd": null,
+    "bbox": [
+      121.239138,
+      30.632902,
+      122.058676,
+      31.631995
+    ],
+    "preview": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/R/UQ/2026/10/S2B_51RUQ_20261031_0_L2A/preview.jpg",
+    "red_band": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/R/UQ/2026/10/S2B_51RUQ_20261031_0_L2A/B04.tif"
+  }
+}

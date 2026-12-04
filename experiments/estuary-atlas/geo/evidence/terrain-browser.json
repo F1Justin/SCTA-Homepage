@@ -1,0 +1,45 @@
+{
+  "cpuSubmitAndFinishMs": {
+    "median": 0.10000000149011612,
+    "p95": 0.20000000298023224
+  },
+  "px": [
+    700,
+    388
+  ],
+  "overflow": false,
+  "resources": [
+    [
+      "/atlas.css",
+      9276
+    ],
+    [
+      "/geo/evidence/terrain-poster.jpg",
+      95402
+    ],
+    [
+      "/geo/terrain.js",
+      5035
+    ],
+    [
+      "/geo/source/terrain-texture.jpg",
+      216877
+    ],
+    [
+      "/geo/source/dsm.bin",
+      90000
+    ],
+    [
+      "/assets/editorial-zh.woff2",
+      113248
+    ],
+    [
+      "/favicon.ico",
+      460
+    ]
+  ],
+  "noJSPoster": true,
+  "noJSFormHidden": true,
+  "webglRenderer": "Chrome headless, SwiftShader explicitly selected for reproducibility",
+  "pageErrors": []
+}

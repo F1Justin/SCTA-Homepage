@@ -1,0 +1,2323 @@
+{
+  "revision": "7ea88010bba53f717544df281afefda26ac4429d",
+  "coordinateSystem": "WGS84",
+  "campusAnchor": "校园面内标注点",
+  "attribution": "© OpenStreetMap contributors",
+  "schools": [
+    {
+      "id": "fudan",
+      "name": "复旦大学",
+      "communityIds": [
+        "fudan-g1",
+        "fudan-g2"
+      ],
+      "campusIds": [
+        "fudan-handan",
+        "fudan-fenglin",
+        "fudan-jiangwan",
+        "fudan-zhangjiang"
+      ],
+      "eventIds": [
+        "live-东方光华语-05",
+        "live-东方光华语-04",
+        "东序佳荟幻录01",
+        "live-东方光华语-03",
+        "live-東方光華語-02",
+        "live-东方光华语-01"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "communityIds": [
+        "sjtu-g1",
+        "sjtu-g2"
+      ],
+      "campusIds": [
+        "sjtu-minhang",
+        "sjtu-xuhui",
+        "sjtu-huangpu",
+        "sjtu-qibao",
+        "sjtu-medicine"
+      ],
+      "eventIds": [
+        "第五届东方南堂界遇",
+        "东序佳荟幻录01",
+        "nantang-hanami-01",
+        "第四届东方南堂界遇",
+        "第三届东方南堂界遇",
+        "第二届东方南堂界遇",
+        "东方南堂界遇"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "tongji",
+      "name": "同济大学",
+      "communityIds": [
+        "tongji-g1",
+        "tongji-g2"
+      ],
+      "campusIds": [
+        "tongji-siping",
+        "tongji-jiading",
+        "tongji-huxi",
+        "tongji-hubei"
+      ],
+      "eventIds": [
+        "jiyouying-vi",
+        "第五届同济大学东方例会-东方济悠樱05",
+        "第四届同济大学东方例会-东方济悠樱04",
+        "第三届同济大学东方例会",
+        "第二届同济大学东方例会东方济悠樱",
+        "东方济悠樱"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "shu",
+      "name": "上海大学",
+      "communityIds": [
+        "shu-g1"
+      ],
+      "campusIds": [
+        "shu-baoshan",
+        "shu-jiading",
+        "shu-yanchang"
+      ],
+      "eventIds": [],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "shiep",
+      "name": "上海电力大学",
+      "communityIds": [
+        "shiep-g1"
+      ],
+      "campusIds": [
+        "shiep-lingang",
+        "shiep-yangpu"
+      ],
+      "eventIds": [
+        "第二届临港例会-湖光幻想祭"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "usst",
+      "name": "上海理工大学",
+      "communityIds": [
+        "usst-g1"
+      ],
+      "campusIds": [
+        "usst-jungong"
+      ],
+      "eventIds": [],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "dhu",
+      "name": "东华大学",
+      "communityIds": [
+        "dhu-g1"
+      ],
+      "campusIds": [
+        "dhu-songjiang",
+        "dhu-yanan"
+      ],
+      "eventIds": [
+        "东方雪华祭",
+        "上海松江东方高校联合例会东方华星祭"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "ecust",
+      "name": "华东理工大学",
+      "communityIds": [
+        "ecust-g1"
+      ],
+      "campusIds": [
+        "ecust-fengxian",
+        "ecust-xuhui"
+      ],
+      "eventIds": [
+        "华理-touhouparty02-虹彩月梨时",
+        "东序佳荟幻录01",
+        "华理-touhouparty01理想诗映花東"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "shnu",
+      "name": "上海师范大学",
+      "communityIds": [
+        "shnu-g1"
+      ],
+      "campusIds": [
+        "shnu-xuhui",
+        "shnu-fengxian"
+      ],
+      "eventIds": [
+        "东序佳荟幻录01"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "sit",
+      "name": "上海应用技术大学",
+      "communityIds": [
+        "sit-g1"
+      ],
+      "campusIds": [
+        "sit-fengxian",
+        "sit-xuhui"
+      ],
+      "eventIds": [
+        "东序佳荟幻录01"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "ecnu",
+      "name": "华东师范大学",
+      "communityIds": [
+        "ecnu-g1"
+      ],
+      "campusIds": [
+        "ecnu-minhang",
+        "ecnu-putuo"
+      ],
+      "eventIds": [],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "shufe",
+      "name": "上海财经大学",
+      "communityIds": [
+        "shufe-g1",
+        "shufe-g2"
+      ],
+      "campusIds": [
+        "shufe-yangpu",
+        "shufe-hongkou"
+      ],
+      "eventIds": [
+        "东方彩幽树175",
+        "上财东方例会15-东方彩幽树",
+        "上财东方例会01东方彩幽树-"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "ecupl",
+      "name": "华东政法大学",
+      "communityIds": [
+        "ecupl-g1"
+      ],
+      "campusIds": [
+        "ecupl-songjiang",
+        "ecupl-changning"
+      ],
+      "eventIds": [
+        "东方雪华祭",
+        "上海松江东方高校联合例会东方华星祭"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "shou",
+      "name": "上海海洋大学",
+      "communityIds": [
+        "shou-g1"
+      ],
+      "campusIds": [
+        "shou-lingang"
+      ],
+      "eventIds": [
+        "第二届临港例会-湖光幻想祭",
+        "海域东方祭"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "shmtu",
+      "name": "上海海事大学",
+      "communityIds": [
+        "shmtu-g1"
+      ],
+      "campusIds": [
+        "shmtu-lingang",
+        "shmtu-gangwan"
+      ],
+      "eventIds": [
+        "lingang-th03",
+        "第二届临港例会-湖光幻想祭",
+        "海域东方祭"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "shcc",
+      "name": "上海海关学院",
+      "communityIds": [
+        "shcc-g1"
+      ],
+      "campusIds": [
+        "shcc-pudong"
+      ],
+      "eventIds": [
+        "民俗幻想乡上海海关学院东方例会"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "lixin",
+      "name": "上海立信会计金融学院",
+      "communityIds": [
+        "lixin-g1"
+      ],
+      "campusIds": [
+        "lixin-songjiang",
+        "lixin-pudong"
+      ],
+      "eventIds": [
+        "曹路三月精"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "sues",
+      "name": "上海电机学院",
+      "communityIds": [
+        "sues-g1"
+      ],
+      "campusIds": [
+        "sues-lingang",
+        "sues-minhang"
+      ],
+      "eventIds": [
+        "第二届临港例会-湖光幻想祭"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "sandau",
+      "name": "上海杉达学院",
+      "communityIds": [
+        "sandau-g1"
+      ],
+      "campusIds": [
+        "sandau-pudong"
+      ],
+      "eventIds": [
+        "曹路三月精"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "gench",
+      "name": "上海建桥学院",
+      "communityIds": [
+        "gench-g1"
+      ],
+      "campusIds": [
+        "gench-lingang"
+      ],
+      "eventIds": [
+        "第二届临港例会-湖光幻想祭"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "shupl",
+      "name": "上海政法学院",
+      "communityIds": [
+        "shupl-g1"
+      ],
+      "campusIds": [
+        "shupl-qingpu"
+      ],
+      "eventIds": [
+        "东方雪华祭",
+        "上海松江东方高校联合例会东方华星祭"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "sues-engineering",
+      "name": "上海工程技术大学",
+      "communityIds": [
+        "sues-engineering-g1"
+      ],
+      "campusIds": [
+        "sues-engineering-songjiang"
+      ],
+      "eventIds": [
+        "东方雪华祭",
+        "上海松江东方高校联合例会东方华星祭"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "suibe",
+      "name": "上海对外经贸大学",
+      "communityIds": [
+        "suibe-g1"
+      ],
+      "campusIds": [
+        "suibe-songjiang",
+        "suibe-changning"
+      ],
+      "eventIds": [
+        "东方雪华祭",
+        "上海松江东方高校联合例会东方华星祭"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "shanghaitech",
+      "name": "上海科技大学",
+      "communityIds": [
+        "shanghaitech-g1"
+      ],
+      "campusIds": [
+        "shanghaitech-zhangjiang"
+      ],
+      "eventIds": [],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "sbs",
+      "name": "上海商学院",
+      "communityIds": [],
+      "campusIds": [
+        "sbs-fengpu"
+      ],
+      "eventIds": [
+        "东序佳荟幻录01"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "shzq",
+      "name": "上海中侨职业技术大学",
+      "communityIds": [
+        "joint-colleges-g1",
+        "joint-colleges-g2"
+      ],
+      "campusIds": [
+        "shzq-jinshan"
+      ],
+      "eventIds": [
+        "東方虹柒錄02-枫梅之行",
+        "東方虹柒錄-上海电子信息上海城建上海中侨上海立达東方联合例会"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "sisu",
+      "name": "上海外国语大学",
+      "communityIds": [
+        "sisu-g1"
+      ],
+      "campusIds": [
+        "sisu-songjiang",
+        "sisu-hongkou"
+      ],
+      "eventIds": [
+        "东方雪华祭",
+        "上海松江东方高校联合例会东方华星祭"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "sumhs",
+      "name": "上海健康医学院",
+      "communityIds": [],
+      "campusIds": [
+        "sumhs-pudong"
+      ],
+      "eventIds": [],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "sisu-xianda",
+      "name": "上外贤达学院",
+      "communityIds": [
+        "sisu-xianda-g1"
+      ],
+      "campusIds": [
+        "sisu-xianda-chongming"
+      ],
+      "eventIds": [],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "stiei",
+      "name": "上海电子信息职业技术学院",
+      "communityIds": [
+        "joint-colleges-g1",
+        "joint-colleges-g2"
+      ],
+      "campusIds": [
+        "stiei-fengxian",
+        "stiei-putuo"
+      ],
+      "eventIds": [
+        "東方虹柒錄02-枫梅之行",
+        "東方虹柒錄-上海电子信息上海城建上海中侨上海立达東方联合例会"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "succ",
+      "name": "上海城建职业学院",
+      "communityIds": [
+        "joint-colleges-g1",
+        "joint-colleges-g2"
+      ],
+      "campusIds": [
+        "succ-fengxian"
+      ],
+      "eventIds": [
+        "東方虹柒錄02-枫梅之行",
+        "東方虹柒錄-上海电子信息上海城建上海中侨上海立达東方联合例会"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "lida",
+      "name": "上海立达学院",
+      "communityIds": [
+        "joint-colleges-g1",
+        "joint-colleges-g2"
+      ],
+      "campusIds": [
+        "lida-songjiang"
+      ],
+      "eventIds": [
+        "東方虹柒錄02-枫梅之行",
+        "東方虹柒錄-上海电子信息上海城建上海中侨上海立达東方联合例会"
+      ],
+      "inclusion": "高校社群名录"
+    },
+    {
+      "id": "sspu",
+      "name": "上海第二工业大学",
+      "communityIds": [],
+      "campusIds": [
+        "sspu-pudong"
+      ],
+      "eventIds": [
+        "曹路三月精"
+      ],
+      "inclusion": "活动档案"
+    }
+  ],
+  "campuses": [
+    {
+      "id": "fudan-handan",
+      "schoolId": "fudan",
+      "name": "邯郸校区",
+      "lon": 121.49747,
+      "lat": 31.301175,
+      "source": "https://www.openstreetmap.org/relation/3936746",
+      "osmVersion": 13
+    },
+    {
+      "id": "fudan-fenglin",
+      "schoolId": "fudan",
+      "name": "枫林校区",
+      "lon": 121.444939,
+      "lat": 31.197893,
+      "source": "https://www.openstreetmap.org/way/294618101",
+      "osmVersion": 6
+    },
+    {
+      "id": "fudan-jiangwan",
+      "schoolId": "fudan",
+      "name": "江湾校区",
+      "lon": 121.501732,
+      "lat": 31.337939,
+      "source": "https://www.openstreetmap.org/way/68998719",
+      "osmVersion": 15
+    },
+    {
+      "id": "fudan-zhangjiang",
+      "schoolId": "fudan",
+      "name": "张江校区",
+      "lon": 121.593953,
+      "lat": 31.191205,
+      "source": "https://www.openstreetmap.org/way/333555885",
+      "osmVersion": 7
+    },
+    {
+      "id": "tongji-siping",
+      "schoolId": "tongji",
+      "name": "四平路校区",
+      "lon": 121.496949,
+      "lat": 31.284739,
+      "source": "https://www.openstreetmap.org/relation/18788116",
+      "osmVersion": 2
+    },
+    {
+      "id": "tongji-jiading",
+      "schoolId": "tongji",
+      "name": "嘉定校区",
+      "lon": 121.209318,
+      "lat": 31.286518,
+      "source": "https://www.openstreetmap.org/way/384531657",
+      "osmVersion": 8
+    },
+    {
+      "id": "tongji-huxi",
+      "schoolId": "tongji",
+      "name": "沪西校区",
+      "lon": 121.385749,
+      "lat": 31.273547,
+      "source": "https://www.openstreetmap.org/relation/18781565",
+      "osmVersion": 2
+    },
+    {
+      "id": "tongji-hubei",
+      "schoolId": "tongji",
+      "name": "沪北校区",
+      "lon": 121.454623,
+      "lat": 31.263703,
+      "source": "https://www.openstreetmap.org/way/538413905",
+      "osmVersion": 2
+    },
+    {
+      "id": "sjtu-minhang",
+      "schoolId": "sjtu",
+      "name": "闵行校区",
+      "lon": 121.432308,
+      "lat": 31.027555,
+      "source": "https://www.openstreetmap.org/way/288249651",
+      "osmVersion": 19
+    },
+    {
+      "id": "sjtu-xuhui",
+      "schoolId": "sjtu",
+      "name": "徐汇校区",
+      "lon": 121.428395,
+      "lat": 31.200891,
+      "source": "https://www.openstreetmap.org/way/144183801",
+      "osmVersion": 24
+    },
+    {
+      "id": "sjtu-huangpu",
+      "schoolId": "sjtu",
+      "name": "黄浦校区",
+      "lon": 121.468022,
+      "lat": 31.214677,
+      "source": "https://www.openstreetmap.org/relation/7709252",
+      "osmVersion": 1
+    },
+    {
+      "id": "sjtu-qibao",
+      "schoolId": "sjtu",
+      "name": "七宝校区",
+      "lon": 121.354726,
+      "lat": 31.149972,
+      "source": "https://www.openstreetmap.org/way/538416377",
+      "osmVersion": 2
+    },
+    {
+      "id": "sjtu-medicine",
+      "schoolId": "sjtu",
+      "name": "医学院浦东校区",
+      "lon": 121.609429,
+      "lat": 31.093108,
+      "source": "https://www.openstreetmap.org/way/1429454779",
+      "osmVersion": 2
+    },
+    {
+      "id": "shu-baoshan",
+      "schoolId": "shu",
+      "name": "宝山校区",
+      "lon": 121.388024,
+      "lat": 31.315921,
+      "source": "https://www.openstreetmap.org/relation/13058054",
+      "osmVersion": 5
+    },
+    {
+      "id": "shu-jiading",
+      "schoolId": "shu",
+      "name": "嘉定校区",
+      "lon": 121.244266,
+      "lat": 31.378968,
+      "source": "https://www.openstreetmap.org/way/256162847",
+      "osmVersion": 5
+    },
+    {
+      "id": "shu-yanchang",
+      "schoolId": "shu",
+      "name": "延长校区",
+      "lon": 121.453113,
+      "lat": 31.277515,
+      "source": "https://www.openstreetmap.org/relation/14193962",
+      "osmVersion": 1
+    },
+    {
+      "id": "shiep-lingang",
+      "schoolId": "shiep",
+      "name": "临港校区",
+      "lon": 121.887295,
+      "lat": 30.902992,
+      "source": "https://www.openstreetmap.org/way/784502662",
+      "osmVersion": 5
+    },
+    {
+      "id": "shiep-yangpu",
+      "schoolId": "shiep",
+      "name": "杨浦校区",
+      "lon": 121.543009,
+      "lat": 31.277428,
+      "source": "https://www.openstreetmap.org/way/1068915934",
+      "osmVersion": 2
+    },
+    {
+      "id": "usst-jungong",
+      "schoolId": "usst",
+      "name": "军工路校址",
+      "lon": 121.550674,
+      "lat": 31.295016,
+      "source": "https://www.openstreetmap.org/relation/2411142",
+      "osmVersion": 2
+    },
+    {
+      "id": "dhu-songjiang",
+      "schoolId": "dhu",
+      "name": "松江校区",
+      "lon": 121.2111,
+      "lat": 31.057286,
+      "source": "https://www.openstreetmap.org/way/257578765",
+      "osmVersion": 8
+    },
+    {
+      "id": "dhu-yanan",
+      "schoolId": "dhu",
+      "name": "延安路校区",
+      "lon": 121.410548,
+      "lat": 31.206218,
+      "source": "https://www.openstreetmap.org/way/266150697",
+      "osmVersion": 9
+    },
+    {
+      "id": "ecust-fengxian",
+      "schoolId": "ecust",
+      "name": "奉贤校区",
+      "lon": 121.499662,
+      "lat": 30.833193,
+      "source": "https://www.openstreetmap.org/way/304214471",
+      "osmVersion": 10
+    },
+    {
+      "id": "ecust-xuhui",
+      "schoolId": "ecust",
+      "name": "徐汇校区",
+      "lon": 121.419509,
+      "lat": 31.145081,
+      "source": "https://www.openstreetmap.org/way/70990157",
+      "osmVersion": 18
+    },
+    {
+      "id": "shnu-xuhui",
+      "schoolId": "shnu",
+      "name": "徐汇校区",
+      "lon": 121.41212,
+      "lat": 31.163166,
+      "source": "https://www.openstreetmap.org/relation/14243939",
+      "osmVersion": 2
+    },
+    {
+      "id": "shnu-fengxian",
+      "schoolId": "shnu",
+      "name": "奉贤校区",
+      "lon": 121.512852,
+      "lat": 30.839737,
+      "source": "https://www.openstreetmap.org/way/320623984",
+      "osmVersion": 8
+    },
+    {
+      "id": "sit-fengxian",
+      "schoolId": "sit",
+      "name": "奉贤校区",
+      "lon": 121.506119,
+      "lat": 30.844546,
+      "source": "https://www.openstreetmap.org/way/469638204",
+      "osmVersion": 10
+    },
+    {
+      "id": "sit-xuhui",
+      "schoolId": "sit",
+      "name": "徐汇校址",
+      "lon": 121.41821,
+      "lat": 31.168252,
+      "source": "https://www.openstreetmap.org/relation/3086979",
+      "osmVersion": 3
+    },
+    {
+      "id": "ecnu-minhang",
+      "schoolId": "ecnu",
+      "name": "闵行校区",
+      "lon": 121.447366,
+      "lat": 31.032131,
+      "source": "https://www.openstreetmap.org/way/293438840",
+      "osmVersion": 8
+    },
+    {
+      "id": "ecnu-putuo",
+      "schoolId": "ecnu",
+      "name": "普陀校区",
+      "lon": 121.402114,
+      "lat": 31.228492,
+      "source": "https://www.openstreetmap.org/relation/6179557",
+      "osmVersion": 3
+    },
+    {
+      "id": "shufe-yangpu",
+      "schoolId": "shufe",
+      "name": "杨浦校址",
+      "lon": 121.494335,
+      "lat": 31.306866,
+      "source": "https://www.openstreetmap.org/way/68741490",
+      "osmVersion": 12
+    },
+    {
+      "id": "shufe-hongkou",
+      "schoolId": "shufe",
+      "name": "中山北一路校区",
+      "lon": 121.475618,
+      "lat": 31.282379,
+      "source": "https://www.openstreetmap.org/way/1073288447",
+      "osmVersion": 2
+    },
+    {
+      "id": "ecupl-songjiang",
+      "schoolId": "ecupl",
+      "name": "松江校区",
+      "lon": 121.192176,
+      "lat": 31.057606,
+      "source": "https://www.openstreetmap.org/way/257578767",
+      "osmVersion": 8
+    },
+    {
+      "id": "ecupl-changning",
+      "schoolId": "ecupl",
+      "name": "长宁校址",
+      "lon": 121.412896,
+      "lat": 31.227556,
+      "source": "https://www.openstreetmap.org/way/477227512",
+      "osmVersion": 5
+    },
+    {
+      "id": "shou-lingang",
+      "schoolId": "shou",
+      "name": "临港校区",
+      "lon": 121.893111,
+      "lat": 30.884754,
+      "source": "https://www.openstreetmap.org/way/538422231",
+      "osmVersion": 10
+    },
+    {
+      "id": "shmtu-lingang",
+      "schoolId": "shmtu",
+      "name": "临港校区",
+      "lon": 121.900218,
+      "lat": 30.876982,
+      "source": "https://www.openstreetmap.org/way/538422237",
+      "osmVersion": 7
+    },
+    {
+      "id": "shmtu-gangwan",
+      "schoolId": "shmtu",
+      "name": "港湾校区",
+      "lon": 121.564457,
+      "lat": 31.265487,
+      "source": "https://www.openstreetmap.org/way/858778223",
+      "osmVersion": 4
+    },
+    {
+      "id": "shcc-pudong",
+      "schoolId": "shcc",
+      "name": "浦东校址",
+      "lon": 121.574381,
+      "lat": 31.17124,
+      "source": "https://www.openstreetmap.org/way/247474278",
+      "osmVersion": 4
+    },
+    {
+      "id": "lixin-songjiang",
+      "schoolId": "lixin",
+      "name": "松江校区",
+      "lon": 121.193682,
+      "lat": 31.049793,
+      "source": "https://www.openstreetmap.org/way/257576737",
+      "osmVersion": 3
+    },
+    {
+      "id": "lixin-pudong",
+      "schoolId": "lixin",
+      "name": "浦东校区",
+      "lon": 121.650115,
+      "lat": 31.281279,
+      "source": "https://www.openstreetmap.org/way/369820756",
+      "osmVersion": 4
+    },
+    {
+      "id": "sues-lingang",
+      "schoolId": "sues",
+      "name": "临港校区",
+      "lon": 121.880708,
+      "lat": 30.890529,
+      "source": "https://www.openstreetmap.org/way/369444651",
+      "osmVersion": 10
+    },
+    {
+      "id": "sues-minhang",
+      "schoolId": "sues",
+      "name": "闵行校址",
+      "lon": 121.394837,
+      "lat": 31.005819,
+      "source": "https://www.openstreetmap.org/way/655284199",
+      "osmVersion": 4
+    },
+    {
+      "id": "sandau-pudong",
+      "schoolId": "sandau",
+      "name": "浦东校址",
+      "lon": 121.65461,
+      "lat": 31.270506,
+      "source": "https://www.openstreetmap.org/way/474607998",
+      "osmVersion": 3
+    },
+    {
+      "id": "gench-lingang",
+      "schoolId": "gench",
+      "name": "临港校址",
+      "lon": 121.888483,
+      "lat": 30.893191,
+      "source": "https://www.openstreetmap.org/way/369444652",
+      "osmVersion": 8
+    },
+    {
+      "id": "shupl-qingpu",
+      "schoolId": "shupl",
+      "name": "青浦校址",
+      "lon": 121.171962,
+      "lat": 31.115274,
+      "source": "https://www.openstreetmap.org/way/415492362",
+      "osmVersion": 6
+    },
+    {
+      "id": "sues-engineering-songjiang",
+      "schoolId": "sues-engineering",
+      "name": "松江校区",
+      "lon": 121.200867,
+      "lat": 31.057264,
+      "source": "https://www.openstreetmap.org/way/257578766",
+      "osmVersion": 11
+    },
+    {
+      "id": "suibe-songjiang",
+      "schoolId": "suibe",
+      "name": "松江校区",
+      "lon": 121.212918,
+      "lat": 31.047506,
+      "source": "https://www.openstreetmap.org/way/257576735",
+      "osmVersion": 5
+    },
+    {
+      "id": "suibe-changning",
+      "schoolId": "suibe",
+      "name": "长宁校址",
+      "lon": 121.393697,
+      "lat": 31.209355,
+      "source": "https://www.openstreetmap.org/way/286550915",
+      "osmVersion": 7
+    },
+    {
+      "id": "shanghaitech-zhangjiang",
+      "schoolId": "shanghaitech",
+      "name": "张江校区",
+      "lon": 121.590234,
+      "lat": 31.179431,
+      "source": "https://www.openstreetmap.org/relation/5390610",
+      "osmVersion": 12
+    },
+    {
+      "id": "sbs-fengpu",
+      "schoolId": "sbs",
+      "name": "奉浦校区",
+      "lon": 121.452284,
+      "lat": 30.942695,
+      "source": "https://www.openstreetmap.org/way/656580987",
+      "osmVersion": 4
+    },
+    {
+      "id": "shzq-jinshan",
+      "schoolId": "shzq",
+      "name": "金山校址",
+      "lon": 121.302221,
+      "lat": 30.802649,
+      "source": "https://www.openstreetmap.org/way/1249800128",
+      "osmVersion": 3
+    },
+    {
+      "id": "sisu-songjiang",
+      "schoolId": "sisu",
+      "name": "松江校区",
+      "lon": 121.2205,
+      "lat": 31.049113,
+      "source": "https://www.openstreetmap.org/way/257578764",
+      "osmVersion": 8
+    },
+    {
+      "id": "sisu-hongkou",
+      "schoolId": "sisu",
+      "name": "虹口校址",
+      "lon": 121.47816,
+      "lat": 31.278921,
+      "source": "https://www.openstreetmap.org/way/24474567",
+      "osmVersion": 17
+    },
+    {
+      "id": "sumhs-pudong",
+      "schoolId": "sumhs",
+      "name": "浦东校址",
+      "lon": 121.606334,
+      "lat": 31.102125,
+      "source": "https://www.openstreetmap.org/relation/9418038",
+      "osmVersion": 3
+    },
+    {
+      "id": "sisu-xianda-chongming",
+      "schoolId": "sisu-xianda",
+      "name": "崇明校址",
+      "lon": 121.826908,
+      "lat": 31.488862,
+      "source": "https://www.openstreetmap.org/way/1311616272",
+      "osmVersion": 2
+    },
+    {
+      "id": "stiei-fengxian",
+      "schoolId": "stiei",
+      "name": "奉贤校址",
+      "lon": 121.691285,
+      "lat": 30.926696,
+      "source": "https://www.openstreetmap.org/way/538414881",
+      "osmVersion": 5
+    },
+    {
+      "id": "stiei-putuo",
+      "schoolId": "stiei",
+      "name": "普陀校区",
+      "lon": 121.421042,
+      "lat": 31.267578,
+      "source": "https://www.openstreetmap.org/way/1431648565",
+      "osmVersion": 1
+    },
+    {
+      "id": "succ-fengxian",
+      "schoolId": "succ",
+      "name": "奉贤校址",
+      "lon": 121.409621,
+      "lat": 30.909146,
+      "source": "https://www.openstreetmap.org/way/1295980275",
+      "osmVersion": 2
+    },
+    {
+      "id": "lida-songjiang",
+      "schoolId": "lida",
+      "name": "松江校址",
+      "lon": 121.314892,
+      "lat": 30.938567,
+      "source": "https://www.openstreetmap.org/way/1249370774",
+      "osmVersion": 2
+    },
+    {
+      "id": "sspu-pudong",
+      "schoolId": "sspu",
+      "name": "浦东校址",
+      "lon": 121.648904,
+      "lat": 31.261915,
+      "source": "https://www.openstreetmap.org/way/407439751",
+      "osmVersion": 8
+    }
+  ],
+  "communities": [
+    {
+      "id": "fudan-g1",
+      "name": "普通のFDU东方群",
+      "schoolIds": [
+        "fudan"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#fudan"
+    },
+    {
+      "id": "fudan-g2",
+      "name": "东方光华语游客群",
+      "schoolIds": [
+        "fudan"
+      ],
+      "kind": "活动交流群",
+      "source": "content/schools/zh.json#fudan"
+    },
+    {
+      "id": "sjtu-g1",
+      "name": "Scarlet Joyful Touhou Univ.",
+      "schoolIds": [
+        "sjtu"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#sjtu"
+    },
+    {
+      "id": "sjtu-g2",
+      "name": "FZ西方文化交流群",
+      "schoolIds": [
+        "sjtu"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#sjtu"
+    },
+    {
+      "id": "tongji-g1",
+      "name": "幻想乡万有引力",
+      "schoolIds": [
+        "tongji"
+      ],
+      "kind": "活动交流群",
+      "source": "content/schools/zh.json#tongji"
+    },
+    {
+      "id": "tongji-g2",
+      "name": "同济大学 ❀ 济悠樱",
+      "schoolIds": [
+        "tongji"
+      ],
+      "kind": "活动交流群",
+      "source": "content/schools/zh.json#tongji"
+    },
+    {
+      "id": "shu-g1",
+      "name": "上海大学东方文化研讨",
+      "schoolIds": [
+        "shu"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#shu"
+    },
+    {
+      "id": "shiep-g1",
+      "name": "上电地灵殿托卡马克实验室",
+      "schoolIds": [
+        "shiep"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#shiep"
+    },
+    {
+      "id": "usst-g1",
+      "name": "上理东方闲聊群",
+      "schoolIds": [
+        "usst"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#usst"
+    },
+    {
+      "id": "dhu-g1",
+      "name": "东华/松江-东方啤酒馆",
+      "schoolIds": [
+        "dhu"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#dhu"
+    },
+    {
+      "id": "ecust-g1",
+      "name": "华理东方群",
+      "schoolIds": [
+        "ecust"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#ecust"
+    },
+    {
+      "id": "shnu-g1",
+      "name": "海思路寺子屋",
+      "schoolIds": [
+        "shnu"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#shnu"
+    },
+    {
+      "id": "sit-g1",
+      "name": "映姬东方project",
+      "schoolIds": [
+        "sit"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#sit"
+    },
+    {
+      "id": "ecnu-g1",
+      "name": "华师东方众交流群",
+      "schoolIds": [
+        "ecnu"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#ecnu"
+    },
+    {
+      "id": "shufe-g1",
+      "name": "上财东方牌麻薯厂兼老黄单推群",
+      "schoolIds": [
+        "shufe"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#shufe"
+    },
+    {
+      "id": "shufe-g2",
+      "name": "上财东方例会群",
+      "schoolIds": [
+        "shufe"
+      ],
+      "kind": "活动交流群",
+      "source": "content/schools/zh.json#shufe"
+    },
+    {
+      "id": "ecupl-g1",
+      "name": "风依华梦-华政东方闲聊群",
+      "schoolIds": [
+        "ecupl"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#ecupl"
+    },
+    {
+      "id": "shou-g1",
+      "name": "水域东方Project",
+      "schoolIds": [
+        "shou"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#shou"
+    },
+    {
+      "id": "shmtu-g1",
+      "name": "神曲漫协东方同好会 -上海爱海丝幻乐团",
+      "schoolIds": [
+        "shmtu"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#shmtu"
+    },
+    {
+      "id": "shcc-g1",
+      "name": "关院东方兴趣小组新手训练营",
+      "schoolIds": [
+        "shcc"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#shcc"
+    },
+    {
+      "id": "lixin-g1",
+      "name": "超负荷幻想乡",
+      "schoolIds": [
+        "lixin"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#lixin"
+    },
+    {
+      "id": "sues-g1",
+      "name": "上海电机学院东方project同好会",
+      "schoolIds": [
+        "sues"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#sues"
+    },
+    {
+      "id": "sandau-g1",
+      "name": "上海杉达东方群 ミホ屋社团",
+      "schoolIds": [
+        "sandau"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#sandau"
+    },
+    {
+      "id": "gench-g1",
+      "name": "桥砖东方同好会",
+      "schoolIds": [
+        "gench"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#gench"
+    },
+    {
+      "id": "shupl-g1",
+      "name": "耀月幻想乡",
+      "schoolIds": [
+        "shupl"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#shupl"
+    },
+    {
+      "id": "sues-engineering-g1",
+      "name": "上海工程技术大学东方同好会",
+      "schoolIds": [
+        "sues-engineering"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#sues-engineering"
+    },
+    {
+      "id": "suibe-g1",
+      "name": "上海对外经贸大学东方同好会",
+      "schoolIds": [
+        "suibe"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#suibe"
+    },
+    {
+      "id": "shanghaitech-g1",
+      "name": "铁科黑车",
+      "schoolIds": [
+        "shanghaitech"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#shanghaitech"
+    },
+    {
+      "id": "joint-colleges-g1",
+      "name": "电子信息×城建×中侨×立达の东方根据地",
+      "schoolIds": [
+        "stiei",
+        "succ",
+        "shzq",
+        "lida"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#joint-colleges"
+    },
+    {
+      "id": "joint-colleges-g2",
+      "name": "东方虹柒录游客集散中心",
+      "schoolIds": [
+        "stiei",
+        "succ",
+        "shzq",
+        "lida"
+      ],
+      "kind": "活动交流群",
+      "source": "content/schools/zh.json#joint-colleges"
+    },
+    {
+      "id": "sisu-g1",
+      "name": "西索国际东方研究院",
+      "schoolIds": [
+        "sisu"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#sisu"
+    },
+    {
+      "id": "sisu-xianda-g1",
+      "name": "上外贤达东方Project同好交流群",
+      "schoolIds": [
+        "sisu-xianda"
+      ],
+      "kind": "同好社群",
+      "source": "content/schools/zh.json#sisu-xianda"
+    }
+  ],
+  "events": [
+    {
+      "id": "东方雪华祭",
+      "title": "东方雪华祭",
+      "date": "2026-12-12",
+      "schoolIds": [
+        "dhu",
+        "sues-engineering",
+        "suibe",
+        "ecupl",
+        "shupl",
+        "sisu"
+      ],
+      "venueId": "v-8082bdb8eaf1",
+      "url": "https://www.scta.cc/activities/%E4%B8%9C%E6%96%B9%E9%9B%AA%E5%8D%8E%E7%A5%AD",
+      "schoolRelation": "联合例会",
+      "source": "content/activities/东方雪华祭.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "第五届东方南堂界遇",
+      "title": "东方南堂界遇 V",
+      "date": "2026-12-06",
+      "schoolIds": [
+        "sjtu"
+      ],
+      "venueId": "v-ee651252757e",
+      "url": "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%B8%9C%E6%96%B9%E5%8D%97%E5%A0%82%E7%95%8C%E9%81%87",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/第五届东方南堂界遇.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "lingang-th03",
+      "title": "临港东方例会 03｜湖光幻想祭",
+      "date": "2026-12-05",
+      "schoolIds": [
+        "shmtu"
+      ],
+      "venueId": "v-fe7d8ef7d02d",
+      "url": "https://www.scta.cc/activities/lingang-th03",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/lingang-th03.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "jiyouying-vi",
+      "title": "东方济悠樱 VI",
+      "date": "2026-11-28",
+      "schoolIds": [
+        "tongji"
+      ],
+      "venueId": "v-1ad613044958",
+      "url": "https://www.scta.cc/activities/jiyouying-vi",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/jiyouying-vi.md",
+      "venueClaims": [
+        {
+          "name": "文远楼 106",
+          "source": "public/content/activities/jiyouying-vi/poster.webp"
+        },
+        {
+          "name": "南楼 101 大教室",
+          "source": "public/content/activities/jiyouying-vi/infographic.webp"
+        }
+      ],
+      "organizerIds": [
+        "tongji-gravity"
+      ],
+      "partnerEvents": []
+    },
+    {
+      "id": "华理-touhouparty02-虹彩月梨时",
+      "title": "华理 THP02｜虹彩月梨时",
+      "date": "2026-11-14",
+      "schoolIds": [
+        "ecust"
+      ],
+      "venueId": "v-56053fa706c7",
+      "url": "https://www.scta.cc/activities/%E5%8D%8E%E7%90%86-touhouparty02-%E8%99%B9%E5%BD%A9%E6%9C%88%E6%A2%A8%E6%97%B6",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/华理-touhouparty02-虹彩月梨时.md",
+      "organizerIds": [
+        "ecust-touhou",
+        "otherworld"
+      ],
+      "partnerEvents": []
+    },
+    {
+      "id": "live-东方光华语-05",
+      "title": "LIVE | 东方光华语 05",
+      "date": "2026-11-08",
+      "schoolIds": [
+        "fudan"
+      ],
+      "venueId": "v-9e95f0b16561",
+      "url": "https://www.scta.cc/activities/live-%E4%B8%9C%E6%96%B9%E5%85%89%E5%8D%8E%E8%AF%AD-05",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/live-东方光华语-05.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "mingzhuyan-2026",
+      "title": "东方明珠宴 2026",
+      "date": "2026-10-31",
+      "schoolIds": [],
+      "venueId": "v-217835c10136",
+      "url": "https://www.scta.cc/activities/mingzhuyan-2026",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/mingzhuyan-2026.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "live-东方光华语-04",
+      "title": "LIVE | 东方光华语 04",
+      "date": "2026-06-14",
+      "schoolIds": [
+        "fudan"
+      ],
+      "venueId": "v-8e9d10beee3d",
+      "url": "https://www.scta.cc/activities/live-%E4%B8%9C%E6%96%B9%E5%85%89%E5%8D%8E%E8%AF%AD-04",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/live-东方光华语-04.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "第五届同济大学东方例会-东方济悠樱05",
+      "title": "第五届同济大学东方例会 | 东方济悠樱05",
+      "date": "2026-05-30",
+      "schoolIds": [
+        "tongji"
+      ],
+      "venueId": "v-ebd705fde812",
+      "url": "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%94%E5%B1%8A%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A-%E4%B8%9C%E6%96%B9%E6%B5%8E%E6%82%A0%E6%A8%B105",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/第五届同济大学东方例会-东方济悠樱05.md",
+      "organizerIds": [
+        "tongji-gravity"
+      ],
+      "partnerEvents": []
+    },
+    {
+      "id": "東方虹柒錄02-枫梅之行",
+      "title": "東方虹柒錄02 | 枫梅之行",
+      "date": "2026-04-18",
+      "schoolIds": [
+        "stiei",
+        "succ",
+        "shzq",
+        "lida"
+      ],
+      "venueId": "v-4ea71cb719f3",
+      "url": "https://www.scta.cc/activities/%E6%9D%B1%E6%96%B9%E8%99%B9%E6%9F%92%E9%8C%8402-%E6%9E%AB%E6%A2%85%E4%B9%8B%E8%A1%8C",
+      "schoolRelation": "联合例会",
+      "source": "content/activities/東方虹柒錄02-枫梅之行.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "东序佳荟幻录01",
+      "title": "东序佳荟幻录01 | 徐汇区六校联合例会",
+      "date": "2026-04-11",
+      "schoolIds": [
+        "fudan",
+        "sjtu",
+        "ecust",
+        "shnu",
+        "sit",
+        "sbs"
+      ],
+      "venueId": "v-d01deace5eca",
+      "url": "https://www.scta.cc/activities/%E4%B8%9C%E5%BA%8F%E4%BD%B3%E8%8D%9F%E5%B9%BB%E5%BD%9501",
+      "schoolRelation": "联合例会",
+      "source": "content/activities/东序佳荟幻录01.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "曹路三月精",
+      "title": "曹路三月精 | 浦东三校联合例会",
+      "date": "2026-03-28",
+      "schoolIds": [
+        "sandau",
+        "sspu",
+        "lixin"
+      ],
+      "venueId": "v-ebbdfbb78bf8",
+      "url": "https://www.scta.cc/activities/%E6%9B%B9%E8%B7%AF%E4%B8%89%E6%9C%88%E7%B2%BE",
+      "schoolRelation": "联合例会",
+      "source": "content/activities/曹路三月精.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "nantang-hanami-01",
+      "title": "南堂界遇赏花大会 01｜縁花見",
+      "date": "2026-03-21",
+      "schoolIds": [
+        "sjtu"
+      ],
+      "venueId": "v-420cdab3eebd",
+      "url": "https://www.scta.cc/activities/nantang-hanami-01",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/nantang-hanami-01.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "第四届东方南堂界遇",
+      "title": "第四届东方南堂界遇",
+      "date": "2025-12-07",
+      "schoolIds": [
+        "sjtu"
+      ],
+      "venueId": "v-ee651252757e",
+      "url": "https://www.scta.cc/activities/%E7%AC%AC%E5%9B%9B%E5%B1%8A%E4%B8%9C%E6%96%B9%E5%8D%97%E5%A0%82%E7%95%8C%E9%81%87",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/第四届东方南堂界遇.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "第四届同济大学东方例会-东方济悠樱04",
+      "title": "第四届同济大学东方例会 | 东方济悠樱04",
+      "date": "2025-11-29",
+      "schoolIds": [
+        "tongji"
+      ],
+      "venueId": "v-a3d5a13548b8",
+      "url": "https://www.scta.cc/activities/%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A-%E4%B8%9C%E6%96%B9%E6%B5%8E%E6%82%A0%E6%A8%B104",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/第四届同济大学东方例会-东方济悠樱04.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "第二届临港例会-湖光幻想祭",
+      "title": "第二届临港例会 | 湖光幻想祭",
+      "date": "2025-11-22",
+      "schoolIds": [
+        "shmtu",
+        "shiep",
+        "sues",
+        "shou",
+        "gench"
+      ],
+      "venueId": "v-2d58ef3c0076",
+      "url": "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%8C%E5%B1%8A%E4%B8%B4%E6%B8%AF%E4%BE%8B%E4%BC%9A-%E6%B9%96%E5%85%89%E5%B9%BB%E6%83%B3%E7%A5%AD",
+      "schoolRelation": "海报联署",
+      "source": "content/activities/第二届临港例会-湖光幻想祭.md",
+      "relationSource": "public/content/activities/第二届临港例会-湖光幻想祭.webp",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "华理-touhouparty01理想诗映花東",
+      "title": "华理 TouhouParty01：理想诗映花東",
+      "date": "2025-11-15",
+      "schoolIds": [
+        "ecust"
+      ],
+      "venueId": "v-1f715d6854e3",
+      "url": "https://www.scta.cc/activities/%E5%8D%8E%E7%90%86-touhouparty01%E7%90%86%E6%83%B3%E8%AF%97%E6%98%A0%E8%8A%B1%E6%9D%B1",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/华理-touhouparty01理想诗映花東.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "东方彩幽树175",
+      "title": "东方彩幽树1.75",
+      "date": "2025-11-08",
+      "schoolIds": [
+        "shufe"
+      ],
+      "venueId": "v-e11e6a015a3a",
+      "url": "https://www.scta.cc/activities/%E4%B8%9C%E6%96%B9%E5%BD%A9%E5%B9%BD%E6%A0%91175",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/东方彩幽树175.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "live-东方光华语-03",
+      "title": "LIVE | 东方光华语 03",
+      "date": "2025-10-25",
+      "schoolIds": [
+        "fudan"
+      ],
+      "venueId": "v-5c22b090388d",
+      "url": "https://www.scta.cc/activities/live-%E4%B8%9C%E6%96%B9%E5%85%89%E5%8D%8E%E8%AF%AD-03",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/live-东方光华语-03.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "上海松江东方高校联合例会东方华星祭",
+      "title": "上海松江东方高校联合例会：东方华星祭",
+      "date": "2025-10-19",
+      "schoolIds": [
+        "dhu",
+        "sues-engineering",
+        "suibe",
+        "ecupl",
+        "shupl",
+        "sisu"
+      ],
+      "venueId": "v-a48a12cf1923",
+      "url": "https://www.scta.cc/activities/%E4%B8%8A%E6%B5%B7%E6%9D%BE%E6%B1%9F%E4%B8%9C%E6%96%B9%E9%AB%98%E6%A0%A1%E8%81%94%E5%90%88%E4%BE%8B%E4%BC%9A%E4%B8%9C%E6%96%B9%E5%8D%8E%E6%98%9F%E7%A5%AD",
+      "schoolRelation": "联合例会",
+      "source": "content/activities/上海松江东方高校联合例会东方华星祭.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "第二届东方明珠宴",
+      "title": "第二届东方明珠宴",
+      "date": "2025-09-20",
+      "schoolIds": [],
+      "venueId": "v-5fa4bfad86b2",
+      "url": "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%8C%E5%B1%8A%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0%E5%AE%B4",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/第二届东方明珠宴.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "東方虹柒錄-上海电子信息上海城建上海中侨上海立达東方联合例会",
+      "title": "東方虹柒錄 | 上海电子信息&上海城建&上海中侨&上海立达東方联合例会",
+      "date": "2025-06-21",
+      "schoolIds": [
+        "stiei",
+        "succ",
+        "shzq",
+        "lida"
+      ],
+      "venueId": "v-f5a296840616",
+      "url": "https://www.scta.cc/activities/%E6%9D%B1%E6%96%B9%E8%99%B9%E6%9F%92%E9%8C%84-%E4%B8%8A%E6%B5%B7%E7%94%B5%E5%AD%90%E4%BF%A1%E6%81%AF%E4%B8%8A%E6%B5%B7%E5%9F%8E%E5%BB%BA%E4%B8%8A%E6%B5%B7%E4%B8%AD%E4%BE%A8%E4%B8%8A%E6%B5%B7%E7%AB%8B%E8%BE%BE%E6%9D%B1%E6%96%B9%E8%81%94%E5%90%88%E4%BE%8B%E4%BC%9A",
+      "schoolRelation": "联合例会",
+      "source": "content/activities/東方虹柒錄-上海电子信息上海城建上海中侨上海立达東方联合例会.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "民俗幻想乡上海海关学院东方例会",
+      "title": "民俗幻想乡：上海海关学院东方例会",
+      "date": "2025-06-01",
+      "schoolIds": [
+        "shcc"
+      ],
+      "venueId": null,
+      "url": "https://www.scta.cc/activities/%E6%B0%91%E4%BF%97%E5%B9%BB%E6%83%B3%E4%B9%A1%E4%B8%8A%E6%B5%B7%E6%B5%B7%E5%85%B3%E5%AD%A6%E9%99%A2%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/民俗幻想乡上海海关学院东方例会.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "上财东方例会15-东方彩幽树",
+      "title": "上财东方例会1.5 | 东方彩幽树",
+      "date": "2025-05-24",
+      "schoolIds": [
+        "shufe"
+      ],
+      "venueId": "v-e11e6a015a3a",
+      "url": "https://www.scta.cc/activities/%E4%B8%8A%E8%B4%A2%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A15-%E4%B8%9C%E6%96%B9%E5%BD%A9%E5%B9%BD%E6%A0%91",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/上财东方例会15-东方彩幽树.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "第三届同济大学东方例会",
+      "title": "第三届同济大学东方例会",
+      "date": "2025-05-11",
+      "schoolIds": [
+        "tongji"
+      ],
+      "venueId": "v-2edcda7cef62",
+      "url": "https://www.scta.cc/activities/%E7%AC%AC%E4%B8%89%E5%B1%8A%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/第三届同济大学东方例会.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "临港东方例会01湖光幻想祭",
+      "title": "临港东方例会01：湖光幻想祭",
+      "date": "2025-05-10",
+      "schoolIds": [],
+      "venueId": "v-36d10aa1cdbe",
+      "url": "https://www.scta.cc/activities/%E4%B8%B4%E6%B8%AF%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A01%E6%B9%96%E5%85%89%E5%B9%BB%E6%83%B3%E7%A5%AD",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/临港东方例会01湖光幻想祭.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "live-東方光華語-02",
+      "title": "LIVE | 東方光華語 02",
+      "date": "2025-03-15",
+      "schoolIds": [
+        "fudan"
+      ],
+      "venueId": "v-6f2961bc1c0e",
+      "url": "https://www.scta.cc/activities/live-%E6%9D%B1%E6%96%B9%E5%85%89%E8%8F%AF%E8%AA%9E-02",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/live-東方光華語-02.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "上财东方例会01东方彩幽树-",
+      "title": "上财东方例会01～东方彩幽树 ",
+      "date": "2025-03-08",
+      "schoolIds": [
+        "shufe"
+      ],
+      "venueId": "v-7e759405b291",
+      "url": "https://www.scta.cc/activities/%E4%B8%8A%E8%B4%A2%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A01%E4%B8%9C%E6%96%B9%E5%BD%A9%E5%B9%BD%E6%A0%91-",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/上财东方例会01东方彩幽树-.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "第三届东方南堂界遇",
+      "title": "第三届东方南堂界遇",
+      "date": "2024-12-08",
+      "schoolIds": [
+        "sjtu"
+      ],
+      "venueId": "v-f13a0828bcf8",
+      "url": "https://www.scta.cc/activities/%E7%AC%AC%E4%B8%89%E5%B1%8A%E4%B8%9C%E6%96%B9%E5%8D%97%E5%A0%82%E7%95%8C%E9%81%87",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/第三届东方南堂界遇.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "第二届同济大学东方例会东方济悠樱",
+      "title": "第二届同济大学东方例会：东方济悠樱",
+      "date": "2024-11-24",
+      "schoolIds": [
+        "tongji"
+      ],
+      "venueId": "v-3ee85d25a956",
+      "url": "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%8C%E5%B1%8A%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A%E4%B8%9C%E6%96%B9%E6%B5%8E%E6%82%A0%E6%A8%B1",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/第二届同济大学东方例会东方济悠樱.md",
+      "organizerIds": [],
+      "partnerEvents": [
+        {
+          "title": "东方天虹园",
+          "schoolName": "北京交通大学",
+          "role": "异地联动",
+          "source": "content/activities/第二届同济大学东方例会东方济悠樱.md"
+        }
+      ]
+    },
+    {
+      "id": "海域东方祭",
+      "title": "海域东方祭",
+      "date": "2024-11-24",
+      "schoolIds": [
+        "shou",
+        "shmtu"
+      ],
+      "venueId": "v-4673e620bd83",
+      "url": "https://www.scta.cc/activities/%E6%B5%B7%E5%9F%9F%E4%B8%9C%E6%96%B9%E7%A5%AD",
+      "schoolRelation": "海报联署",
+      "source": "content/activities/海域东方祭.md",
+      "relationSource": "public/content/activities/海域东方祭.webp",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "上海高校东方only东方明珠宴",
+      "title": "上海高校东方ONLY：东方明珠宴",
+      "date": "2024-09-21",
+      "schoolIds": [],
+      "venueId": "v-3546232b80b1",
+      "url": "https://www.scta.cc/activities/%E4%B8%8A%E6%B5%B7%E9%AB%98%E6%A0%A1%E4%B8%9C%E6%96%B9only%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0%E5%AE%B4",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/上海高校东方only东方明珠宴.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "东方济悠樱",
+      "title": "东方济悠樱",
+      "date": "2023-12-17",
+      "schoolIds": [
+        "tongji"
+      ],
+      "venueId": "v-8c3eb8046e4e",
+      "url": "https://www.scta.cc/activities/%E4%B8%9C%E6%96%B9%E6%B5%8E%E6%82%A0%E6%A8%B1",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/东方济悠樱.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "第二届东方南堂界遇",
+      "title": "第二届东方南堂界遇",
+      "date": "2023-11-26",
+      "schoolIds": [
+        "sjtu"
+      ],
+      "venueId": "v-21dab1ac1b90",
+      "url": "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%8C%E5%B1%8A%E4%B8%9C%E6%96%B9%E5%8D%97%E5%A0%82%E7%95%8C%E9%81%87",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/第二届东方南堂界遇.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "东方南堂界遇",
+      "title": "东方南堂界遇",
+      "date": "2020-12-06",
+      "schoolIds": [
+        "sjtu"
+      ],
+      "venueId": "v-21dab1ac1b90",
+      "url": "https://www.scta.cc/activities/%E4%B8%9C%E6%96%B9%E5%8D%97%E5%A0%82%E7%95%8C%E9%81%87",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/东方南堂界遇.md",
+      "organizerIds": [],
+      "partnerEvents": []
+    },
+    {
+      "id": "live-东方光华语-01",
+      "title": "LIVE | 东方光华语 01",
+      "date": "2019-05-18",
+      "schoolIds": [
+        "fudan"
+      ],
+      "venueId": "v-a5b369107ee3",
+      "url": "https://www.scta.cc/activities/live-%E4%B8%9C%E6%96%B9%E5%85%89%E5%8D%8E%E8%AF%AD-01",
+      "schoolRelation": "档案关联",
+      "source": "content/activities/live-东方光华语-01.md",
+      "organizerIds": [
+        "fudan-boiling",
+        "fudan-boiling-fenglin"
+      ],
+      "partnerEvents": []
+    }
+  ],
+  "venues": [
+    {
+      "id": "v-8082bdb8eaf1",
+      "name": "赛维娜西餐厅，广富林街道龙腾路 58 弄 11 号",
+      "campusId": null,
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E4%B8%9C%E6%96%B9%E9%9B%AA%E5%8D%8E%E7%A5%AD"
+      ]
+    },
+    {
+      "id": "v-ee651252757e",
+      "name": "上海交通大学闵行校区子衿街博雅厅",
+      "campusId": "sjtu-minhang",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%B8%9C%E6%96%B9%E5%8D%97%E5%A0%82%E7%95%8C%E9%81%87",
+        "https://www.scta.cc/activities/%E7%AC%AC%E5%9B%9B%E5%B1%8A%E4%B8%9C%E6%96%B9%E5%8D%97%E5%A0%82%E7%95%8C%E9%81%87"
+      ]
+    },
+    {
+      "id": "v-fe7d8ef7d02d",
+      "name": "上海海事大学北广场二楼多元共育坊",
+      "campusId": "shmtu-lingang",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/lingang-th03"
+      ]
+    },
+    {
+      "id": "v-1ad613044958",
+      "name": "同济大学四平路校区（楼室记载有分歧）",
+      "campusId": "tongji-siping",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/jiyouying-vi"
+      ]
+    },
+    {
+      "id": "v-56053fa706c7",
+      "name": "华东理工大学奉贤校区 E107",
+      "campusId": "ecust-fengxian",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E5%8D%8E%E7%90%86-touhouparty02-%E8%99%B9%E5%BD%A9%E6%9C%88%E6%A2%A8%E6%97%B6"
+      ]
+    },
+    {
+      "id": "v-9e95f0b16561",
+      "name": "复旦大学邯郸校区",
+      "campusId": "fudan-handan",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/live-%E4%B8%9C%E6%96%B9%E5%85%89%E5%8D%8E%E8%AF%AD-05"
+      ]
+    },
+    {
+      "id": "v-217835c10136",
+      "name": "复旦科技园副楼，杨浦区国泰路 11 号",
+      "campusId": null,
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/mingzhuyan-2026"
+      ]
+    },
+    {
+      "id": "v-8e9d10beee3d",
+      "name": "复旦科技园大厦一楼，杨浦区国泰路 11 号",
+      "campusId": null,
+      "lon": 121.503764,
+      "lat": 31.289943,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/live-%E4%B8%9C%E6%96%B9%E5%85%89%E5%8D%8E%E8%AF%AD-04"
+      ],
+      "source": "https://www.openstreetmap.org/way/1057609927",
+      "osmVersion": 2,
+      "precision": "地块"
+    },
+    {
+      "id": "v-ebd705fde812",
+      "name": "同济大学四平路校区南楼 101 大教室",
+      "campusId": "tongji-siping",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%94%E5%B1%8A%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A-%E4%B8%9C%E6%96%B9%E6%B5%8E%E6%82%A0%E6%A8%B105"
+      ]
+    },
+    {
+      "id": "v-4ea71cb719f3",
+      "name": "金山嘴渔村酒店二楼，亭卫南路 88 弄 1 号",
+      "campusId": null,
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E6%9D%B1%E6%96%B9%E8%99%B9%E6%9F%92%E9%8C%8402-%E6%9E%AB%E6%A2%85%E4%B9%8B%E8%A1%8C"
+      ]
+    },
+    {
+      "id": "v-d01deace5eca",
+      "name": "艺空间文化中心，桂平路 471 号",
+      "campusId": null,
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E4%B8%9C%E5%BA%8F%E4%BD%B3%E8%8D%9F%E5%B9%BB%E5%BD%9501"
+      ]
+    },
+    {
+      "id": "v-ebbdfbb78bf8",
+      "name": "上海淳大万丽酒店五楼",
+      "campusId": null,
+      "lon": 121.547968,
+      "lat": 31.225893,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E6%9B%B9%E8%B7%AF%E4%B8%89%E6%9C%88%E7%B2%BE"
+      ],
+      "source": "https://www.openstreetmap.org/way/273443707",
+      "osmVersion": 5,
+      "precision": "楼宇"
+    },
+    {
+      "id": "v-420cdab3eebd",
+      "name": "顾村公园",
+      "campusId": null,
+      "lon": 121.370507,
+      "lat": 31.342918,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/nantang-hanami-01"
+      ],
+      "source": "https://www.openstreetmap.org/way/266615881",
+      "osmVersion": 6,
+      "precision": "公园"
+    },
+    {
+      "id": "v-a3d5a13548b8",
+      "name": "同济大学四平路校区文远楼 106",
+      "campusId": "tongji-siping",
+      "lon": 121.499948,
+      "lat": 31.287015,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A-%E4%B8%9C%E6%96%B9%E6%B5%8E%E6%82%A0%E6%A8%B104"
+      ],
+      "source": "https://www.openstreetmap.org/way/183383462",
+      "osmVersion": 7,
+      "precision": "楼宇"
+    },
+    {
+      "id": "v-2d58ef3c0076",
+      "name": "上海海事大学临港校区学生服务中心 204A、204B",
+      "campusId": "shmtu-lingang",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%8C%E5%B1%8A%E4%B8%B4%E6%B8%AF%E4%BE%8B%E4%BC%9A-%E6%B9%96%E5%85%89%E5%B9%BB%E6%83%B3%E7%A5%AD"
+      ]
+    },
+    {
+      "id": "v-1f715d6854e3",
+      "name": "华东理工大学奉贤校区大学生活动中心 215",
+      "campusId": "ecust-fengxian",
+      "lon": 121.501655,
+      "lat": 30.83826,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E5%8D%8E%E7%90%86-touhouparty01%E7%90%86%E6%83%B3%E8%AF%97%E6%98%A0%E8%8A%B1%E6%9D%B1"
+      ],
+      "source": "https://www.openstreetmap.org/way/797256365",
+      "osmVersion": 2,
+      "precision": "楼宇"
+    },
+    {
+      "id": "v-e11e6a015a3a",
+      "name": "上海财经大学武东路校区大学生活动中心 A301",
+      "campusId": null,
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E4%B8%9C%E6%96%B9%E5%BD%A9%E5%B9%BD%E6%A0%91175",
+        "https://www.scta.cc/activities/%E4%B8%8A%E8%B4%A2%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A15-%E4%B8%9C%E6%96%B9%E5%BD%A9%E5%B9%BD%E6%A0%91"
+      ]
+    },
+    {
+      "id": "v-5c22b090388d",
+      "name": "复旦大学本部学生超市二楼多功能厅",
+      "campusId": "fudan-handan",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/live-%E4%B8%9C%E6%96%B9%E5%85%89%E5%8D%8E%E8%AF%AD-03"
+      ]
+    },
+    {
+      "id": "v-a48a12cf1923",
+      "name": "东华大学松江校区兰笋厅",
+      "campusId": "dhu-songjiang",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E4%B8%8A%E6%B5%B7%E6%9D%BE%E6%B1%9F%E4%B8%9C%E6%96%B9%E9%AB%98%E6%A0%A1%E8%81%94%E5%90%88%E4%BE%8B%E4%BC%9A%E4%B8%9C%E6%96%B9%E5%8D%8E%E6%98%9F%E7%A5%AD"
+      ]
+    },
+    {
+      "id": "v-5fa4bfad86b2",
+      "name": "静安区苏河一号 27 楼",
+      "campusId": null,
+      "lon": 121.446824,
+      "lat": 31.249966,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%8C%E5%B1%8A%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0%E5%AE%B4"
+      ],
+      "source": "https://www.openstreetmap.org/way/1432478577",
+      "osmVersion": 1,
+      "precision": "地块"
+    },
+    {
+      "id": "v-f5a296840616",
+      "name": "金山嘴渔村酒店四楼锦江厅，亭卫南路 88 弄 1 号",
+      "campusId": null,
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E6%9D%B1%E6%96%B9%E8%99%B9%E6%9F%92%E9%8C%84-%E4%B8%8A%E6%B5%B7%E7%94%B5%E5%AD%90%E4%BF%A1%E6%81%AF%E4%B8%8A%E6%B5%B7%E5%9F%8E%E5%BB%BA%E4%B8%8A%E6%B5%B7%E4%B8%AD%E4%BE%A8%E4%B8%8A%E6%B5%B7%E7%AB%8B%E8%BE%BE%E6%9D%B1%E6%96%B9%E8%81%94%E5%90%88%E4%BE%8B%E4%BC%9A"
+      ]
+    },
+    {
+      "id": "v-2edcda7cef62",
+      "name": "同济大学四平路校区北楼 101 教室",
+      "campusId": "tongji-siping",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E7%AC%AC%E4%B8%89%E5%B1%8A%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A"
+      ]
+    },
+    {
+      "id": "v-36d10aa1cdbe",
+      "name": "中央美术学院 A01 教室，浦东新区环湖南二路 1099 号",
+      "campusId": null,
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E4%B8%B4%E6%B8%AF%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A01%E6%B9%96%E5%85%89%E5%B9%BB%E6%83%B3%E7%A5%AD"
+      ]
+    },
+    {
+      "id": "v-6f2961bc1c0e",
+      "name": "复旦大学邯郸校区叶耀珍楼二楼多功能厅",
+      "campusId": "fudan-handan",
+      "lon": 121.501076,
+      "lat": 31.299331,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/live-%E6%9D%B1%E6%96%B9%E5%85%89%E8%8F%AF%E8%AA%9E-02"
+      ],
+      "source": "https://www.openstreetmap.org/way/1423491899",
+      "osmVersion": 1,
+      "precision": "楼宇"
+    },
+    {
+      "id": "v-7e759405b291",
+      "name": "上海财经大学大学生活动中心 A301",
+      "campusId": null,
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E4%B8%8A%E8%B4%A2%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A01%E4%B8%9C%E6%96%B9%E5%BD%A9%E5%B9%BD%E6%A0%91-"
+      ]
+    },
+    {
+      "id": "v-f13a0828bcf8",
+      "name": "上海交通大学闵行校区东中院 4-201",
+      "campusId": "sjtu-minhang",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E7%AC%AC%E4%B8%89%E5%B1%8A%E4%B8%9C%E6%96%B9%E5%8D%97%E5%A0%82%E7%95%8C%E9%81%87"
+      ]
+    },
+    {
+      "id": "v-3ee85d25a956",
+      "name": "同济大学北楼 315 教室，四平路 1239 号",
+      "campusId": "tongji-siping",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%8C%E5%B1%8A%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E4%B8%9C%E6%96%B9%E4%BE%8B%E4%BC%9A%E4%B8%9C%E6%96%B9%E6%B5%8E%E6%82%A0%E6%A8%B1"
+      ]
+    },
+    {
+      "id": "v-4673e620bd83",
+      "name": "上海海洋大学临港校区大学生活动中心 227 教室",
+      "campusId": "shou-lingang",
+      "lon": 121.895048,
+      "lat": 30.883383,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E6%B5%B7%E5%9F%9F%E4%B8%9C%E6%96%B9%E7%A5%AD"
+      ],
+      "source": "https://www.openstreetmap.org/way/444987282",
+      "osmVersion": 1,
+      "precision": "楼宇"
+    },
+    {
+      "id": "v-3546232b80b1",
+      "name": "苏河一号，静安区恒丰路 638 号",
+      "campusId": null,
+      "lon": 121.446824,
+      "lat": 31.249966,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E4%B8%8A%E6%B5%B7%E9%AB%98%E6%A0%A1%E4%B8%9C%E6%96%B9only%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0%E5%AE%B4"
+      ],
+      "source": "https://www.openstreetmap.org/way/1432478577",
+      "osmVersion": 1,
+      "precision": "地块"
+    },
+    {
+      "id": "v-8c3eb8046e4e",
+      "name": "同济大学四平路校区西南九育人中心",
+      "campusId": "tongji-siping",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E4%B8%9C%E6%96%B9%E6%B5%8E%E6%82%A0%E6%A8%B1"
+      ]
+    },
+    {
+      "id": "v-21dab1ac1b90",
+      "name": "上海交通大学闵行校区第二餐饮大楼西餐厅",
+      "campusId": "sjtu-minhang",
+      "lon": 121.431616,
+      "lat": 31.024868,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/%E7%AC%AC%E4%BA%8C%E5%B1%8A%E4%B8%9C%E6%96%B9%E5%8D%97%E5%A0%82%E7%95%8C%E9%81%87",
+        "https://www.scta.cc/activities/%E4%B8%9C%E6%96%B9%E5%8D%97%E5%A0%82%E7%95%8C%E9%81%87"
+      ],
+      "source": "https://www.openstreetmap.org/relation/16439961",
+      "osmVersion": 1,
+      "precision": "楼宇"
+    },
+    {
+      "id": "v-a5b369107ee3",
+      "name": "复旦大学枫林校区学生活动中心多功能厅",
+      "campusId": "fudan-fenglin",
+      "lon": null,
+      "lat": null,
+      "sourceUrls": [
+        "https://www.scta.cc/activities/live-%E4%B8%9C%E6%96%B9%E5%85%89%E5%8D%8E%E8%AF%AD-01"
+      ]
+    }
+  ],
+  "organizations": [
+    {
+      "id": "tongji-gravity",
+      "name": "同济大学万有引力社 · 东方同好会",
+      "schoolIds": [
+        "tongji"
+      ],
+      "eventIds": [
+        "第五届同济大学东方例会-东方济悠樱05",
+        "jiyouying-vi"
+      ],
+      "role": "主办",
+      "source": "content/activities/第五届同济大学东方例会-东方济悠樱05.md",
+      "sources": [
+        "content/activities/第五届同济大学东方例会-东方济悠樱05.md",
+        "public/content/activities/jiyouying-vi/infographic.webp"
+      ]
+    },
+    {
+      "id": "fudan-boiling",
+      "name": "沸点漫画社",
+      "schoolIds": [
+        "fudan"
+      ],
+      "eventIds": [
+        "live-东方光华语-01"
+      ],
+      "role": "主办",
+      "source": "content/activities/live-东方光华语-01.md"
+    },
+    {
+      "id": "fudan-boiling-fenglin",
+      "name": "沸点漫画社枫林分社",
+      "schoolIds": [
+        "fudan"
+      ],
+      "eventIds": [
+        "live-东方光华语-01"
+      ],
+      "role": "主办",
+      "source": "content/activities/live-东方光华语-01.md"
+    },
+    {
+      "id": "ecust-touhou",
+      "name": "华理东方",
+      "schoolIds": [
+        "ecust"
+      ],
+      "eventIds": [
+        "华理-touhouparty02-虹彩月梨时"
+      ],
+      "role": "主办",
+      "source": "content/activities/华理-touhouparty02-虹彩月梨时.md"
+    },
+    {
+      "id": "otherworld",
+      "name": "异度漫协",
+      "schoolIds": [],
+      "eventIds": [
+        "华理-touhouparty02-虹彩月梨时"
+      ],
+      "role": "主办",
+      "source": "content/activities/华理-touhouparty02-虹彩月梨时.md"
+    }
+  ]
+}

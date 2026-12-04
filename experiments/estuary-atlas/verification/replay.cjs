@@ -1,0 +1,12 @@
+const {chromium}=require('playwright-core'),fs=require('fs');
+(async()=>{const b=await chromium.launch({channel:'chrome'});const p=await b.newPage({viewport:{width:1280,height:820}});const origins=new Set(),fail=[];
+await p.route('**/*',route=>{const u=new URL(route.request().url());if(['http:','https:'].includes(u.protocol)){origins.add(u.origin);if(u.origin!=='http://127.0.0.1:4363'){fail.push(u.origin);return route.abort()}}return route.continue()});
+await p.goto('http://127.0.0.1:4363/atlas/http://atlas.test/');const f=p.frameLocator('#replay_iframe');
+await f.locator('#venue-mode').click();await f.locator('.site-cluster').first().click();await f.locator('.site').first().click();
+const event=await f.locator('#detail h3').innerText();await f.locator('#campus-mode').click();await f.locator('[data-plate=screen]').click();
+await f.locator('#reset').click();await f.locator('#school').selectOption('sjtu');await f.locator('#detail [data-id="sjtu-minhang"]').click();await f.locator('#nearby image').first().waitFor();
+const replayFrame=p.frames().find(fr=>fr.url().includes('mp_/'));const localTiles=await replayFrame.evaluate(()=>Array.from(document.querySelectorAll('#nearby image')).map(n=>n.getAttribute('href')));
+if(!localTiles.length)throw Error('No near-scale tile');
+await p.screenshot({path:'evidence/archive-replay.jpg',quality:80});
+const d={nearTiles:localTiles,school:await f.locator('#school').inputValue(),plate:await f.locator('#basemap').getAttribute('href'),site:event,frames:p.frames().map(x=>x.url()),externalBlocked:fail};
+fs.writeFileSync('evidence/archive-replay.json',JSON.stringify(d,null,2));console.log(d);await b.close()})().catch(e=>{console.log(e);process.exit(1)});

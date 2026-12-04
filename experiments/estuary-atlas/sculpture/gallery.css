@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+:root{--paper:#f4f0e7;--ink:#232c31;--rule:#c4bdae;--red:#91283d;color-scheme:light;font:16px/1.6 Georgia,"Songti SC","Noto Serif CJK SC",serif;color:var(--ink);background:var(--paper)}
+body{margin:0;padding:0 clamp(20px,4.5vw,90px) 3vw}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);height:68px;font-size:18px;letter-spacing:-.025em}
+.back{display:inline-flex;align-items:center;gap:12px;font-size:14px;color:inherit;text-decoration:none}.back span{font:20px Georgia}
+header i,.signature i{font-family:Garamond,"Baskerville",Georgia,serif}
+main{display:grid;grid-template-columns:minmax(260px,.68fr) minmax(0,1.32fr);max-width:1700px;margin:28px auto 0;align-items:stretch}
+.catalog{padding:clamp(28px,6vh,80px) clamp(22px,4vw,64px) 20px 0;align-self:center}
+.discipline{font-size:12px;letter-spacing:.12em;margin:0 0 23px;color:#605b50}
+h1{font-weight:500;font-size:clamp(56px,5.7vw,96px);line-height:1.13;letter-spacing:-.075em;margin:0}.second{display:block}
+.latin{font-family:Garamond,Baskerville,Georgia,serif;font-size:clamp(23px,2.24vw,36px);margin:12px 0 clamp(34px,6vh,75px);letter-spacing:-.04em;color:#735244}.latin i{color:var(--red)}
+fieldset{padding:0;margin:0;border:0;display:flex;flex-direction:column;max-width:320px}
+legend{font:12px/1.8 sans-serif;letter-spacing:.1em;padding:0;margin-bottom:8px;color:#5c554a}
+label{cursor:pointer}fieldset label{position:relative;display:flex;align-items:center;gap:12px;min-height:45px;border-top:1px solid var(--rule);font-size:16px}
+fieldset label:last-child{border-bottom:1px solid var(--rule)}
+fieldset label:has(:checked){color:var(--red);font-weight:700}
+fieldset label:has(:checked)::after{content:"✓";margin-left:auto;font:16px sans-serif;padding-right:5px}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label:has(input:focus-visible),a:focus-visible{outline:2px solid #bb642f;outline-offset:3px}
+.sample{width:17px;height:17px;border:1px solid #86785f;border-radius:50%}
+.sample.enamel{background:linear-gradient(130deg,#ead79a,#b04049 42%,#741829 70%,#c99768)}.sample.burin{background:repeating-linear-gradient(42deg,#d6a86e 0 1px,#f0e0c7 1px 3px)}.sample.beads{background:radial-gradient(#e6bb68 1px,#233748 1.4px) 0 0/4px 4px}
+.notes{max-width:320px;min-height:4em}.note{font:14px/1.85 "Songti SC",serif;color:#625a4e;margin:18px 0 0}
+.exhibit{--light:0;position:relative;margin:0;isolation:isolate;overflow:hidden;color:#f4e9d3;background:radial-gradient(ellipse at 26% 16%,#364854,#233540 32%,#182933 66%,#111f28);height:clamp(520px,calc(100svh - 128px),860px)}
+.field{height:100%;width:100%;display:grid;place-items:center;overflow:hidden}
+.work{position:relative;height:84%;width:87%;transform-origin:var(--u,50%) var(--v,45%);filter:drop-shadow(8px 18px 12px #03090e80);transition:transform .38s ease}
+.work img{position:absolute;width:100%;height:100%;object-fit:contain}
+.relight{opacity:var(--light)}.for-burin,.for-beads,.crop{display:none}
+body:has(#burin:checked) .for-enamel,body:has(#beads:checked) .for-enamel{display:none}
+body:has(#burin:checked) .for-burin,body:has(#beads:checked) .for-beads{display:block}
+body:has(#burin:checked) .exhibit{background:radial-gradient(ellipse at 25% 20%,#ede3cc,#ddd1b7 78%,#cabda1);color:#4c4039}
+body:has(#burin:checked) .work{filter:drop-shadow(1px 2px 1px #54412040)}
+.exhibit:has(#detail:checked) .work{transform:scale(1.85)}
+.exhibit:has(#detail:checked) .crop{display:inline}.exhibit:has(#detail:checked) .whole{display:none}
+figcaption{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;pointer-events:none}
+.signature{font:16px Garamond,Baskerville,Georgia,serif;letter-spacing:.01em}
+.zoom{display:inline-flex;align-items:center;gap:10px;padding:9px 15px;background:#172630ed;border:1px solid #71818b;color:#fff9e9;border-radius:22px;font:13px sans-serif;pointer-events:auto}
+.plus{width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
+.zoom:has(:checked) .plus{background-size:100% 1px,0 0}
+@media(max-width:720px){body{padding-bottom:20px}header{height:52px}main{display:flex;flex-direction:column;margin-top:18px;gap:16px}.catalog{display:contents}.discipline{margin:0;letter-spacing:.07em}.second{display:inline}h1{font-size:clamp(38px,10.3vw,62px);margin-top:-10px}.latin{font-size:22px;margin:-14px 0 0}.exhibit{order:1;height:clamp(325px,56svh,540px)}fieldset{order:2;flex-direction:row;gap:4px;max-width:none}fieldset legend{display:none}fieldset label,fieldset label:last-child{flex:1;justify-content:center;min-height:42px;border:1px solid var(--rule);font-size:14px;gap:6px}fieldset label:has(:checked)::after{display:none}fieldset label:has(:checked){background:#e9ddcb;border-color:#ad8e79}.notes{order:3;max-width:none;min-height:0}.note{margin:0}.signature{font-size:14px}figcaption{padding:10px}.work{height:84%}}
+@media(prefers-reduced-motion:reduce){.work{transition:none}}
+.rotate{appearance:none;color:inherit;background:#162732db;border:1px solid #71818b;border-radius:26px;padding:9px 15px;cursor:pointer;pointer-events:auto;font:13px sans-serif}
+.rotate[hidden],body:has(#burin:checked) .rotate,body:has(#beads:checked) .rotate{display:none}
+figcaption .zoom{margin-left:auto}
+dialog{position:fixed;inset:0;padding:0;width:min(880px,94vw);height:min(820px,90svh);border:1px solid #586873;background:radial-gradient(ellipse at 30% 15%,#43555e,#1b303b 70%);color:#f5ecdb;overflow:hidden}
+dialog::backdrop{background:#13232be6}
+dialog[open]{display:flex;flex-direction:column}.viewer-head,.viewer-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}.viewer-head h2{font-size:18px;font-weight:400;margin:0}
+.viewer-head button{background:transparent;color:inherit;border:1px solid #73828a;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
+dialog canvas{flex:1;width:100%;min-height:0;touch-action:none;cursor:grab}dialog canvas:active{cursor:grabbing}
+.viewer-foot{font:13px/1.6 sans-serif;color:#e0d7c6}.viewer-foot a{color:inherit}.loader{position:absolute;inset:44% 12px auto;text-align:center;pointer-events:none}
+button:focus-visible,dialog canvas:focus-visible{outline:2px solid #dfa856;outline-offset:-3px}

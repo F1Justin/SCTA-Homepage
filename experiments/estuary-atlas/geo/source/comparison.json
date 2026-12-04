@@ -1,0 +1,15 @@
+{
+  "viewbox_lonlat": [
+    120.34666982761783,
+    30.49530612244898,
+    122.73333017238218,
+    31.96469387755102
+  ],
+  "worldcover_land_fraction": 0.5032277777777778,
+  "ne_land_fraction": 0.526525,
+  "disagreement_fraction": 0.06405,
+  "nodata_on_ne_land_pixels": 0,
+  "gshhg_land_fraction": 0.5008791666666667,
+  "gshhg_vs_wc_disagreement": 0.060906944444444444,
+  "gshhg_resolution": "h, L1/2/3"
+}

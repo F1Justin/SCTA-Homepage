@@ -1,0 +1,42 @@
+{
+  "mountain": [
+    "https://www.informationisbeautifulawards.com/showcase/2158-a-mountain-is-more-than-its-summit-elevation",
+    "A Mountain Is More Than Its Summit Elevation — Information is Beautiful Awards"
+  ],
+  "nacis": [
+    "https://atlasofdesign.org/seven",
+    "Atlas of Design"
+  ],
+  "river2": [
+    "https://river-runner-global.samlearner.com/",
+    "River Runner Global"
+  ],
+  "fisheye2": [
+    "https://bost.ocks.org/mike/fisheye/",
+    "Fisheye Distortion"
+  ],
+  "human": [
+    "https://pudding.cool/2018/10/city_3d/",
+    "Human Terrain"
+  ],
+  "demoA": [
+    "http://127.0.0.1:4361/demo-a.html",
+    "Demo A · Boogie Grid 律动格构 — 上海高校东方联合会 SCTA"
+  ],
+  "cluster2": [
+    "https://maplibre.org/maplibre-gl-js/docs/examples/create-and-style-clusters/",
+    "Create and style clusters - MapLibre GL JS"
+  ],
+  "demoB": [
+    "http://127.0.0.1:4361/demo-b.html",
+    "Demo B · Riso Zine 同人套印本 — 上海高校东方联合会 SCTA"
+  ],
+  "demoC": [
+    "http://127.0.0.1:4361/demo-c.html",
+    "Demo C · Pop Matsuri 波普墨点祭典 — 上海高校东方联合会 SCTA"
+  ],
+  "demoD": [
+    "http://127.0.0.1:4361/demo-d.html",
+    "Demo D · Collegiate Pop 学院波普 — 上海高校东方联合会 SCTA"
+  ]
+}
