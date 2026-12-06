@@ -37,4 +37,4 @@ export function middleware(request: NextRequest) {
   );
 }
 
-export const config = { matcher: ['/((?!_next/|_vercel/|api/|.well-known/|.*\\.(?:avif|webp|jpe?g|png|gif|ico|svg|pdf|woff2?|ttf|css|js|json|xml|txt|webmanifest)$).*)'] };
+export const config = { matcher: ['/((?!_next/|_vercel/|api/|.well-known/|.*\\.(?:avif|webp|jpe?g|png|gif|ico|svg|pdf|woff2?|ttf|css|js|json|xml|txt|webmanifest|bin)$).*)'] };

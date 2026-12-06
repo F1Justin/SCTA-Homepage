@@ -12,7 +12,8 @@
     "logo": "/School-Logos/上海交通大学.webp",
     "groups": [
       "326840538",
-      "686922858"
+      "686922858",
+      "471319153"
     ]
   },
   {
@@ -48,14 +49,16 @@
     "id": "dhu",
     "logo": "/School-Logos/东华大学.webp",
     "groups": [
-      "511594207"
+      "511594207",
+      "976101878"
     ]
   },
   {
     "id": "ecust",
     "logo": "/School-Logos/华东理工大学.webp",
     "groups": [
-      "547764191"
+      "547764191",
+      "1070148070"
     ]
   },
   {
@@ -91,21 +94,24 @@
     "id": "ecupl",
     "logo": "/School-Logos/华东政法大学.webp",
     "groups": [
-      "2167037234"
+      "2167037234",
+      "976101878"
     ]
   },
   {
     "id": "shou",
     "logo": "/School-Logos/上海海洋大学.webp",
     "groups": [
-      "586928891"
+      "586928891",
+      "1045140617"
     ]
   },
   {
     "id": "shmtu",
     "logo": "/School-Logos/上海海事大学.webp",
     "groups": [
-      "457747541"
+      "457747541",
+      "1045140617"
     ]
   },
   {
@@ -147,21 +153,24 @@
     "id": "shupl",
     "logo": "/School-Logos/上海政法学院.webp",
     "groups": [
-      "490567412"
+      "490567412",
+      "976101878"
     ]
   },
   {
     "id": "sues-engineering",
     "logo": "/School-Logos/上海工程技术大学.webp",
     "groups": [
-      "974334274"
+      "974334274",
+      "976101878"
     ]
   },
   {
     "id": "suibe",
     "logo": "/School-Logos/上海对外经贸大学.webp",
     "groups": [
-      "914878315"
+      "914878315",
+      "976101878"
     ]
   },
   {
@@ -182,30 +191,52 @@
   {
     "id": "sbs",
     "logo": "/School-Logos/上海商学院.webp",
-    "groups": []
+    "groups": [
+      "1040936221"
+    ]
   },
   {
     "id": "shzq",
     "logo": "/School-Logos/上海中侨职业技术大学.webp",
-    "groups": []
+    "groups": [
+      "240733648"
+    ]
   },
   {
     "id": "sisu",
     "logo": "/School-Logos/上海外国语大学.webp",
     "groups": [
-      "1064822274"
+      "1064822274",
+      "976101878"
     ]
   },
   {
     "id": "sumhs",
     "logo": "/School-Logos/上海健康医学院.webp",
-    "groups": []
+    "groups": [
+      "1048559132"
+    ]
   },
   {
     "id": "sisu-xianda",
     "logo": "/School-Logos/上外贤达学院.webp",
     "groups": [
       "1057600633"
+    ]
+  },
+  {
+    "id": "sspu",
+    "logo": "/School-Logos/上海第二工业大学.webp",
+    "groups": [
+      "1044745272",
+      "220249211"
+    ]
+  },
+  {
+    "id": "sus",
+    "logo": "/School-Logos/上海体育大学.webp",
+    "groups": [
+      "2160056139"
     ]
   }
 ]

@@ -8,14 +8,35 @@ type GroupText = { name: string; description: string };
 type SchoolText = { name: string; groups?: Record<string, GroupText> };
 type SchoolCatalog = Record<string, SchoolText>;
 
+export type SchoolGroupKind = 'campus' | 'event';
+
+export interface SchoolGroup extends GroupText {
+  number: string;
+  contentLocale: Locale;
+  kind: SchoolGroupKind;
+}
+
 export interface School {
   id: string;
   name: string;
   originalName: string;
   contentLocale: Locale;
   logo: string;
-  groups: (GroupText & { number: string; contentLocale: Locale })[];
+  groups: SchoolGroup[];
 }
+
+const EVENT_GROUP_IDS = new Set([
+  '570042132',
+  '895825069',
+  '950687679',
+  '1038925807',
+  '471319153',
+  '1070148070',
+  '1045140617',
+  '1040936221',
+  '976101878',
+  '220249211',
+]);
 
 const catalogs: Record<Locale, SchoolCatalog> = { zh, en, ja };
 
@@ -30,9 +51,10 @@ export function getSchools(locale: Locale): School[] {
       contentLocale: nameLocale,
       groups: groups.map(key => {
         const number = /^\d+$/.test(key) ? key : '';
+        const kind: SchoolGroupKind = EVENT_GROUP_IDS.has(key) ? 'event' : 'campus';
         const group = copy?.groups?.[key];
-        if (group?.name?.trim() && group.description?.trim()) return { number, ...group, contentLocale: locale };
-        return { number, ...source.groups![key], contentLocale: 'zh' as const };
+        if (group?.name?.trim() && group.description?.trim()) return { number, ...group, contentLocale: locale, kind };
+        return { number, ...source.groups![key], contentLocale: 'zh' as const, kind };
       }),
     };
   });

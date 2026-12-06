@@ -19,6 +19,10 @@
         "name": "Scarlet Joyful Touhou Univ.",
         "description": "The public group. Undercover fans from all corners are welcome to come and chat~~"
       },
+      "471319153": {
+        "name": "Touhou Nantang Jieyu Visitor Group",
+        "description": "Visitor group for SJTU Nantang Jieyu gatherings"
+      },
       "686922858": {
         "name": "FZ Western Culture Exchange",
         "description": "The inner circle, meow. Students and alumni, come hang out~~"
@@ -71,6 +75,10 @@
       "511594207": {
         "name": "Donghua / Songjiang Touhou Beer Hall",
         "description": "A chat for Touhou fans in Songjiang University Town, formerly the Donghua Touhou Project Fan Club."
+      },
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
       }
     }
   },
@@ -80,6 +88,10 @@
       "547764191": {
         "name": "ECUST Touhou Group",
         "description": "The group organizer arranges occasional outings to Huanzou concerts and meetups to play the board game Zhuimeng Dongfangquan. Come join us!"
+      },
+      "1070148070": {
+        "name": "ECUST TouhouParty Event Group",
+        "description": "Visitor group for ECUST Touhou gatherings"
       }
     }
   },
@@ -126,6 +138,10 @@
   "ecupl": {
     "name": "East China University of Political Science and Law",
     "groups": {
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
+      },
       "2167037234": {
         "name": "Fengyi Huameng | ECUPL Touhou Chat",
         "description": "Fans at ECUPL and other universities are welcome to drop by!"
@@ -138,6 +154,10 @@
       "586928891": {
         "name": "Touhou Project on the Water",
         "description": "A laid-back place to settle in and chat. Welcome!"
+      },
+      "1045140617": {
+        "name": "Lingang Lake of Illusions Visitor Group",
+        "description": "Visitor group for Lingang campus Touhou gatherings"
       }
     }
   },
@@ -147,6 +167,10 @@
       "457747541": {
         "name": "Shenqu Manga Association Touhou Club | Shanghai Aihai Si Fantasy Ensemble",
         "description": "Welcome, Maritime Touhou fans! We hold a small Touhou Party every week and have our own doujin circle, the Witches’ Secret Clubhouse."
+      },
+      "1045140617": {
+        "name": "Lingang Lake of Illusions Visitor Group",
+        "description": "Visitor group for Lingang campus Touhou gatherings"
       }
     }
   },
@@ -201,6 +225,10 @@
       "490567412": {
         "name": "Moonlit Gensokyo",
         "description": "Welcome, fellow washed-up Touhou fans (ha)! Find someone for a photo shoot, an anime convention or a concert. If anyone can actually get tickets, that is!"
+      },
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
       }
     }
   },
@@ -210,6 +238,10 @@
       "974334274": {
         "name": "SUES Touhou Fan Club",
         "description": "Welcome to the Shanghai University of Engineering Science Touhou Fan Club."
+      },
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
       }
     }
   },
@@ -219,6 +251,10 @@
       "914878315": {
         "name": "SUIBE Touhou Fan Club",
         "description": "Rounding up SUIBE’s undercover Touhou fans!"
+      },
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
       }
     }
   },
@@ -245,14 +281,30 @@
     }
   },
   "sbs": {
-    "name": "Shanghai Business School"
+    "name": "Shanghai Business School",
+    "groups": {
+      "1040936221": {
+        "name": "Dongxu Jiahui Event Group",
+        "description": "Visitor group for the Xuhui six-university joint gathering"
+      }
+    }
   },
   "shzq": {
-    "name": "Shanghai Zhongqiao Vocational and Technical University"
+    "name": "Shanghai Zhongqiao Vocational and Technical University",
+    "groups": {
+      "240733648": {
+        "name": "SHZQ Touhou Group",
+        "description": "Shanghai Zhongqiao Vocational and Technical University campus Touhou group"
+      }
+    }
   },
   "sisu": {
     "name": "Shanghai International Studies University",
     "groups": {
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
+      },
       "1064822274": {
         "name": "SISU Institute for International Touhou Studies",
         "description": "An unofficial SISU Touhou chat started by a few students who enrolled in 2025. Everyone at SISU is welcome!"
@@ -260,7 +312,13 @@
     }
   },
   "sumhs": {
-    "name": "Shanghai University of Medicine & Health Sciences"
+    "name": "Shanghai University of Medicine & Health Sciences",
+    "groups": {
+      "1048559132": {
+        "name": "SUMHS Touhou Project Circle",
+        "description": "Shanghai University of Medicine & Health Sciences campus Touhou group"
+      }
+    }
   },
   "sisu-xianda": {
     "name": "Xianda College of SISU",
@@ -268,6 +326,28 @@
       "1057600633": {
         "name": "Xianda College Touhou Project Fan Chat",
         "description": "A chat for Touhou Project fans at Xianda College of Shanghai International Studies University."
+      }
+    }
+  },
+  "sspu": {
+    "name": "Shanghai Polytechnic University",
+    "groups": {
+      "220249211": {
+        "name": "Pudong Three-Campus Caolu Event Group",
+        "description": "Joint gathering visitor group for the three Pudong campuses"
+      },
+      "1044745272": {
+        "name": "SSPU Gensokyo (Under Construction)",
+        "description": "Shanghai Polytechnic University Touhou group"
+      }
+    }
+  },
+  "sus": {
+    "name": "Shanghai University of Sport",
+    "groups": {
+      "2160056139": {
+        "name": "Shanghai Hong Meiling University of Sport",
+        "description": "Shanghai University of Sport Touhou group"
       }
     }
   }

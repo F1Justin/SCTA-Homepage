@@ -29,6 +29,7 @@
     --pad:clamp(20px,4vw,52px);
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{scroll-behavior:smooth;background:var(--stone);color:var(--ink)}
   body{margin:0;background:var(--stone);color:var(--ink);font:400 17px/1.72 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
   main{overflow-x:clip}
@@ -232,19 +233,14 @@
   /* ============== SHARED SECTION SHELL (GENEROUS SIDE MARGINS!) ============== */
   .content-wrap{max-width:var(--content-maxw);margin:0 auto}
   .section-head{
-    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;
-    padding-bottom:22px;margin-bottom:26px;border-bottom:2.5px solid var(--ink);
+    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;
+    padding-bottom:18px;margin-bottom:26px;border-bottom:2.5px solid var(--ink);
   }
   .section-head-left{max-width:640px}
-  .section-eyebrow{
-    display:inline-flex;align-items:center;gap:10px;margin-bottom:10px;
-    font:700 15px/1.2 var(--sans);letter-spacing:.06em;color:var(--crimson);
-  }
-  .section-eyebrow .sq{width:11px;height:11px;background:var(--crimson);display:inline-block}
-  .section-head h2{margin:0 0 10px;font:900 clamp(34px,3.4vw,46px)/1.12 var(--serif);color:var(--ink)}
-  .section-head p{margin:0;font:400 17.5px/1.68 var(--sans);color:var(--ink-2)}
+  .section-head h2{margin:0;font:900 clamp(32px,3.2vw,44px)/1.12 var(--serif);color:var(--ink)}
+  .section-head p{margin:10px 0 0;font:400 17px/1.65 var(--sans);color:var(--ink-2)}
 
-  /* ============== ACT II: 「墙」 3-COLUMN BREATHING POSTER WALL (C-STYLE CLARITY) ============== */
+  /* ============== ACT II: 「墙」 STRICT-CHRONOLOGICAL JUSTIFIED POSTER WALL ============== */
   .wall-section{
     background:#F7F4ED;
     padding:clamp(64px,7.5vw,104px) var(--pad);
@@ -257,12 +253,6 @@
     font:700 15px/1 var(--sans);color:var(--ink);transition:background .14s,color .14s;
   }
   .seg-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-  .sway-btn{
-    cursor:pointer;min-height:42px;padding:0 16px;border:2px solid var(--ink);
-    background:var(--gold);color:var(--ink);font:700 15px/1 var(--sans);
-    box-shadow:4px 4px 0 var(--ink);transition:background .14s;
-  }
-  .sway-btn[aria-pressed="false"]{background:var(--paper);color:var(--ink-2)}
 
   /* Clean Single-Row Filter Toolbar */
   .filter-bar{
@@ -295,22 +285,26 @@
   .active-school-pill.on{display:inline-flex}
   .active-school-pill button{cursor:pointer;border:none;background:none;font:700 18px/1 var(--latin);padding:0 2px}
 
-  /* 3-Column True Chronological Shortest-Column Masonry (Large, Airy, C-Grade Clarity!) */
+  /* Strict-Chronological Aspect-Weighted Justified Rows (Full-Width Heroic Landscapes, Equal Row Heights) */
   .poster-wall{
-    display:flex;align-items:flex-start;gap:32px;
+    display:flex;flex-direction:column;gap:38px;
   }
-  .wall-col{
-    flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:38px;
+  .wall-row{
+    display:flex;align-items:stretch;gap:28px;
   }
   .poster-card{
     background:var(--paper);border:2px solid var(--ink);
     box-shadow:6px 6px 0 var(--ink);
-    cursor:pointer;position:relative;
-    transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease;
+    cursor:pointer;position:relative;text-decoration:none;color:inherit;
+    display:flex;flex-direction:column;min-width:0;
+    transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease;
   }
-  body.sway-on .poster-card{transform:rotate(var(--tilt,0deg))}
+  .poster-card.is-tho{
+    border-color:var(--crimson);
+    box-shadow:6px 6px 0 var(--crimson);
+  }
   .poster-card:hover,.poster-card:focus-visible{
-    transform:rotate(0deg) translate(-3px,-5px) !important;
+    transform:translate(-3px,-5px);
     box-shadow:10px 10px 0 var(--accent-shadow,var(--crimson));
     z-index:4;
   }
@@ -334,23 +328,25 @@
     width:100%;background:var(--stone-deep);
     border:1.5px solid rgba(25,22,27,.22);overflow:hidden;
   }
-  .poster-frame img{width:100%;height:auto;display:block;object-fit:contain}
+  .poster-frame img{width:100%;height:100%;display:block;object-fit:contain}
 
   .poster-text-plaque{
-    background:var(--ink);color:var(--paper);padding:28px 22px;
-    border:1.5px solid var(--ink);min-height:220px;
+    width:100%;aspect-ratio:4/5;
+    background:var(--ink);color:var(--paper);padding:26px 22px;
+    border:1.5px solid var(--ink);
     display:flex;flex-direction:column;justify-content:space-between;gap:14px;
   }
   .poster-text-plaque .plaque-badge{
     align-self:flex-start;background:var(--gold);color:var(--ink);
     padding:4px 10px;font:700 14px/1.1 var(--sans);
   }
-  .poster-text-plaque .plaque-big{font:900 24px/1.28 var(--serif);color:var(--paper)}
+  .poster-text-plaque .plaque-big{font:900 23px/1.28 var(--serif);color:var(--paper)}
 
-  .poster-body{padding:16px 16px 18px}
-  .poster-title{margin:0 0 8px;font:900 19.5px/1.32 var(--serif);color:var(--ink)}
-  .poster-schools{margin:0;font:600 15px/1.45 var(--sans);color:var(--ink-2)}
-  .poster-venue{margin:5px 0 0;font:400 14.5px/1.4 var(--sans);color:var(--ink-3)}
+  .poster-body{padding:15px 16px 18px;flex:1;display:flex;flex-direction:column}
+  .poster-title{margin:0 0 7px;font:900 19px/1.32 var(--serif);color:var(--ink)}
+  .poster-card.is-wide .poster-title{font-size:21px}
+  .poster-schools{margin:0;font:600 14.5px/1.45 var(--sans);color:var(--ink-2)}
+  .poster-venue{margin:4px 0 0;font:400 14px/1.4 var(--sans);color:var(--ink-3)}
 
   .wall-footer{
     margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:12px;
@@ -519,56 +515,74 @@
     font:500 14.5px/1.4 var(--sans);color:rgba(242,238,230,.64);
   }
 
-  /* ============== IN-PLACE TWO-COLUMN HERALDIC SCHOOL MODAL (240px CREST + REAL SCROLL!) ============== */
+  /* ============== IN-PLACE TWO-COLUMN SCHOOL MODAL (ADAPTIVE HEIGHT FOR SPARSE & RICH SCHOOLS) ============== */
   .modal-backdrop{
     position:fixed;inset:0;z-index:110;background:rgba(25,22,27,.78);
     display:none;align-items:center;justify-content:center;padding:clamp(16px,3vw,32px);
   }
   .modal-backdrop.open{display:flex}
   .school-modal{
-    width:min(940px,100%);height:min(680px,86vh);
+    width:min(920px,100%);max-height:min(640px,86vh);
     display:flex;flex-direction:column;overflow:hidden;
     background:var(--paper);border:3px solid var(--ink);border-top:8px solid var(--crimson);
     box-shadow:10px 10px 0 var(--ink);position:relative;
   }
+  .school-modal.is-compact{
+    width:min(760px,100%);
+  }
   .sm-close{
-    position:absolute;top:14px;right:14px;z-index:4;width:40px;height:40px;cursor:pointer;
-    border:2px solid var(--ink);background:var(--paper);font:700 24px/1 var(--latin);
+    position:absolute;top:14px;right:16px;z-index:5;width:36px;height:36px;cursor:pointer;
+    border:2px solid var(--ink);background:var(--paper);font:700 22px/1 var(--latin);
     display:grid;place-items:center;
   }
   .sm-close:hover{background:var(--ink);color:var(--paper)}
-  #smContent{flex:1;min-height:0;display:flex;flex-direction:column}
+  #smContent{display:flex;flex-direction:column;min-height:0}
   .sm-layout{
-    flex:1;min-height:0;display:grid;grid-template-columns:346px minmax(0,1fr);overflow:hidden;
+    display:grid;grid-template-columns:312px minmax(0,1fr);
+    min-height:0;max-height:calc(min(640px,86vh) - 11px);
+  }
+  .school-modal.is-compact .sm-layout{
+    grid-template-columns:276px minmax(0,1fr);
   }
   .sm-crest-plinth{
     background:var(--stone);border-right:2px solid var(--ink);
-    padding:34px 24px 26px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    padding:28px 22px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;gap:18px;min-height:0;overflow-y:auto;
   }
-  .sm-crest-top{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+  .sm-crest-top{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
   .sm-crest{
-    width:272px;height:272px;object-fit:contain;
-    filter:drop-shadow(0 12px 24px rgba(25,22,27,.16));
+    width:228px;height:228px;object-fit:contain;
+    filter:drop-shadow(0 10px 20px rgba(25,22,27,.15));
   }
-  .sm-plinth-name{margin:0;font:900 23px/1.28 var(--serif);color:var(--ink)}
+  .school-modal.is-compact .sm-crest{
+    width:200px;height:200px;
+  }
+  .sm-plinth-name{margin:0;font:900 22px/1.28 var(--serif);color:var(--ink)}
   .sm-plinth-actions{
     width:100%;display:flex;flex-direction:column;gap:8px;
     padding-top:16px;border-top:1.5px solid rgba(25,22,27,.16);
   }
   .sm-action-btn{
-    cursor:pointer;width:100%;min-height:40px;padding:0 12px;
+    cursor:pointer;width:100%;min-height:38px;padding:0 12px;
     border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);
     font:700 14.5px/1 var(--sans);transition:background .14s,color .14s;
   }
   .sm-action-btn:hover{background:var(--ink);color:var(--paper)}
   .sm-body{
-    padding:26px 32px 28px;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    padding:18px 28px 26px;min-height:0;
+    max-height:calc(min(640px,86vh) - 11px);
+    overflow-y:auto;overscroll-behavior:contain;
     scrollbar-width:thin;scrollbar-color:rgba(25,22,27,.32) transparent;
   }
-  .sm-block{margin-top:22px;padding-top:18px;border-top:1.5px solid rgba(25,22,27,.14)}
+  .school-modal.is-compact .sm-body{
+    display:flex;flex-direction:column;justify-content:center;
+    padding:56px 28px 30px;
+  }
+  .sm-block{margin-top:20px;padding-top:18px;border-top:1.5px solid rgba(25,22,27,.14)}
   .sm-block:first-child{margin-top:0;padding-top:0;border-top:none}
-  .sm-block:first-child h4{padding-right:48px}
+  .school-modal:not(.is-compact) .sm-block:first-child h4{
+    min-height:36px;display:flex;align-items:center;padding-right:48px;margin-bottom:14px;
+  }
   .sm-block h4{
     margin:0 0 12px;font:900 17px/1.2 var(--serif);color:var(--ink);
   }
@@ -594,65 +608,13 @@
   .sm-ev-row{
     display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:12px;
     padding:10px 8px;margin:0 -8px;border-bottom:1px solid rgba(25,22,27,.12);
-    cursor:pointer;transition:background .12s;
+    text-decoration:none;color:inherit;transition:background .12s;
   }
   .sm-ev-row:last-child{border-bottom:none}
   .sm-ev-row:hover{background:var(--stone-deep)}
   .sm-ev-row time{font:700 italic 16px/1.2 var(--latin);color:var(--crimson)}
   .sm-ev-row strong{font:700 16px/1.35 var(--serif);color:var(--ink)}
   .sm-ev-row span{font:600 14px/1 var(--sans);color:var(--ink-3)}
-  .sm-foot{
-    margin-top:20px;padding-top:14px;border-top:1.5px solid rgba(25,22,27,.14);
-    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
-  }
-  .sm-link{
-    cursor:pointer;background:none;border:none;padding:0;
-    font:600 14.5px/1.2 var(--sans);color:var(--ink-2);text-decoration:underline;
-  }
-  .sm-link:hover{color:var(--crimson)}
-
-  /* ============== ORIGINAL-RATIO KEYBOARD LIGHTBOX ============== */
-  .lightbox{
-    position:fixed;inset:0;z-index:130;background:rgba(25,22,27,.92);
-    display:none;align-items:center;justify-content:center;padding:clamp(16px,3vw,36px);
-  }
-  .lightbox.open{display:flex}
-  .lb-dialog{
-    width:min(1160px,100%);max-height:92vh;background:var(--paper);
-    border:3px solid var(--ink);box-shadow:10px 10px 0 var(--crimson);
-    display:grid;grid-template-columns:minmax(0,1fr) 360px;overflow:hidden;position:relative;
-  }
-  .lb-media{
-    background:var(--ink);display:flex;align-items:center;justify-content:center;
-    padding:24px;min-height:360px;max-height:88vh;overflow:auto;
-  }
-  .lb-media img{max-width:100%;max-height:80vh;width:auto;height:auto;object-fit:contain}
-  .lb-info{
-    padding:28px 26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
-    overflow:auto;max-height:88vh;
-  }
-  .lb-cat{
-    display:inline-block;padding:5px 11px;background:var(--crimson);color:var(--paper);
-    font:700 14px/1.1 var(--sans);margin-bottom:10px;
-  }
-  .lb-title{margin:0 0 8px;font:900 24px/1.25 var(--serif);color:var(--ink)}
-  .lb-date{font:700 italic 18px/1.2 var(--latin);color:var(--crimson);margin-bottom:16px}
-  .lb-dl{margin:0 0 16px;display:grid;gap:10px;font-size:15.5px;line-height:1.5}
-  .lb-dl dt{font:700 14px/1.2 var(--sans);color:var(--ink-3);margin-bottom:2px}
-  .lb-dl dd{margin:0;color:var(--ink);font-weight:500}
-  .lb-summary{margin:0;font:400 15.5px/1.68 var(--sans);color:var(--ink-2);padding-top:12px;border-top:1.5px solid rgba(25,22,27,.14)}
-  .lb-nav{display:flex;gap:10px;padding-top:12px;border-top:1.5px solid var(--ink)}
-  .lb-nav button{
-    flex:1;cursor:pointer;min-height:42px;border:2px solid var(--ink);background:var(--paper);
-    font:700 15px/1 var(--sans);
-  }
-  .lb-nav button:hover{background:var(--ink);color:var(--paper)}
-  .lb-close{
-    position:absolute;top:12px;right:12px;z-index:5;width:40px;height:40px;cursor:pointer;
-    border:2px solid var(--ink);background:var(--paper);font:700 24px/1 var(--latin);
-    display:grid;place-items:center;
-  }
-  .lb-close:hover{background:var(--crimson);color:var(--paper);border-color:var(--crimson)}
 
   /* ============== RESPONSIVE ============== */
   @media (max-width:1080px){
@@ -665,26 +627,26 @@
     .hero-col{max-width:680px}
     .hero-right{align-items:flex-start;margin-top:0}
     .crest-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-    .school-modal{height:auto;max-height:90vh}
-    .sm-layout{grid-template-columns:1fr;overflow-y:auto}
-    .sm-crest-plinth{border-right:none;border-bottom:2px solid var(--ink);padding:26px 20px;overflow:visible}
-    .sm-crest{width:176px;height:176px}
+    .school-modal{max-height:90vh}
+    .sm-layout,.school-modal.is-compact .sm-layout{grid-template-columns:1fr;overflow-y:auto;max-height:calc(90vh - 11px)}
+    .sm-crest-plinth{border-right:none;border-bottom:2px solid var(--ink);padding:24px 20px;overflow:visible}
+    .sm-crest,.school-modal.is-compact .sm-crest{width:164px;height:164px}
     .sm-plinth-actions{flex-direction:row}
-    .sm-body{overflow:visible}
+    .sm-body,.school-modal.is-compact .sm-body{overflow:visible;max-height:none;padding:22px 20px 24px;display:block}
     .about-grid{grid-template-columns:1fr}
     .join-inner{grid-template-columns:1fr}
     .index-layout{grid-template-columns:1fr}
     .index-preview{display:none}
     .colophon-inner{grid-template-columns:1fr}
-    .lb-dialog{grid-template-columns:1fr;max-height:94vh}
-    .lb-media{max-height:48vh}
   }
   @media (max-width:860px){
     .nav a:not(.nav-cta){display:none}
-    .poster-wall{gap:22px}
-    .wall-col{gap:28px}
+    .poster-wall{gap:28px}
+    .wall-row{gap:20px}
   }
   @media (max-width:640px){
+    .wall-row{flex-direction:column;gap:28px}
+    .poster-card{width:100% !important;flex:none !important}
     .brand-en{display:none}
     .brand-zh{font-size:17px}
     .nav-cta{padding:9px 14px !important;font-size:15px !important}
@@ -703,7 +665,7 @@
   }
 </style>
 </head>
-<body class="sway-on">
+<body>
 
 <header class="site-header">
   <div class="header-inner">
@@ -718,7 +680,7 @@
       <a href="#activities">活动</a>
       <a href="#schools">成员社团</a>
       <a href="#about">关于我们</a>
-      <a href="#about">活动方案库</a>
+      <a href="/activities-library">活动方案库</a>
       <a class="nav-cta" href="#join">加入我们</a>
     </nav>
   </div>
@@ -766,12 +728,10 @@
         </div>
         <div class="map-bar" id="mapBar">
           <div class="map-act" id="mapAct">
-            <div class="map-act-meta">上海高校东方联合会</div>
             <div class="map-act-title">上海人形</div>
-            <div class="map-act-sub">连接上海各高校的东方Project社群</div>
           </div>
           <div class="map-controls">
-            <button class="morph-btn" id="efMorph" type="button" aria-label="切换上海人形与高校分布">散作地图</button>
+            <button class="morph-btn" id="efMorph" type="button" aria-label="切换上海人形与高校分布">展开地图</button>
             <button id="efPrev" type="button" aria-label="上一场活动">‹</button>
             <button id="efPlay" type="button" aria-label="暂停或继续">❙❙</button>
             <button id="efNext" type="button" aria-label="下一场活动">›</button>
@@ -781,21 +741,17 @@
     </div>
   </section>
 
-  <!-- ACT II: 「墙」 3-COLUMN BREATHING POSTER WALL (C-GRADE CLARITY, GENEROUS MARGINS) -->
-  <section class="wall-section" id="activities" aria-label="近期活动与海报墙">
+  <section class="wall-section" id="activities" aria-label="活动">
     <div class="content-wrap">
       <div class="section-head">
         <div class="section-head-left">
-          <div class="section-eyebrow"><span class="sq"></span><span>近期与历届活动</span></div>
-          <h2>活动海报墙</h2>
-          <p>收录上海各高校东方例会、LIVE、THO 与社团聚会。点击任意海报即可查看活动详情与完整原图。</p>
+          <h2>活动</h2>
         </div>
         <div class="head-controls">
           <div class="seg-group" role="group" aria-label="视图切换">
             <button class="seg-btn" id="viewWallBtn" type="button" aria-pressed="true">海报墙</button>
             <button class="seg-btn" id="viewIndexBtn" type="button" aria-pressed="false">编年列表</button>
           </div>
-          <button class="sway-btn" id="swayBtn" type="button" aria-pressed="true">微倾排布：开</button>
         </div>
       </div>
 
@@ -833,12 +789,10 @@
     </div>
   </section>
 
-  <!-- ACT III: 「社团」 ONE-SCREEN COLLEGIATE CREST WALL + IN-PLACE MODAL -->
   <section class="schools-section" id="schools" aria-label="成员社团">
     <div class="content-wrap">
       <div class="section-head">
         <div class="section-head-left">
-          <div class="section-eyebrow"><span class="sq" style="background:var(--gold)"></span><span>上海高校同好联络</span></div>
           <h2>成员社团</h2>
         </div>
       </div>
@@ -846,12 +800,10 @@
     </div>
   </section>
 
-  <!-- ACT IV: ABOUT US + ACTIVITY BLUEPRINT LIBRARY -->
   <section class="about-section" id="about" aria-label="关于我们与活动方案库">
     <div class="content-wrap">
       <div class="section-head">
         <div class="section-head-left">
-          <div class="section-eyebrow"><span class="sq" style="background:var(--sky)"></span><span>关于联合会</span></div>
           <h2>关于我们</h2>
         </div>
       </div>
@@ -918,9 +870,9 @@
       <h4>快速链接</h4>
       <ul class="colophon-links">
         <li><a href="#top">首页</a></li>
-        <li><a href="#activities">近期活动</a></li>
+        <li><a href="#activities">活动</a></li>
         <li><a href="#schools">成员社团</a></li>
-        <li><a href="#about">活动方案库</a></li>
+        <li><a href="/activities-library">活动方案库</a></li>
         <li><a href="#join">加入我们</a></li>
       </ul>
     </div>
@@ -939,26 +891,11 @@
   </div>
 </footer>
 
-<!-- IN-PLACE SCHOOL ARCHIVE MODAL (NEVER FORCES SCROLL BACK TO TOP!) -->
+<!-- IN-PLACE SCHOOL ARCHIVE MODAL -->
 <div class="modal-backdrop" id="schoolModalBackdrop" role="dialog" aria-modal="true" aria-label="高校社团详情">
   <div class="school-modal" id="schoolModal">
     <button class="sm-close" id="smClose" type="button" aria-label="关闭窗口">×</button>
     <div id="smContent"></div>
-  </div>
-</div>
-
-<!-- FULL-RES ORIGINAL-RATIO KEYBOARD LIGHTBOX -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="活动海报大图">
-  <div class="lb-dialog">
-    <button class="lb-close" id="lbClose" type="button" aria-label="关闭大图">×</button>
-    <div class="lb-media" id="lbMedia"></div>
-    <div class="lb-info">
-      <div id="lbMeta"></div>
-      <div class="lb-nav">
-        <button id="lbPrev" type="button">← 上一场</button>
-        <button id="lbNext" type="button">下一场 →</button>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -970,8 +907,17 @@
   if (params.get('clean') === '1') document.body.classList.add('clean-mode');
 
   const DATA = window.SCTA_DATA || { activities: [], schools: [] };
-  const ACTIVITIES = DATA.activities || [];
+  const ACTIVITIES = (DATA.activities || []).map(a => {
+    const isMingzhu = /明珠宴/.test(a.title);
+    const category = isMingzhu ? 'THO' : a.category;
+    const hostLabel = (a.schools && a.schools.length)
+      ? ''
+      : (isMingzhu ? '上海高校东方联合会' : (/临港/.test(a.title) ? '临港高校联合' : ''));
+    return { ...a, category, hostLabel };
+  });
   const SCHOOLS = DATA.schools || [];
+
+  const activityUrl = a => `activity.html?slug=${encodeURIComponent(a.slug)}`;
 
   const fmtDate = d => d ? d.replace(/-/g, '.') : '';
   const fmtYm = d => d ? d.slice(0, 7).replace('-', '.') : '';
@@ -1049,11 +995,7 @@
           clearMapSchoolUI();
           efMorphBtn.textContent = '展开地图';
           mapAct.classList.remove('swap');
-          mapAct.innerHTML = `
-            <div class="map-act-meta">上海高校东方联合会</div>
-            <div class="map-act-title">上海人形</div>
-            <div class="map-act-sub">连接上海各高校的东方Project社群</div>
-          `;
+          mapAct.innerHTML = `<div class="map-act-title">上海人形</div>`;
         } else if (st === 'morphing') {
           efMorphBtn.textContent = '切换中…';
         } else {
@@ -1147,12 +1089,14 @@
     li.addEventListener('focus', focusOnMap);
     li.addEventListener('mouseleave', releaseMap);
     li.addEventListener('blur', releaseMap);
-    li.addEventListener('click', () => openLightbox(ACTIVITIES, ACTIVITIES.indexOf(a)));
+    li.addEventListener('click', () => { location.href = activityUrl(a); });
+    li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.href = activityUrl(a); } });
     upcomingList.appendChild(li);
   });
 
-  // ---------------- 3. 3-COLUMN BREATHING POSTER WALL (SHORTEST-COLUMN CHRONOLOGICAL) ----------------
-  const INITIAL_SHOW = 9; // 3 cols x 3 rows — golden, zero-fatigue homepage rhythm!
+  // ---------------- 3. STRICT-CHRONOLOGICAL ASPECT-WEIGHTED JUSTIFIED POSTER WALL ----------------
+  const INITIAL_ROWS = 3; // First 3 complete chronological rows (8 cards on desktop, ending on 《东方明珠宴 2026》)
+  const INITIAL_MOBILE_SHOW = 6;
   const state = { cat: 'all', year: 'all', school: '', query: '', view: 'wall', expanded: false };
   let filteredList = ACTIVITIES.slice();
   let activeIndexSlug = ACTIVITIES[0]?.slug || '';
@@ -1193,7 +1137,6 @@
 
   const viewWallBtn = document.getElementById('viewWallBtn');
   const viewIndexBtn = document.getElementById('viewIndexBtn');
-  const swayBtn = document.getElementById('swayBtn');
   const posterWall = document.getElementById('posterWall');
   const indexLayout = document.getElementById('indexLayout');
   const expandWallBtn = document.getElementById('expandWallBtn');
@@ -1205,17 +1148,10 @@
     viewIndexBtn.setAttribute('aria-pressed', String(v === 'index'));
     posterWall.hidden = v !== 'wall';
     indexLayout.hidden = v !== 'index';
-    swayBtn.hidden = v !== 'wall';
     renderWall();
   }
   viewWallBtn.onclick = () => setView('wall');
   viewIndexBtn.onclick = () => setView('index');
-
-  swayBtn.onclick = () => {
-    const on = document.body.classList.toggle('sway-on');
-    swayBtn.setAttribute('aria-pressed', String(on));
-    swayBtn.textContent = on ? '微倾排布：开' : '微倾排布：关';
-  };
 
   expandWallBtn.onclick = () => {
     state.expanded = !state.expanded;
@@ -1223,13 +1159,75 @@
     if (!state.expanded) document.getElementById('activities').scrollIntoView({ behavior: 'smooth' });
   };
 
-  const tilts = [-1.15, 0.85, -0.55, 1.1, -0.9, 0.7, -0.45, 1.0];
-  let lastColCount = 0;
+  let lastWallW = 0;
 
-  function getColCount() {
-    if (innerWidth <= 640) return 1;
-    if (innerWidth <= 960) return 2;
-    return 3; // Strict 3-column wide, airy gallery rhythm on desktop!
+  function itemRatio(a) {
+    return (a.poster && a.width && a.height) ? (a.width / a.height) : 0.80;
+  }
+
+  // Optimal Knuth-Plass line breaking: 100% strict chronological order (zero reordering!),
+  // only chooses clean row breaks so wide posters (e.g. 16:9 东方明珠宴 2026) expand heroically.
+  function packChronologicalRows(items, targetSum, maxPerRow) {
+    const ratios = items.map(itemRatio);
+    const n = ratios.length;
+    if (!n) return [];
+    const dp = new Array(n + 1).fill(Infinity);
+    const prev = new Array(n + 1).fill(0);
+    dp[0] = 0;
+    for (let i = 1; i <= n; i++) {
+      let sum = 0;
+      for (let j = i - 1; j >= 0; j--) {
+        sum += ratios[j];
+        const cnt = i - j;
+        if (cnt > maxPerRow) break;
+        if (sum > targetSum * 1.4 && cnt > 1) break;
+        const isLast = i === n;
+        let cost;
+        if (isLast && sum < targetSum) {
+          cost = Math.pow(Math.max(0, targetSum * 0.55 - sum), 2) * 0.6;
+        } else {
+          const diff = (sum - targetSum) / targetSum;
+          cost = diff * diff * 10
+            + (sum < targetSum * 0.72 ? 3.5 : 0)
+            + (cnt === 1 && sum < 1.15 ? 8 : 0);
+        }
+        if (dp[j] + cost < dp[i]) { dp[i] = dp[j] + cost; prev[i] = j; }
+      }
+    }
+    const rows = [];
+    for (let i = n; i > 0; i = prev[i]) rows.unshift(items.slice(prev[i], i));
+    return rows;
+  }
+
+  function buildPosterCard(a, idx, widthPx, isWide) {
+    const card = document.createElement('a');
+    card.className = 'poster-card'
+      + (a.category === 'THO' ? ' is-tho' : '')
+      + (isWide ? ' is-wide' : '');
+    card.href = activityUrl(a);
+    card.style.setProperty('--accent-shadow', accentShadow(a));
+    if (widthPx) card.style.flex = `0 0 ${widthPx.toFixed(2)}px`;
+
+    const schoolsTxt = a.schools.length > 3
+      ? `${a.schools.slice(0, 3).join('、')} 等 ${a.schools.length} 校`
+      : (a.schools.join('、') || a.hostLabel || '');
+    const mediaHtml = a.poster
+      ? `<div class="poster-mat"><div class="poster-frame" style="aspect-ratio:${a.width}/${a.height}"><img src="${esc(a.poster)}" width="${a.width}" height="${a.height}" loading="${idx < 8 ? 'eager' : 'lazy'}" alt="${esc(a.title)}"></div></div>`
+      : `<div class="poster-mat"><div class="poster-text-plaque"><span class="plaque-badge">文字记录</span><div class="plaque-big">${esc(a.title)}</div><div style="font-size:14px;opacity:.85">${esc(a.summary || '')}</div></div></div>`;
+
+    card.innerHTML = `
+      <div class="poster-tab ${tabClass(a)}">
+        <time>${fmtYm(a.date)}</time>
+        <span>${esc(a.upcoming ? '近期' : a.category)}</span>
+      </div>
+      ${mediaHtml}
+      <div class="poster-body">
+        <h3 class="poster-title">${esc(a.title)}</h3>
+        <p class="poster-schools">${esc(schoolsTxt)}</p>
+        ${a.venue ? `<p class="poster-venue">${esc(a.venue.split('，')[0])}</p>` : ''}
+      </div>
+    `;
+    return card;
   }
 
   function renderWall() {
@@ -1245,77 +1243,85 @@
     });
 
     const isUnfiltered = state.cat === 'all' && state.year === 'all' && !state.school && !state.query;
-    const showList = (state.view === 'wall' && isUnfiltered && !state.expanded)
-      ? filteredList.slice(0, INITIAL_SHOW)
-      : filteredList;
-
-    if (state.view === 'wall' && isUnfiltered && filteredList.length > INITIAL_SHOW) {
-      expandWallBtn.hidden = false;
-      expandWallBtn.textContent = state.expanded
-        ? '收起部分历届活动 ↑'
-        : `查看更多历届活动（已展示 ${showList.length} / ${filteredList.length} 场）↓`;
-      document.getElementById('resultCount').textContent = state.expanded
-        ? `已展示全部 ${filteredList.length} 场收录活动`
-        : '默认展示近期 9 场活动，点击上方按钮可浏览完整历届墙';
-    } else {
-      expandWallBtn.hidden = true;
-      document.getElementById('resultCount').textContent = `共 ${filteredList.length} 场匹配活动`;
-    }
 
     if (state.view === 'wall') {
       posterWall.innerHTML = '';
-      if (!showList.length) {
+      if (!filteredList.length) {
+        expandWallBtn.hidden = true;
+        document.getElementById('resultCount').textContent = '共 0 场匹配活动';
         posterWall.innerHTML = `<p style="font-size:18px;color:var(--ink-2);padding:24px 0">没有找到符合条件的活动，可以试试清空关键词或切换筛选。</p>`;
         return;
       }
-      const nCols = getColCount();
-      lastColCount = nCols;
-      const cols = [];
-      const colHeights = new Array(nCols).fill(0);
-      for (let c = 0; c < nCols; c++) {
-        const col = document.createElement('div');
-        col.className = 'wall-col';
-        posterWall.appendChild(col);
-        cols.push(col);
+
+      const wallW = posterWall.clientWidth || Math.min(innerWidth - 64, 1160);
+      lastWallW = wallW;
+      const isMobile = wallW <= 600;
+      const isTablet = !isMobile && wallW <= 900;
+      const gap = isTablet ? 20 : 28;
+      const chromeX = 35; // 4px card border + 28px mat padding + 3px frame border
+      const targetSum = isTablet ? 1.65 : 2.30;
+      const maxPerRow = isTablet ? 3 : 4;
+      const maxTrailingH = isTablet ? 460 : 500;
+
+      let rowsToRender;
+      let shownCount;
+      if (isMobile) {
+        const showList = (isUnfiltered && !state.expanded)
+          ? filteredList.slice(0, INITIAL_MOBILE_SHOW)
+          : filteredList;
+        rowsToRender = showList.map(a => [a]);
+        shownCount = showList.length;
+      } else {
+        const allRows = packChronologicalRows(filteredList, targetSum, maxPerRow);
+        rowsToRender = (isUnfiltered && !state.expanded)
+          ? allRows.slice(0, INITIAL_ROWS)
+          : allRows;
+        shownCount = rowsToRender.reduce((s, r) => s + r.length, 0);
       }
 
-      // Shortest-column chronological distribution (preserves left->right recency & balanced bottom!)
-      showList.forEach((a, idx) => {
-        let best = 0;
-        for (let c = 1; c < nCols; c++) if (colHeights[c] < colHeights[best]) best = c;
+      const resCountEl = document.getElementById('resultCount');
+      if (isUnfiltered && shownCount < filteredList.length || (isUnfiltered && state.expanded && filteredList.length > INITIAL_MOBILE_SHOW)) {
+        expandWallBtn.hidden = false;
+        expandWallBtn.textContent = state.expanded
+          ? '收起部分历届活动 ↑'
+          : `查看更多历届活动（已展示 ${shownCount} / ${filteredList.length} 场）↓`;
+        resCountEl.textContent = '';
+      } else {
+        expandWallBtn.hidden = true;
+        resCountEl.textContent = isUnfiltered ? '' : `共 ${filteredList.length} 场`;
+      }
+      wallFooter.hidden = expandWallBtn.hidden && !resCountEl.textContent;
 
-        const card = document.createElement('article');
-        card.className = 'poster-card';
-        card.tabIndex = 0;
-        card.style.setProperty('--tilt', tilts[idx % tilts.length] + 'deg');
-        card.style.setProperty('--accent-shadow', accentShadow(a));
+      let globalIdx = 0;
+      rowsToRender.forEach((row, rIdx) => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'wall-row';
+        if (isMobile) {
+          row.forEach(a => {
+            rowEl.appendChild(buildPosterCard(a, globalIdx++, 0, itemRatio(a) >= 1.25));
+          });
+        } else {
+          const sum = row.reduce((s, a) => s + itemRatio(a), 0);
+          const usable = wallW - (row.length - 1) * gap - row.length * chromeX;
+          const rawH = usable / sum;
+          const isTrailingShort = (rIdx === rowsToRender.length - 1) && (sum < targetSum * 0.82);
+          const rowH = (isTrailingShort || (row.length === 1 && sum < 1.2))
+            ? Math.min(rawH, maxTrailingH)
+            : rawH;
 
-        const schoolsTxt = a.schools.length > 3 ? `${a.schools.slice(0, 3).join('、')} 等 ${a.schools.length} 校` : a.schools.join('、');
-        const mediaHtml = a.poster
-          ? `<div class="poster-mat"><div class="poster-frame" style="aspect-ratio:${a.width}/${a.height}"><img src="${esc(a.poster)}" width="${a.width}" height="${a.height}" loading="${idx < 6 ? 'eager' : 'lazy'}" alt="${esc(a.title)}"></div></div>`
-          : `<div class="poster-mat"><div class="poster-text-plaque"><span class="plaque-badge">文字记录</span><div class="plaque-big">${esc(a.title)}</div><div style="font-size:14.5px;opacity:.85">${esc(a.summary || '')}</div></div></div>`;
-
-        card.innerHTML = `
-          <div class="poster-tab ${tabClass(a)}">
-            <time>${fmtYm(a.date)}</time>
-            <span>${esc(a.upcoming ? '近期' : a.category)}</span>
-          </div>
-          ${mediaHtml}
-          <div class="poster-body">
-            <h3 class="poster-title">${esc(a.title)}</h3>
-            <p class="poster-schools">${esc(schoolsTxt)}</p>
-            ${a.venue ? `<p class="poster-venue">${esc(a.venue.split('，')[0])}</p>` : ''}
-          </div>
-        `;
-        const open = () => openLightbox(filteredList, filteredList.indexOf(a));
-        card.onclick = open;
-        card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
-
-        cols[best].appendChild(card);
-        const aspectH = a.poster && a.width && a.height ? (a.height / a.width) : 0.9;
-        colHeights[best] += Math.min(aspectH, 2.2) + 0.42;
+          row.forEach(a => {
+            const r = itemRatio(a);
+            const cardW = r * rowH + chromeX;
+            rowEl.appendChild(buildPosterCard(a, globalIdx++, cardW, r >= 1.25));
+          });
+        }
+        posterWall.appendChild(rowEl);
       });
     } else {
+      expandWallBtn.hidden = true;
+      const resCountEl = document.getElementById('resultCount');
+      resCountEl.textContent = isUnfiltered ? '' : `共 ${filteredList.length} 场`;
+      wallFooter.hidden = !resCountEl.textContent;
       const indexList = document.getElementById('indexList');
       indexList.innerHTML = '';
       if (!filteredList.length) {
@@ -1327,8 +1333,11 @@
       filteredList.forEach((a, idx) => {
         const li = document.createElement('li');
         li.className = 'index-row' + (a.slug === activeIndexSlug ? ' active' : '');
+        li.tabIndex = 0;
         const catCls = a.category === 'THO' ? 'cat-only' : a.category === 'LIVE' ? 'cat-live' : a.category === '社团活动' ? 'cat-club' : '';
-        const schoolsTxt = a.schools.length > 4 ? `${a.schools.slice(0, 4).join('、')} 等 ${a.schools.length} 校` : a.schools.join('、');
+        const schoolsTxt = a.schools.length > 4
+          ? `${a.schools.slice(0, 4).join('、')} 等 ${a.schools.length} 校`
+          : (a.schools.join('、') || a.hostLabel || '');
         li.innerHTML = `
           <span class="idx-date">${fmtDate(a.date)}</span>
           <span class="idx-cat ${catCls}">${esc(a.category)}</span>
@@ -1337,33 +1346,41 @@
             <span class="idx-sub">${esc(schoolsTxt)}${a.venue ? ' · ' + esc(a.venue.split('，')[0]) : ''}</span>
           </span>
         `;
-        li.onmouseenter = () => {
+        const selectRow = () => {
           activeIndexSlug = a.slug;
           indexList.querySelectorAll('.index-row').forEach((r, ri) => r.classList.toggle('active', ri === idx));
-          renderIndexPreview(a, idx);
+          renderIndexPreview(a);
         };
-        li.onclick = () => openLightbox(filteredList, idx);
+        li.onmouseenter = selectRow;
+        li.onfocus = selectRow;
+        li.onclick = () => { location.href = activityUrl(a); };
+        li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.href = activityUrl(a); } };
         indexList.appendChild(li);
       });
       const currentIdx = Math.max(0, filteredList.findIndex(x => x.slug === activeIndexSlug));
-      renderIndexPreview(filteredList[currentIdx], currentIdx);
+      renderIndexPreview(filteredList[currentIdx]);
     }
   }
 
-  function renderIndexPreview(a, idx) {
+  function renderIndexPreview(a) {
     const box = document.getElementById('indexPreview');
     if (!a) { box.innerHTML = ''; return; }
     box.innerHTML = `
       ${a.poster ? `<img class="index-preview-img" src="${esc(a.poster)}" alt="${esc(a.title)}">` : `<div class="poster-text-plaque" style="margin-bottom:14px"><span class="plaque-badge">文字记录</span><div class="plaque-big">${esc(a.title)}</div></div>`}
       <h3>${esc(a.title)}</h3>
       <p>${esc(a.summary || a.venue || '')}</p>
-      <button class="btn btn-primary" style="width:100%" type="button" id="idxOpenBtn">查看完整海报</button>
+      <a class="btn btn-primary" style="width:100%" href="${activityUrl(a)}">查看活动详情 →</a>
     `;
-    box.querySelector('#idxOpenBtn').onclick = () => openLightbox(filteredList, idx);
   }
 
+  let resizeRaf = 0;
   addEventListener('resize', () => {
-    if (state.view === 'wall' && getColCount() !== lastColCount) renderWall();
+    if (state.view !== 'wall') return;
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      const w = posterWall.clientWidth;
+      if (w && Math.abs(w - lastWallW) > 6) renderWall();
+    });
   });
 
   // ---------------- 4. PROUD COLLEGIATE HERALDRY CREST GALLERY + IN-PLACE MODAL ----------------
@@ -1407,24 +1424,6 @@
     shupl: [{ id: '976101878', name: '松江联合例会游客群', desc: '东方华星祭 / 东方雪华祭游客群' }],
     sisu: [{ id: '976101878', name: '松江联合例会游客群', desc: '东方华星祭 / 东方雪华祭游客群' }],
   };
-  const EVENT_QQ_MATCHERS = [
-    [/明珠宴/, { name: '东方明珠宴游客群', id: '959953900' }],
-    [/临港|湖光幻想祭/, { name: '临港湖光幻想祭游客群', id: '1045140617' }],
-    [/光华语/, { name: '东方光华语游客群', id: '570042132' }],
-    [/济悠樱|同济大学东方例会/, { name: '同济大学 ❀ 济悠樱', id: '895825069' }],
-    [/彩幽树/, { name: '上财东方例会群', id: '950687679' }],
-    [/虹柒/, { name: '东方虹柒录游客集散中心', id: '1038925807' }],
-    [/华星祭|雪华祭/, { name: '松江联合例会游客群', id: '976101878' }],
-    [/东序佳荟幻录/, { name: '东序佳荟幻录活动群', id: '1040936221' }],
-    [/华理|THP|理想诗映花/, { name: '华理 TouhouParty 活动群', id: '1070148070' }],
-    [/曹路三月精/, { name: '浦东三校曹路三月精活动群', id: '220249211' }],
-    [/南堂界遇/, { name: '东方南堂界遇游客群', id: '471319153' }],
-  ];
-  const findEventQq = title => {
-    for (const [re, info] of EVENT_QQ_MATCHERS) if (re.test(title || '')) return info;
-    return null;
-  };
-
   const isEventGroup = g => {
     const d = g.desc || '';
     if (/仅允许|仅限本校/.test(d)) return false;
@@ -1461,6 +1460,7 @@
   });
 
   const smBackdrop = document.getElementById('schoolModalBackdrop');
+  const schoolModalEl = document.getElementById('schoolModal');
   const smContent = document.getElementById('smContent');
 
   function renderGroupItems(list, isEv) {
@@ -1480,6 +1480,9 @@
   function openSchoolModal(s) {
     const relEvents = ACTIVITIES.filter(a => (a.schools || []).includes(s.name));
     const { campus: campGs, events: evGs } = getSchoolGroups(s);
+    const hasMapPin = Boolean(ef && ef.meta && ef.meta.schools && ef.meta.schools[s.id]);
+    const isCompact = relEvents.length === 0 && (campGs.length + evGs.length) <= 2;
+    schoolModalEl.classList.toggle('is-compact', isCompact);
 
     let groupsSectionsHtml = '';
     if (campGs.length) {
@@ -1514,13 +1517,18 @@
     }
 
     const eventsHtml = relEvents.length
-      ? `<ul class="sm-ev-list">${relEvents.map(e => `
-          <li class="sm-ev-row" data-open-slug="${esc(e.slug)}">
+      ? `<div class="sm-ev-list">${relEvents.map(e => `
+          <a class="sm-ev-row" href="${activityUrl(e)}">
             <time>${fmtDate(e.date)}</time>
             <strong>${esc(e.title)}</strong>
             <span>${esc(e.category)} →</span>
-          </li>`).join('')}</ul>`
+          </a>`).join('')}</div>`
       : '';
+
+    const actionsHtml = [
+      relEvents.length ? `<button class="sm-action-btn" type="button" id="smFilterWall">查看该校活动（${relEvents.length} 场）</button>` : '',
+      hasMapPin ? `<button class="sm-action-btn" type="button" id="smLocateTop">在地图中标出校区 ↗</button>` : '',
+    ].filter(Boolean).join('');
 
     smContent.innerHTML = `
       <div class="sm-layout">
@@ -1529,10 +1537,7 @@
             <img class="sm-crest" src="${esc(schoolLogoUrl(s))}" alt="${esc(s.name)} 校徽">
             <h3 class="sm-plinth-name">${esc(s.name)}</h3>
           </div>
-          <div class="sm-plinth-actions">
-            <button class="sm-action-btn" type="button" id="smFilterWall">在海报墙中只看该校</button>
-            <button class="sm-action-btn" type="button" id="smLocateTop">在地图中标出校区 ↗</button>
-          </div>
+          ${actionsHtml ? `<div class="sm-plinth-actions">${actionsHtml}</div>` : ''}
         </div>
         <div class="sm-body">
           ${groupsSectionsHtml}
@@ -1544,22 +1549,22 @@
     smContent.querySelectorAll('[data-copy-qq]').forEach(btn => {
       btn.onclick = () => copyText(btn.dataset.copyQq, btn, btn.textContent);
     });
-    smContent.querySelectorAll('[data-open-slug]').forEach(row => {
-      row.onclick = () => {
-        const idx = ACTIVITIES.findIndex(x => x.slug === row.dataset.openSlug);
-        if (idx >= 0) openLightbox(ACTIVITIES, idx);
+    const filterBtn = document.getElementById('smFilterWall');
+    if (filterBtn) {
+      filterBtn.onclick = () => {
+        closeSchoolModal();
+        setSchoolFilter(s.name);
+        document.getElementById('activities').scrollIntoView({ behavior: 'smooth' });
       };
-    });
-    document.getElementById('smFilterWall').onclick = () => {
-      closeSchoolModal();
-      setSchoolFilter(s.name);
-      document.getElementById('activities').scrollIntoView({ behavior: 'smooth' });
-    };
-    document.getElementById('smLocateTop').onclick = () => {
-      closeSchoolModal();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (ef) setTimeout(() => ef.showSchool(s.id), 350);
-    };
+    }
+    const locateBtn = document.getElementById('smLocateTop');
+    if (locateBtn) {
+      locateBtn.onclick = () => {
+        closeSchoolModal();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (ef) setTimeout(() => ef.showSchool(s.id), 350);
+      };
+    }
 
     smBackdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -1567,70 +1572,16 @@
 
   function closeSchoolModal() {
     smBackdrop.classList.remove('open');
-    if (!lb.classList.contains('open')) document.body.style.overflow = '';
+    document.body.style.overflow = '';
   }
   document.getElementById('smClose').onclick = closeSchoolModal;
   smBackdrop.onclick = e => { if (e.target === smBackdrop) closeSchoolModal(); };
 
-  // ---------------- 5. ORIGINAL-RATIO KEYBOARD LIGHTBOX ----------------
-  const lb = document.getElementById('lightbox');
-  const lbMedia = document.getElementById('lbMedia');
-  const lbMeta = document.getElementById('lbMeta');
-  let lbList = [], lbIdx = 0;
-
-  function openLightbox(list, idx) {
-    lbList = list && list.length ? list : ACTIVITIES;
-    lbIdx = Math.max(0, Math.min(idx, lbList.length - 1));
-    renderLightbox();
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    lb.classList.remove('open');
-    if (!smBackdrop.classList.contains('open')) document.body.style.overflow = '';
-  }
-  function renderLightbox() {
-    const a = lbList[lbIdx];
-    if (!a) return;
-    if (a.poster) {
-      const img = document.createElement('img');
-      img.src = a.fullPoster || a.poster;
-      img.alt = a.title;
-      img.onerror = () => { if (img.src !== a.poster) img.src = a.poster; };
-      lbMedia.innerHTML = '';
-      lbMedia.appendChild(img);
-    } else {
-      lbMedia.innerHTML = `<div class="poster-text-plaque" style="max-width:440px;width:100%"><span class="plaque-badge">文字记录</span><div class="plaque-big">${esc(a.title)}</div><div style="font-size:16px;opacity:.85">${esc(a.summary || '')}</div></div>`;
-    }
-    const evQq = findEventQq(a.title);
-    lbMeta.innerHTML = `
-      <span class="lb-cat">${esc(a.category)} · ${lbIdx + 1} / ${lbList.length}</span>
-      <h2 class="lb-title">${esc(a.title)}</h2>
-      <div class="lb-date">${fmtDate(a.date)}</div>
-      <dl class="lb-dl">
-        <div><dt>主办 / 参与高校</dt><dd>${esc((a.schools || []).join('、'))}</dd></div>
-        ${a.venue ? `<div><dt>活动地点</dt><dd>${esc(a.venue)}</dd></div>` : ''}
-        ${evQq ? `<div><dt>活动 / 游客群</dt><dd style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px"><span>${esc(evQq.name)} · <strong>${esc(evQq.id)}</strong></span><button class="qq-copy" style="min-height:32px;padding:0 10px;font-size:13.5px" type="button" id="lbCopyQq">复制</button></dd></div>` : ''}
-      </dl>
-      ${a.summary ? `<p class="lb-summary">${esc(a.summary)}</p>` : ''}
-    `;
-    const lbCopyBtn = document.getElementById('lbCopyQq');
-    if (lbCopyBtn && evQq) lbCopyBtn.onclick = () => copyText(evQq.id, lbCopyBtn, '复制');
-  }
-
-  document.getElementById('lbClose').onclick = closeLightbox;
-  lb.onclick = e => { if (e.target === lb) closeLightbox(); };
-  document.getElementById('lbPrev').onclick = () => { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; renderLightbox(); };
-  document.getElementById('lbNext').onclick = () => { lbIdx = (lbIdx + 1) % lbList.length; renderLightbox(); };
   addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-      if (lb.classList.contains('open')) closeLightbox();
-      else if (smBackdrop.classList.contains('open')) closeSchoolModal();
+      if (smBackdrop.classList.contains('open')) closeSchoolModal();
       else if (mapSchoolPill.classList.contains('on')) mspClose.click();
     }
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
-    if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
   });
 
   renderWall();

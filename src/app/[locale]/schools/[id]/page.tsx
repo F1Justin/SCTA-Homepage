@@ -36,6 +36,25 @@ export default async function SchoolPage({ params }: Props) {
     getEventFacts(e.slug, locale).memberIds.includes(id),
   );
   const href = (p: string) => getPathname({ locale, href: p });
+  const campusGroups = school.groups.filter((g) => g.kind === 'campus');
+  const eventGroups = school.groups.filter((g) => g.kind === 'event');
+  const groupLabels = {
+    zh: { campus: '校内群', event: '活动 / 游客群' },
+    en: { campus: 'Campus groups', event: 'Event & visitor groups' },
+    ja: { campus: '学内グループ', event: 'イベント・一般参加グループ' },
+  }[locale];
+  const renderGroups = (list: typeof school.groups) =>
+    list.map((g) => (
+      <article key={g.name} className="group-entry" lang={g.contentLocale}>
+        <h3>{g.name}</h3>
+        <p>{g.description}</p>
+        {/^\d+$/.test(g.number) && (
+          <p className="qq-number">
+            {t.qq} <b>{g.number}</b>
+          </p>
+        )}
+      </article>
+    ));
   return (
     <SitePage locale={locale} path={'/schools/' + id}>
       <div className="wrap inner-page">
@@ -53,30 +72,31 @@ export default async function SchoolPage({ params }: Props) {
           <Image unoptimized src={school.logo} width="128" height="128" alt="" />
           <h1 lang={school.contentLocale}>{school.name}</h1>
         </header>
-        <section className="split-section">
-          <h2>{t.publicGroups}</h2>
-          <div>
-            {school.groups.map((g) => (
-              <article key={g.name} className="group-entry" lang={g.contentLocale}>
-                <h3>{g.name}</h3>
-                <p>{g.description}</p>
-                {/^\d+$/.test(g.number) && (
-                  <p className="qq-number">
-                    {t.qq} <b>{g.number}</b>
-                  </p>
-                )}
-              </article>
-            ))}
-            {!school.groups.length && (
+        {campusGroups.length > 0 && (
+          <section className="split-section">
+            <h2>{groupLabels.campus}</h2>
+            <div>{renderGroups(campusGroups)}</div>
+          </section>
+        )}
+        {eventGroups.length > 0 && (
+          <section className="split-section">
+            <h2>{groupLabels.event}</h2>
+            <div>{renderGroups(eventGroups)}</div>
+          </section>
+        )}
+        {!school.groups.length && (
+          <section className="split-section">
+            <h2>{t.publicGroups}</h2>
+            <div>
               <p>
                 {t.noContact}{' '}
                 <a className="under" href={href('/about') + '#contact'}>
                   {t.contact}
                 </a>
               </p>
-            )}
-          </div>
-        </section>
+            </div>
+          </section>
+        )}
         {events.length > 0 && (
           <section className="home-section">
             <div className="section-heading">
