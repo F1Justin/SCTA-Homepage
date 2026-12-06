@@ -77,11 +77,31 @@ export default function PosterWall({
   const [view, setView] = useState<'wall' | 'index'>('wall');
   const [cat, setCat] = useState<'all' | HomeActivity['categoryKey']>(initialCat);
   const [year, setYear] = useState(initialYear);
+  const [yearOpen, setYearOpen] = useState(false);
   const [query, setQuery] = useState(initialQuery);
   const [expanded, setExpanded] = useState(initialExpanded);
   const [activeIndexSlug, setActiveIndexSlug] = useState(activities[0]?.slug || '');
   const [wallW, setWallW] = useState(1160);
   const wallRef = useRef<HTMLDivElement>(null);
+  const yearPickerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!yearOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (yearPickerRef.current && !yearPickerRef.current.contains(e.target as Node)) {
+        setYearOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setYearOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [yearOpen]);
 
   useEffect(() => {
     const el = wallRef.current;
@@ -224,20 +244,64 @@ export default function PosterWall({
             ))}
           </div>
           <div className="filter-right">
-            <select
-              className="year-select"
-              value={year}
-              onChange={(e) => setYear(e.target.value)}
-              aria-label={c.allYears}
-            >
-              <option value="all">{c.allYears}</option>
-              {years.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                  {c.yearSuffix}
-                </option>
-              ))}
-            </select>
+            <div className="year-picker" ref={yearPickerRef}>
+              <button
+                type="button"
+                className={`year-trigger${year !== 'all' ? ' has-value' : ''}`}
+                aria-haspopup="listbox"
+                aria-expanded={yearOpen}
+                aria-label={c.allYears}
+                onClick={() => setYearOpen((open) => !open)}
+              >
+                <span>{year === 'all' ? c.allYears : `${year}${c.yearSuffix}`}</span>
+                <svg
+                  className={`year-chevron${yearOpen ? ' is-open' : ''}`}
+                  width="11"
+                  height="7"
+                  viewBox="0 0 11 7"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 1.25L5.5 5.75L10 1.25"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="square"
+                  />
+                </svg>
+              </button>
+              {yearOpen && (
+                <ul className="year-menu" role="listbox" aria-label={c.allYears}>
+                  <li role="option" aria-selected={year === 'all'}>
+                    <button
+                      type="button"
+                      className={`year-option${year === 'all' ? ' active' : ''}`}
+                      onClick={() => {
+                        setYear('all');
+                        setYearOpen(false);
+                      }}
+                    >
+                      {c.allYears}
+                    </button>
+                  </li>
+                  {years.map((y) => (
+                    <li key={y} role="option" aria-selected={year === y}>
+                      <button
+                        type="button"
+                        className={`year-option${year === y ? ' active' : ''}`}
+                        onClick={() => {
+                          setYear(y);
+                          setYearOpen(false);
+                        }}
+                      >
+                        {y}
+                        {c.yearSuffix}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
             <input
               className="search-input"
               type="search"

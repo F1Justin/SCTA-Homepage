@@ -766,17 +766,73 @@
 .search-input::placeholder {
   color: var(--ink-3);
 }
-.year-select {
+.year-picker {
+  position: relative;
+}
+.year-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   height: 40px;
-  padding: 0 12px;
+  min-width: 112px;
+  padding: 0 12px 0 14px;
   border: 1.5px solid var(--ink);
   border-radius: 0;
-  background-color: var(--paper);
-  font: 700 15px/37px var(--sans);
+  background: var(--paper);
   color: var(--ink);
+  font: 700 15px/1 var(--sans);
   cursor: pointer;
   box-sizing: border-box;
-  vertical-align: middle;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.year-trigger:hover {
+  background: var(--stone-deep);
+}
+.year-trigger.has-value {
+  background: var(--ink);
+  color: var(--paper);
+}
+.year-chevron {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+.year-chevron.is-open {
+  transform: rotate(180deg);
+}
+.year-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  min-width: 100%;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.year-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 14.5px/1.2 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.year-option:hover,
+.year-option:focus-visible {
+  background: var(--stone-deep);
+}
+.year-option.active {
+  background: var(--crimson);
+  color: var(--paper);
+  font-weight: 700;
 }
 .active-school-pill {
   display: inline-flex;
