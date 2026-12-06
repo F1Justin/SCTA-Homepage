@@ -681,7 +681,7 @@
     // ---------- narrative ----------
     const featuredSingles = new Set(['lingang-th03', '第五届东方南堂界遇', 'jiyouying-vi', '华理-touhouparty02-虹彩月梨时', 'live-东方光华语-05']);
     const acts = events.filter(e => e.from.length >= 2 || featuredSingles.has(e.id));
-    let actIdx = -1, nextAt = 0, nextAmbientAt = 0.25, mode = 'story', storyPaused = false;
+    let actIdx = -1, nextAt = introEnabled ? Infinity : 0, nextAmbientAt = introEnabled ? Infinity : 0.25, mode = 'story', storyPaused = false;
     let clock = 0;
 
     function hashStr(s) {
@@ -889,6 +889,8 @@
       morphStart = clock;
       morphDur = dur;
       morphActive = true;
+      nextAt = Infinity;
+      nextAmbientAt = Infinity;
       if (target < 0.5) {
         // Gently retire arcs & pins before reassembling into the Shanghai Doll
         const t = clock;
@@ -959,8 +961,8 @@
       lens.x += (lens.tx - lens.x) * a; lens.y += (lens.ty - lens.y) * a; lens.s += (lens.ts - lens.s) * b;
       if (lens.s < 0.003 && lens.ts === 0) lens.s = 0;
 
-      if (morph > 0.96 && mode === 'story' && !storyPaused && !reduce && clock >= nextAt) nextAct();
-      if (morph > 0.96 && mode === 'story' && !storyPaused && !reduce && clock >= nextAmbientAt) {
+      if (!morphActive && morph > 0.99 && mode === 'story' && !storyPaused && !reduce && clock >= nextAt) nextAct();
+      if (!morphActive && morph > 0.99 && mode === 'story' && !storyPaused && !reduce && clock >= nextAmbientAt) {
         spawnAmbient();
         nextAmbientAt = clock + 0.55 + Math.random() * 0.45;
       }

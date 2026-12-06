@@ -31,6 +31,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
   const fieldRef = useRef<HTMLDivElement>(null);
   const efRef = useRef<EstuaryHandle | null>(null);
   const [live, setLive] = useState(false);
+  const [fallback, setFallback] = useState(false);
   const [morphState, setMorphState] = useState<'doll' | 'morphing' | 'estuary'>('doll');
   const [paused, setPaused] = useState(false);
   const [tip, setTip] = useState<{ school: string; campus: string; x: number; y: number } | null>(null);
@@ -145,7 +146,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
         setLive(true);
       })
       .catch(() => {
-        // Fallback silently to poster.svg
+        if (!cancelled) setFallback(true);
       });
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -171,12 +172,23 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
   return (
     <section className="scta-hero" aria-label={c.kicker}>
       <div className={`field-wrap${live ? ' live' : ''}`} ref={fieldRef}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="field-poster"
-          src="/estuary-field/poster.svg"
-          alt={c.kicker}
-        />
+        {fallback ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            className="field-poster"
+            src="/estuary-field/poster.svg"
+            alt={c.kicker}
+          />
+        ) : (
+          <noscript>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="field-poster"
+              src="/estuary-field/poster.svg"
+              alt={c.kicker}
+            />
+          </noscript>
+        )}
         <div
           className={`map-tip${tip ? ' on' : ''}`}
           style={tip ? { left: `${tip.x}px`, top: `${tip.y}px` } : undefined}
