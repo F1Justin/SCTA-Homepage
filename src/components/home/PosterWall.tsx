@@ -2,23 +2,35 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Locale } from '@/i18n/routing';
+import precomputedJson from '@/data/poster-layout.generated.json';
+import {
+  cardTiltDeg,
+  pickProfileKey,
+  posterAspectRatio,
+  solvePosterWallLayout,
+  type PosterLayoutResult,
+  type PrecomputedPosterLayouts,
+} from '@/lib/poster-layout';
 import type { HomeActivity } from './types';
 import { homeCopy } from './copy';
+
+const precomputed = precomputedJson as PrecomputedPosterLayouts;
 
 interface PosterWallProps {
   locale: Locale;
   activities: HomeActivity[];
-  schoolFilter: string;
-  onClearSchoolFilter: () => void;
+  schoolFilter?: string;
+  onClearSchoolFilter?: () => void;
+  initialExpanded?: boolean;
+  initialCat?: 'all' | HomeActivity['categoryKey'];
+  initialYear?: string;
+  initialQuery?: string;
+  asMainPage?: boolean;
+  introText?: string;
 }
 
 const INITIAL_ROWS = 3;
 const INITIAL_MOBILE_SHOW = 6;
-const CHROME_X = 35;
-
-function itemRatio(a: HomeActivity) {
-  return a.posterSrc && a.width && a.height ? a.width / a.height : 0.8;
-}
 
 function fmtYm(iso: string) {
   return iso.slice(0, 7).replace('-', '.');
@@ -26,43 +38,6 @@ function fmtYm(iso: string) {
 
 function fmtDate(iso: string) {
   return iso.slice(0, 10).replace(/-/g, '.');
-}
-
-// Optimal Knuth-Plass line breaking: 100% strict chronological order (zero reordering!).
-function packChronologicalRows(items: HomeActivity[], targetSum: number, maxPerRow: number) {
-  const ratios = items.map(itemRatio);
-  const n = ratios.length;
-  if (!n) return [] as HomeActivity[][];
-  const dp = new Array<number>(n + 1).fill(Infinity);
-  const prev = new Array<number>(n + 1).fill(0);
-  dp[0] = 0;
-  for (let i = 1; i <= n; i++) {
-    let sum = 0;
-    for (let j = i - 1; j >= 0; j--) {
-      sum += ratios[j];
-      const cnt = i - j;
-      if (cnt > maxPerRow) break;
-      if (sum > targetSum * 1.4 && cnt > 1) break;
-      const isLast = i === n;
-      let cost: number;
-      if (isLast && sum < targetSum) {
-        cost = Math.pow(Math.max(0, targetSum * 0.55 - sum), 2) * 0.6;
-      } else {
-        const diff = (sum - targetSum) / targetSum;
-        cost =
-          diff * diff * 10 +
-          (sum < targetSum * 0.72 ? 3.5 : 0) +
-          (cnt === 1 && sum < 1.15 ? 8 : 0);
-      }
-      if (dp[j] + cost < dp[i]) {
-        dp[i] = dp[j] + cost;
-        prev[i] = j;
-      }
-    }
-  }
-  const rows: HomeActivity[][] = [];
-  for (let i = n; i > 0; i = prev[i]) rows.unshift(items.slice(prev[i], i));
-  return rows;
 }
 
 function tabClass(a: HomeActivity) {
@@ -78,18 +53,32 @@ function accentShadow(a: HomeActivity) {
   return 'var(--crimson)';
 }
 
+function canUsePrecomputed(items: HomeActivity[]) {
+  if (items.length !== precomputed.slugOrder.length) return false;
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].slug !== precomputed.slugOrder[i]) return false;
+  }
+  return true;
+}
+
 export default function PosterWall({
   locale,
   activities,
-  schoolFilter,
+  schoolFilter = '',
   onClearSchoolFilter,
+  initialExpanded = false,
+  initialCat = 'all',
+  initialYear = 'all',
+  initialQuery = '',
+  asMainPage = false,
+  introText,
 }: PosterWallProps) {
   const c = homeCopy[locale];
   const [view, setView] = useState<'wall' | 'index'>('wall');
-  const [cat, setCat] = useState<'all' | HomeActivity['categoryKey']>('all');
-  const [year, setYear] = useState('all');
-  const [query, setQuery] = useState('');
-  const [expanded, setExpanded] = useState(false);
+  const [cat, setCat] = useState<'all' | HomeActivity['categoryKey']>(initialCat);
+  const [year, setYear] = useState(initialYear);
+  const [query, setQuery] = useState(initialQuery);
+  const [expanded, setExpanded] = useState(initialExpanded);
   const [activeIndexSlug, setActiveIndexSlug] = useState(activities[0]?.slug || '');
   const [wallW, setWallW] = useState(1160);
   const wallRef = useRef<HTMLDivElement>(null);
@@ -106,6 +95,8 @@ export default function PosterWall({
     ro.observe(el);
     return () => ro.disconnect();
   }, [view]);
+
+  const bySlug = useMemo(() => new Map(activities.map((a) => [a.slug, a])), [activities]);
 
   const catCounts = useMemo(() => {
     const counts: Record<string, number> = { all: activities.length };
@@ -126,7 +117,9 @@ export default function PosterWall({
       if (year !== 'all' && a.year !== year) return false;
       if (schoolFilter && !a.schools.includes(schoolFilter)) return false;
       if (q) {
-        const hay = `${a.title} ${a.venue} ${a.schools.join(' ')} ${a.hostLabel} ${a.summary} ${a.date}`.toLowerCase();
+        const hay =
+          a.searchText ||
+          `${a.title} ${a.venue} ${a.schools.join(' ')} ${a.hostLabel} ${a.summary} ${a.date}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -134,34 +127,44 @@ export default function PosterWall({
   }, [activities, cat, year, schoolFilter, query]);
 
   const isUnfiltered = cat === 'all' && year === 'all' && !schoolFilter && !query.trim();
-  const isMobile = wallW <= 600;
-  const isTablet = !isMobile && wallW <= 900;
-  const gap = isTablet ? 20 : 28;
-  const targetSum = isTablet ? 1.65 : 2.3;
-  const maxPerRow = isTablet ? 3 : 4;
-  const maxTrailingH = isTablet ? 460 : 500;
+  const profileKey = pickProfileKey(wallW);
+  const isMobile = profileKey === 'mobile';
+
+  const layout: PosterLayoutResult = useMemo(() => {
+    if (!isMobile && isUnfiltered && canUsePrecomputed(filteredList)) {
+      return precomputed.profiles[profileKey];
+    }
+    return solvePosterWallLayout(filteredList, wallW);
+  }, [filteredList, isMobile, isUnfiltered, profileKey, wallW]);
 
   const { rowsToRender, shownCount } = useMemo(() => {
     if (isMobile) {
-      const slice = isUnfiltered && !expanded ? filteredList.slice(0, INITIAL_MOBILE_SHOW) : filteredList;
-      return { rowsToRender: slice.map((a) => [a]), shownCount: slice.length };
+      const slice =
+        !initialExpanded && isUnfiltered && !expanded
+          ? layout.rows.slice(0, INITIAL_MOBILE_SHOW)
+          : layout.rows;
+      return { rowsToRender: slice, shownCount: slice.length };
     }
-    const allRows = packChronologicalRows(filteredList, targetSum, maxPerRow);
-    const sliced = isUnfiltered && !expanded ? allRows.slice(0, INITIAL_ROWS) : allRows;
+    const sliced =
+      !initialExpanded && isUnfiltered && !expanded
+        ? layout.rows.slice(0, INITIAL_ROWS)
+        : layout.rows;
     return {
       rowsToRender: sliced,
-      shownCount: sliced.reduce((sum, r) => sum + r.length, 0),
+      shownCount: sliced.reduce((sum, r) => sum + r.cards.length, 0),
     };
-  }, [filteredList, isMobile, isUnfiltered, expanded, targetSum, maxPerRow]);
+  }, [layout.rows, isMobile, initialExpanded, isUnfiltered, expanded]);
 
   const activePreview =
     filteredList.find((x) => x.slug === activeIndexSlug) || filteredList[0] || null;
 
   const showExpandBtn =
+    !initialExpanded &&
     view === 'wall' &&
     isUnfiltered &&
     (shownCount < filteredList.length || (expanded && filteredList.length > INITIAL_MOBILE_SHOW));
-  const resultNote = isUnfiltered ? '' : c.matchCount(filteredList.length);
+  const resultNote =
+    isUnfiltered && !asMainPage ? '' : c.matchCount(filteredList.length);
 
   const catButtons: { key: 'all' | HomeActivity['categoryKey']; label: string }[] = [
     { key: 'all', label: c.allCat },
@@ -174,11 +177,16 @@ export default function PosterWall({
   let cardIndex = 0;
 
   return (
-    <section className="wall-section" id="activities" aria-label={c.activitiesTitle}>
+    <section
+      className={`wall-section${asMainPage ? ' wall-section-page' : ''}`}
+      id="activities"
+      aria-label={c.activitiesTitle}
+    >
       <div className="content-wrap">
         <div className="section-head">
           <div className="section-head-left">
-            <h2>{c.activitiesTitle}</h2>
+            {asMainPage ? <h1>{c.activitiesTitle}</h1> : <h2>{c.activitiesTitle}</h2>}
+            {introText && <p className="section-head-intro">{introText}</p>}
           </div>
           <div className="head-controls">
             <div className="seg-group" role="group" aria-label={c.activitiesTitle}>
@@ -238,7 +246,7 @@ export default function PosterWall({
               placeholder={c.searchPlaceholder}
               aria-label={c.searchPlaceholder}
             />
-            {schoolFilter && (
+            {schoolFilter && onClearSchoolFilter && (
               <span className="active-school-pill">
                 <span>
                   {c.schoolFilterPrefix}
@@ -260,23 +268,29 @@ export default function PosterWall({
           {!filteredList.length ? (
             <p style={{ fontSize: 18, color: 'var(--ink-2)', padding: '24px 0' }}>{c.noMatch}</p>
           ) : (
-            rowsToRender.map((row, rIdx) => {
-              const sum = row.reduce((s, a) => s + itemRatio(a), 0);
-              const usable = wallW - (row.length - 1) * gap - row.length * CHROME_X;
-              const rawH = usable / sum;
-              const isTrailingShort = rIdx === rowsToRender.length - 1 && sum < targetSum * 0.82;
-              const rowH =
-                isTrailingShort || (row.length === 1 && sum < 1.2)
-                  ? Math.min(rawH, maxTrailingH)
-                  : rawH;
+            rowsToRender.map((row) => {
+              const rowClass = `wall-row align-${row.aligned}`;
+              const rowStyle = !isMobile
+                ? {
+                    columnGap:
+                      row.gapPct != null ? `${row.gapPct}%` : `${Math.round(row.gap)}px`,
+                  }
+                : undefined;
 
               return (
-                <div className="wall-row" key={row.map((x) => x.slug).join('|')}>
-                  {row.map((a) => {
+                <div
+                  className={rowClass}
+                  style={rowStyle}
+                  key={row.cards.map((x) => x.slug).join('|')}
+                >
+                  {row.cards.map((cardSpec) => {
+                    const a = bySlug.get(cardSpec.slug);
+                    if (!a) return null;
                     const idx = cardIndex++;
-                    const r = itemRatio(a);
+                    const r = posterAspectRatio(a);
                     const isWide = r >= 1.25;
-                    const cardW = isMobile ? undefined : r * rowH + CHROME_X;
+                    const isFeatured = a.prominence === 'featured';
+                    const tilt = isMobile ? 0 : cardTiltDeg(a.slug, idx);
                     const schoolsTxt =
                       a.schools.length > 3
                         ? `${a.schools.slice(0, 3).join('、')}${c.moreSchools(a.schools.length)}`
@@ -286,10 +300,11 @@ export default function PosterWall({
                       <a
                         key={a.slug}
                         href={a.href}
-                        className={`poster-card${a.categoryKey === 'only' ? ' is-tho' : ''}${isWide ? ' is-wide' : ''}`}
+                        className={`poster-card${a.categoryKey === 'only' ? ' is-tho' : ''}${isFeatured ? ' is-featured' : ''}${isWide ? ' is-wide' : ''}`}
                         style={{
-                          flex: cardW ? `0 0 ${cardW.toFixed(2)}px` : undefined,
+                          flex: isMobile ? undefined : `0 0 ${cardSpec.widthPct}%`,
                           ['--accent-shadow' as string]: accentShadow(a),
+                          ['--tilt' as string]: `${tilt}deg`,
                         }}
                       >
                         <div className={`poster-tab ${tabClass(a)}`}>

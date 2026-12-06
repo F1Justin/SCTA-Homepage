@@ -664,17 +664,27 @@
 .section-head-left {
   max-width: 640px;
 }
+.section-head h1,
 .section-head h2 {
   margin: 0;
   font: 700 clamp(32px, 3.2vw, 44px)/1.12 var(--serif);
   color: var(--ink);
 }
+.section-head-intro {
+  margin: 10px 0 0;
+  font: 400 16.5px/1.65 var(--sans);
+  color: var(--ink-2);
+}
 
-/* ============== ACT II: STRICT-CHRONOLOGICAL JUSTIFIED POSTER WALL ============== */
+/* ============== ACT II: SEMANTIC-AREA TEX POSTER WALL ============== */
 .wall-section {
   background: #F7F4ED;
   padding: clamp(64px, 7.5vw, 104px) var(--pad);
   border-bottom: 3px solid var(--ink);
+}
+.wall-section.wall-section-page {
+  padding-top: clamp(22px, 3vw, 38px);
+  border-bottom: none;
 }
 .head-controls {
   display: flex;
@@ -742,7 +752,7 @@
   gap: 10px;
 }
 .search-input {
-  min-height: 40px;
+  height: 40px;
   width: 220px;
   max-width: 100%;
   padding: 0 14px;
@@ -750,20 +760,23 @@
   border-radius: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 500 15px/1 var(--sans);
+  font: 500 15px/1.2 var(--sans);
+  box-sizing: border-box;
 }
 .search-input::placeholder {
   color: var(--ink-3);
 }
 .year-select {
-  min-height: 40px;
+  height: 40px;
   padding: 0 12px;
   border: 1.5px solid var(--ink);
   border-radius: 0;
-  background: var(--paper);
-  font: 700 15px/1 var(--sans);
+  background-color: var(--paper);
+  font: 700 15px/37px var(--sans);
   color: var(--ink);
   cursor: pointer;
+  box-sizing: border-box;
+  vertical-align: middle;
 }
 .active-school-pill {
   display: inline-flex;
@@ -787,12 +800,20 @@
 .poster-wall {
   display: flex;
   flex-direction: column;
-  gap: 38px;
+  gap: 44px;
 }
 .wall-row {
   display: flex;
-  align-items: stretch;
-  gap: 28px;
+  align-items: flex-start;
+  column-gap: 28px;
+}
+.wall-row.align-justify,
+.wall-row.align-left {
+  justify-content: flex-start;
+}
+.wall-row.align-space,
+.wall-row.align-center {
+  justify-content: center;
 }
 .poster-card {
   background: var(--paper);
@@ -805,17 +826,32 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 42%;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
 }
 .poster-card.is-tho {
   border-color: var(--crimson);
   box-shadow: 6px 6px 0 var(--crimson);
 }
+.poster-card.is-featured {
+  box-shadow: 7px 7px 0 var(--crimson);
+}
 .poster-card:hover,
 .poster-card:focus-visible {
-  transform: translate(-3px, -5px);
+  transform: rotate(0deg) translate(-3px, -5px);
   box-shadow: 10px 10px 0 var(--accent-shadow, var(--crimson));
   z-index: 4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster-card {
+    transform: none;
+    transition: none;
+  }
+  .poster-card:hover,
+  .poster-card:focus-visible {
+    transform: none;
+  }
 }
 .poster-tab {
   position: absolute;
@@ -1491,11 +1527,588 @@
   .site-colophon-inner { grid-template-columns: 1fr; }
 }
 
+/* ============== SHARED INNER PAGE EXHIBITION SURFACE ============== */
+.scta-page-surface {
+  --stone: #F2EEE6;
+  --stone-deep: #E8E2D6;
+  --paper: #FBF9F4;
+  --ink: #19161B;
+  --ink-2: #4A443D;
+  --ink-3: #6B6359;
+  --crimson: #990033;
+  --crimson-dark: #780028;
+  --wine: #990033;
+  --gold: #FFB310;
+  --sky: #56A0D3;
+  --rule: rgba(25, 22, 27, 0.16);
+  --deep-rule: rgba(25, 22, 27, 0.34);
+  --wash: #EAE4D8;
+  --muted: #5C554C;
+  --vi-ink: #19161B;
+  --vi-line: rgba(25, 22, 27, 0.22);
+  --vi-accent: #990033;
+  --vi-muted: #5C554C;
+  --vi-paper: #FBF9F4;
+  --vi-heading-font: var(--serif);
+  background: #F7F4ED;
+  color: var(--ink);
+  overflow-x: clip;
+}
+.page-crumb-wrap {
+  padding: 20px var(--pad) 0;
+}
+
+/* ============== POSTER VIEWER (ZERO-CROP ARCHITECTURAL MAT) ============== */
+.poster-viewer-trigger {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+  padding: 14px 14px 12px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.poster-viewer-trigger:hover,
+.poster-viewer-trigger:focus-visible {
+  transform: translate(-2px, -3px);
+  box-shadow: 10px 10px 0 var(--crimson);
+}
+.poster-viewer-frame {
+  width: 100%;
+  background: var(--stone-deep);
+  border: 1.5px solid rgba(25, 22, 27, 0.2);
+  overflow: hidden;
+}
+.poster-viewer-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.poster-viewer-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font: 600 13.5px/1.2 var(--sans);
+  color: var(--ink-2);
+}
+.poster-viewer-caption::after {
+  content: '↗';
+  font: 700 14px/1 var(--sans);
+  color: var(--crimson);
+}
+.poster-viewer-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 28px), 980px);
+  max-width: none;
+  max-height: min(calc(100dvh - 28px), 960px);
+  padding: 0;
+  border: 2.5px solid #19161B;
+  background: #FBF9F4;
+  color: #19161B;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+.poster-viewer-dialog::backdrop {
+  background: rgba(25, 22, 27, 0.86);
+}
+.poster-viewer-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.poster-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #19161B;
+  color: #F2EEE6;
+  border-bottom: 3px solid #990033;
+}
+.poster-viewer-close,
+.poster-viewer-open {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid rgba(242, 238, 230, 0.45);
+  background: transparent;
+  color: #F2EEE6;
+  font: 700 14px/1 var(--sans);
+  text-decoration: none;
+}
+.poster-viewer-close:hover,
+.poster-viewer-open:hover {
+  background: #990033;
+  border-color: #990033;
+  color: #FBF9F4;
+}
+.poster-viewer-stage {
+  min-height: 0;
+  overflow: auto;
+  padding: 18px;
+  background: #ECE7DC;
+}
+.poster-viewer-full {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+/* ============== ACTIVITY DETAIL PAGE (STICKY PORTRAIT + WIDE HERO) ============== */
+.detail-page {
+  padding: clamp(24px, 3.2vw, 44px) var(--pad) clamp(64px, 7vw, 96px);
+}
+.detail-special-wrap {
+  padding: 36px var(--pad) 72px;
+  border-top: 2px solid var(--ink);
+}
+.detail-backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  font: 700 15px/1.2 var(--sans);
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.14s, border-color 0.14s;
+}
+.detail-backlink:hover,
+.detail-backlink:focus-visible {
+  color: var(--crimson);
+  border-bottom-color: var(--crimson);
+}
+.detail-portrait-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 42%) minmax(0, 1fr);
+  gap: clamp(28px, 4.2vw, 56px);
+  align-items: stretch;
+}
+.detail-poster-col {
+  min-width: 0;
+}
+.detail-sticky {
+  position: sticky;
+  top: 92px;
+  margin: 0;
+}
+.detail-text-plaque {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+  padding: 14px;
+}
+.detail-main-col {
+  min-width: 0;
+}
+.detail-wide-hero {
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+.detail-wide-poster {
+  margin: 22px 0 0;
+}
+.detail-wide-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(28px, 4vw, 52px);
+  align-items: stretch;
+}
+.detail-wide-aside {
+  min-width: 0;
+}
+.detail-header {
+  margin-bottom: 22px;
+}
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.detail-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font: 700 13.5px/1 var(--sans);
+}
+.detail-title {
+  margin: 0;
+  font: 700 clamp(28px, 3.3vw, 44px)/1.18 var(--serif);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.detail-subtitle {
+  display: block;
+  margin-top: 6px;
+  font: 600 clamp(18px, 1.9vw, 24px)/1.35 var(--serif);
+  color: var(--ink-2);
+}
+.detail-original-link {
+  display: inline-block;
+  margin-top: 10px;
+  font: 500 14px/1.4 var(--sans);
+  color: var(--ink-3);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.detail-original-link:hover {
+  color: var(--crimson);
+}
+.detail-facts-plinth {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-top: 5px solid var(--crimson);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 20px 22px;
+  margin-bottom: 28px;
+}
+.detail-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 18px;
+  margin: 0;
+  font: 500 15.5px/1.55 var(--sans);
+}
+.detail-facts dt {
+  color: var(--ink-3);
+  font-weight: 700;
+  margin: 0;
+}
+.detail-facts dd {
+  color: var(--ink);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.detail-tz {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.detail-fact-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(25, 22, 27, 0.14);
+  font: 400 14.5px/1.6 var(--sans);
+  color: var(--ink-2);
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(25, 22, 27, 0.14);
+}
+.detail-reading {
+  max-width: none;
+  color: var(--ink);
+}
+.detail-reading img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 1.5px solid rgba(25, 22, 27, 0.18);
+  background: var(--paper);
+}
+.detail-section {
+  margin-top: 44px;
+  padding-top: 26px;
+  border-top: 2px solid var(--ink);
+}
+.detail-section-title {
+  margin: 0 0 18px;
+  font: 700 22px/1.25 var(--serif);
+  color: var(--ink);
+}
+.detail-club-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.detail-club-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  text-decoration: none;
+  color: var(--ink);
+  font: 700 15px/1.2 var(--sans);
+  transition: transform 0.14s, box-shadow 0.14s, color 0.14s;
+}
+.detail-club-chip:hover,
+.detail-club-chip:focus-visible {
+  transform: translate(-1px, -2px);
+  box-shadow: 5px 5px 0 var(--crimson);
+  color: var(--crimson);
+}
+.detail-club-crest {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.detail-prevnext {
+  margin-top: 52px;
+  padding-top: 24px;
+  border-top: 2.5px solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.detail-pn-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 20px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.detail-pn-card.is-next {
+  text-align: right;
+}
+.detail-pn-card:hover,
+.detail-pn-card:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--crimson);
+}
+.detail-pn-label {
+  font: 700 13.5px/1.2 var(--sans);
+  color: var(--crimson);
+}
+.detail-pn-card strong {
+  font: 700 18px/1.35 var(--serif);
+  color: var(--ink);
+}
+
+/* ============== UNCROPPED EVENT ROWS (SERIES & SCHOOL RELATED) ============== */
+.scta-event-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+.scta-event-row {
+  display: grid;
+  grid-template-columns: 102px 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 12px;
+  border-bottom: 1.5px solid rgba(25, 22, 27, 0.14);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.14s;
+}
+.scta-event-row:hover,
+.scta-event-row:focus-visible {
+  background: var(--stone-deep);
+}
+.scta-event-date {
+  font: 700 italic 16.5px/1.2 var(--latin);
+  color: var(--crimson);
+  font-variant-numeric: tabular-nums;
+}
+.scta-event-thumb-mat {
+  width: 72px;
+  height: 72px;
+  padding: 4px;
+  background: var(--paper);
+  border: 1.5px solid rgba(25, 22, 27, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.scta-event-thumb {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.scta-event-thumb-blank {
+  font: 700 11px/1.2 var(--sans);
+  color: var(--ink-3);
+  text-align: center;
+}
+.scta-event-info {
+  min-width: 0;
+}
+.scta-event-info strong {
+  display: block;
+  font: 700 18px/1.3 var(--serif);
+  color: var(--ink);
+}
+.scta-event-info span {
+  display: block;
+  margin-top: 3px;
+  font: 400 14px/1.4 var(--sans);
+  color: var(--ink-2);
+}
+
+/* ============== SCHOOLS DIRECTORY & SCHOOL DETAIL PAGES ============== */
+.schools-directory-page,
+.school-detail-page {
+  padding: clamp(24px, 3.2vw, 44px) var(--pad) clamp(68px, 7.5vw, 100px);
+}
+.schools-dir-head {
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+.schools-dir-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.schools-dir-btn {
+  min-height: 40px;
+  padding: 0 18px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.schools-dir-reset {
+  font: 700 14.5px/1 var(--sans);
+  color: var(--crimson);
+  text-decoration: underline;
+}
+.crest-tile-link {
+  text-decoration: none;
+  color: inherit;
+}
+.schools-dir-empty {
+  font: 500 18px/1.5 var(--sans);
+  color: var(--ink-2);
+  padding: 28px 0;
+}
+.school-detail-hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 2.5px solid var(--ink);
+}
+.school-detail-hero + .detail-section {
+  margin-top: 32px;
+  padding-top: 0;
+  border-top: none;
+}
+.school-detail-crest-box {
+  width: 152px;
+  height: 152px;
+  padding: 14px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.school-detail-crest {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.school-detail-kicker {
+  margin: 0 0 6px;
+  font: 700 14px/1.2 var(--sans);
+  color: var(--crimson);
+  letter-spacing: 0.06em;
+}
+.school-detail-hero h1 {
+  margin: 0;
+  font: 700 clamp(28px, 3.4vw, 44px)/1.15 var(--serif);
+  color: var(--ink);
+}
+.school-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+.school-group-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 18px 20px;
+}
+.school-group-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+}
+.school-group-card h3 {
+  margin: 0;
+  font: 700 18px/1.35 var(--serif);
+  color: var(--ink);
+}
+.school-group-qq {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: var(--stone-deep);
+  border: 1.5px solid var(--ink);
+  font: 700 14px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.school-group-qq b {
+  color: var(--crimson);
+}
+.school-group-card p {
+  margin: 0;
+  font: 400 15px/1.6 var(--sans);
+  color: var(--ink-2);
+}
+.school-no-contact {
+  font: 500 16px/1.6 var(--sans);
+  color: var(--ink-2);
+}
+
+@media (max-width: 960px) {
+  .detail-portrait-grid,
+  .detail-wide-body {
+    grid-template-columns: 1fr;
+  }
+  .detail-sticky {
+    position: static;
+  }
+  .detail-poster-col {
+    max-width: 520px;
+  }
+  .detail-wide-aside {
+    order: -1;
+  }
+}
+
 @media (max-width: 920px) {
   .site-nav { display: none; }
   .site-header .languages { border-left: none; padding-left: 0; }
-  .poster-wall { gap: 28px; }
-  .wall-row { gap: 20px; }
+  .poster-wall { gap: 32px; }
 }
 
 @media (max-width: 640px) {
@@ -1510,7 +2123,7 @@
   .site-nav-cta { padding: 7px 10px; font-size: 13px; }
   .field-wrap { height: 310px; }
   .wall-row { flex-direction: column; gap: 28px; }
-  .poster-card { width: 100% !important; flex: none !important; }
+  .poster-card { width: 100% !important; flex: none !important; transform: none; }
   .crest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .crest-tile { padding: 18px 10px 14px; gap: 10px; }
   .crest-stage { width: 108px; height: 108px; }
@@ -1520,6 +2133,17 @@
   .map-bar { flex-direction: column; align-items: stretch; width: 100%; min-width: 0; }
   .index-row { grid-template-columns: 92px 1fr; }
   .idx-cat { display: none; }
+  .detail-facts { grid-template-columns: 1fr; gap: 4px; }
+  .detail-facts dt { margin-top: 8px; }
+  .detail-facts dt:first-child { margin-top: 0; }
+  .detail-prevnext { grid-template-columns: 1fr; }
+  .detail-pn-card.is-next { text-align: left; }
+  .scta-event-row { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .scta-event-date { grid-column: 1 / -1; font-size: 14.5px; }
+  .scta-event-row .idx-cat { display: none; }
+  .school-detail-hero { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .school-detail-crest-box { width: 120px; height: 120px; }
+  .school-group-grid { grid-template-columns: 1fr; }
 }
 
 @media print {

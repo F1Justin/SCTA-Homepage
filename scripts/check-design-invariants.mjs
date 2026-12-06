@@ -1,0 +1,80 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const errors = [];
+
+// 1. Verify precomputed poster layout meets SCTA design invariants
+const layoutPath = path.join(root, 'src/data/poster-layout.generated.json');
+if (!fs.existsSync(layoutPath)) {
+  errors.push('Missing src/data/poster-layout.generated.json (run scripts/build-poster-layout.mjs)');
+} else {
+  const layout = JSON.parse(fs.readFileSync(layoutPath, 'utf8'));
+  const desktop = layout.profiles?.desktop;
+  if (!desktop?.rows?.length) {
+    errors.push('Desktop poster layout has no rows');
+  } else {
+    const flatSlugs = desktop.rows.flatMap((r) => r.cards.map((c) => c.slug));
+    if (flatSlugs.length !== layout.slugOrder.length) {
+      errors.push(`Desktop row card count (${flatSlugs.length}) !== slugOrder (${layout.slugOrder.length})`);
+    }
+    for (let i = 0; i < flatSlugs.length; i++) {
+      if (flatSlugs[i] !== layout.slugOrder[i]) {
+        errors.push(`Chronological order violated at index ${i}: ${flatSlugs[i]} vs ${layout.slugOrder[i]}`);
+        break;
+      }
+    }
+    for (const [idx, row] of desktop.rows.entries()) {
+      if (row.cards.length > 3) {
+        errors.push(`Desktop row ${idx + 1} has ${row.cards.length} cards (invariant: max 3 per row)`);
+      }
+    }
+    const bySlug = new Map(desktop.rows.flatMap((r) => r.cards.map((c) => [c.slug, c])));
+    const mingzhu = bySlug.get('mingzhuyan-2026');
+    const singleWideSlugs = [
+      '民俗幻想乡上海海关学院东方例会',
+      '临港东方例会01湖光幻想祭',
+      '上财东方例会01东方彩幽树-',
+    ];
+    if (mingzhu) {
+      for (const s of singleWideSlugs) {
+        const other = bySlug.get(s);
+        if (other && mingzhu.cardW / other.cardW < 1.35) {
+          errors.push(
+            `Prominence invariant failed: mingzhuyan-2026 (${mingzhu.cardW}px) should be clearly larger than single-school landscape ${s} (${other.cardW}px)`,
+          );
+        }
+      }
+    }
+  }
+}
+
+// 2. Verify no activity poster CSS rule uses object-fit: cover
+const editorialCss = fs.readFileSync(path.join(root, 'src/styles/editorial.css'), 'utf8');
+if (/\.event-thumb[\s\S]*?object-fit:\s*cover/.test(editorialCss)) {
+  errors.push('editorial.css .event-thumb must not use object-fit: cover');
+}
+const homeCss = fs.readFileSync(path.join(root, 'src/styles/home.css'), 'utf8');
+for (const sel of ['.poster-frame img', '.poster-viewer-img', '.scta-event-thumb']) {
+  const escaped = sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(escaped + '\\s*\\{[^}]*object-fit:\\s*cover');
+  if (re.test(homeCss)) {
+    errors.push(`home.css ${sel} must not use object-fit: cover`);
+  }
+}
+
+// 3. Verify detail page sticky columns stretch instead of align-items: start
+if (/\.detail-portrait-grid\s*\{[^}]*align-items:\s*start/.test(homeCss)) {
+  errors.push('home.css .detail-portrait-grid must use align-items: stretch so .detail-sticky works');
+}
+if (/\.detail-wide-body\s*\{[^}]*align-items:\s*start/.test(homeCss)) {
+  errors.push('home.css .detail-wide-body must use align-items: stretch so .detail-sticky works');
+}
+
+if (errors.length) {
+  console.error('Design invariant check FAILED:');
+  for (const e of errors) console.error(' -', e);
+  process.exit(1);
+}
+
+console.log('Design invariants verified: zero-crop CSS, strict chronological order, max 3/row, prominence separation, sticky grid alignment.');
