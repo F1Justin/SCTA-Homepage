@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { Locale } from '@/i18n/routing';
+import InteractiveCrest from '@/components/InteractiveCrest';
 import type { HomeActivity, HomeSchool } from './types';
 import { homeCopy } from './copy';
 
@@ -126,8 +127,14 @@ export default function SchoolCrestGallery({
             <div className="sm-layout">
               <div className="sm-crest-plinth">
                 <div className="sm-crest-top">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="sm-crest" src={activeSchool.logo} alt={activeSchool.name} />
+                  <InteractiveCrest
+                    schoolId={activeSchool.id}
+                    src={activeSchool.logo}
+                    alt={activeSchool.name}
+                    locale={locale}
+                    className="sm-crest"
+                    size={isCompact ? 196 : 224}
+                  />
                   <h3 className="sm-plinth-name" lang={activeSchool.contentLocale}>
                     {activeSchool.name}
                   </h3>

@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import SitePage from '@/components/layout/SitePage';
+import InteractiveCrest from '@/components/InteractiveCrest';
 import { notFound } from 'next/navigation';
 import { getSchools } from '@/data/schools';
 import { getActivitySummaries } from '@/lib/content';
@@ -84,13 +84,13 @@ export default async function SchoolPage({ params }: Props) {
 
           <header className="school-detail-hero">
             <div className="school-detail-crest-box">
-              <Image
-                unoptimized
+              <InteractiveCrest
+                schoolId={school.id}
                 src={school.logo}
-                width={140}
-                height={140}
-                alt=""
+                alt={school.name}
+                locale={locale}
                 className="school-detail-crest"
+                size={240}
               />
             </div>
             <div>
