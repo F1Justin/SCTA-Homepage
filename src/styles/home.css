@@ -101,6 +101,17 @@ html:lang(ja) {
 .scta-logo-crimson { fill: var(--logo-crimson); }
 .scta-logo-gold { fill: var(--logo-gold); }
 .scta-logo-sky { fill: var(--logo-sky); }
+@media (prefers-color-scheme: dark) {
+  .site-brand {
+    color: #FBF9F4;
+  }
+  .site-brand .scta-logo-wordmark,
+  .site-colophon .scta-logo-wordmark {
+    stroke: currentColor;
+    stroke-width: 0.35px;
+    paint-order: stroke fill;
+  }
+}
 
 /* ============== VIS-COMPLIANT GALLERY MASTHEAD HEADER ============== */
 .site-header {
@@ -1693,7 +1704,7 @@ html:lang(ja) {
     order: 2;
     height: 360px;
     width: 100%;
-    border-top: 2px solid rgba(25, 22, 27, 0.16);
+    border-top: 1.5px solid var(--rule-soft);
   }
   .hero-shell {
     order: 1;
@@ -1952,8 +1963,8 @@ html:lang(ja) {
 }
 .detail-text-plaque {
   background: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 7px 7px 0 var(--ink);
+  border: 2px solid var(--frame);
+  box-shadow: 7px 7px 0 var(--plinth-shadow);
   padding: 14px;
 }
 .detail-main-col {
@@ -1987,9 +1998,9 @@ html:lang(ja) {
   display: inline-flex;
   align-items: center;
   padding: 5px 12px;
-  border: 1.5px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-  font: 700 13.5px/1 var(--sans);
+  border: 1.5px solid var(--frame);
+  box-shadow: 2px 2px 0 var(--plinth-shadow);
+  font: 600 13.5px/1 var(--sans);
 }
 .detail-title {
   margin: 0;
@@ -2237,7 +2248,7 @@ html:lang(ja) {
 .schools-dir-btn {
   min-height: 40px;
   padding: 0 18px;
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--plinth-shadow);
 }
 .schools-dir-reset {
   font: 700 14.5px/1 var(--sans);
@@ -2256,9 +2267,9 @@ html:lang(ja) {
 .school-detail-hero {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding-bottom: 28px;
-  border-bottom: 2px solid var(--frame);
+  gap: clamp(24px, 3.5vw, 40px);
+  padding-bottom: 32px;
+  border-bottom: 1.5px solid var(--rule-soft);
 }
 .school-detail-hero + .detail-section {
   margin-top: 32px;
@@ -2266,12 +2277,12 @@ html:lang(ja) {
   border-top: none;
 }
 .school-detail-crest-box {
-  width: 152px;
-  height: 152px;
-  padding: 14px;
-  background: var(--paper);
-  border: 2px solid var(--frame);
-  box-shadow: 6px 6px 0 var(--plinth-shadow);
+  width: 240px;
+  height: 240px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2283,6 +2294,7 @@ html:lang(ja) {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.16));
 }
 .school-detail-kicker {
   margin: 0 0 6px;
@@ -2393,49 +2405,22 @@ html:lang(ja) {
   .scta-event-date { grid-column: 1 / -1; font-size: 14.5px; }
   .scta-event-row .idx-cat { display: none; }
   .school-detail-hero { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .school-detail-crest-box { width: 120px; height: 120px; }
+  .school-detail-crest-box { width: 172px; height: 172px; }
   .school-group-grid { grid-template-columns: 1fr; }
 }
 
-/* Dark-mode soft circular parchment vignette so university seals stay crisp with zero harsh white square stickers */
 @media (prefers-color-scheme: dark) {
-  .crest-stage {
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      rgba(232, 226, 215, 0.94) 0%,
-      rgba(232, 226, 215, 0.88) 60%,
-      rgba(232, 226, 215, 0) 74%
-    );
-    padding: 8px;
-    box-sizing: border-box;
-  }
   .crest-logo {
-    max-width: 96px;
-    max-height: 96px;
-    filter: none;
+    filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.48));
   }
-  .school-detail-crest-box {
-    background: #E8E2D7;
-    border-color: rgba(239, 234, 224, 0.24);
+  .school-detail-crest,
+  .sm-crest {
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
   }
-  .sm-crest,
-  .sfc-crest-wrap,
-  .detail-club-crest {
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      rgba(232, 226, 215, 0.94) 0%,
-      rgba(232, 226, 215, 0.86) 62%,
-      rgba(232, 226, 215, 0) 76%
-    );
-    padding: 5px;
-    box-sizing: border-box;
-  }
-  .detail-club-crest {
-    padding: 2px;
+  .qq-copy {
+    background: var(--stone-deep);
+    color: var(--ink);
+    border-color: var(--frame);
   }
   .scta-event-thumb {
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
