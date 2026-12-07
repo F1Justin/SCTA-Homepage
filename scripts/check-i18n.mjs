@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { parse, TYPE } from '@formatjs/icu-messageformat-parser';
 import { routing } from '../src/i18n/routing.ts';
+import { checkLocalizedContent } from './check-localized-content.mjs';
 
 function messageEntries(value, path = '') {
   if (typeof value === 'string' && value.trim()) return [[path, value]];
@@ -83,9 +84,17 @@ if (source) {
   }
 }
 
+let content;
+try {
+  content = checkLocalizedContent(dictionaries);
+} catch (error) {
+  errors.push(error.message);
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
   console.log(`${source.size} messages verified in ${routing.locales.join(', ')}`);
+  console.log('Content verified:', content);
 }

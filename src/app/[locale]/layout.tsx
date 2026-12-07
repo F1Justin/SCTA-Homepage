@@ -4,12 +4,14 @@ import type { Metadata, Viewport } from 'next';
 import { SITE_URL } from '@/i18n/metadata';
 import { routing } from '@/i18n/routing';
 import { setRouteLocale, type LocaleParams } from '@/i18n/route-locale';
-import AppHeader from '@/components/layout/AppHeader';
 import AppFooter from '@/components/layout/AppFooter';
 import SiteDocument from '@/components/layout/SiteDocument';
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#faf9f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#1d1b20' },
+  ],
   width: 'device-width',
   initialScale: 1,
 };
@@ -20,7 +22,7 @@ interface LocaleLayoutProps {
 }
 
 export function generateStaticParams() {
-  return routing.locales.map(locale => ({ locale }));
+  return routing.locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
@@ -30,7 +32,7 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
     metadataBase: new URL(SITE_URL),
     title: t('title'),
     description: t('description'),
-    keywords: ['东方Project', '東方Project', 'Touhou', '上海高校', '同人', '弹幕', '幻想乡', 'SCTA'],
+    keywords: t('keywords'),
     icons: {
       icon: [
         { url: '/icons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
@@ -38,7 +40,7 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
       ],
       apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
     },
-    manifest: '/manifest.json',
+    manifest: '/' + locale + '/manifest.webmanifest',
     appleWebApp: { capable: true, statusBarStyle: 'default', title: t('siteName') },
   };
 }
@@ -46,14 +48,13 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const locale = setRouteLocale((await params).locale);
 
-  const { nav, footer, errors } = await getMessages({ locale });
+  const { errors } = await getMessages({ locale });
 
   return (
     <SiteDocument locale={locale}>
-      <NextIntlClientProvider messages={{ nav, footer, errors }}>
-        <AppHeader />
-        <main className="min-h-screen">{children}</main>
-        <AppFooter />
+      <NextIntlClientProvider messages={{ errors }}>
+        {children}
+        <AppFooter locale={locale} />
       </NextIntlClientProvider>
     </SiteDocument>
   );

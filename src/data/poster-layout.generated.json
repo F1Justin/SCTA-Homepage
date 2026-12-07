@@ -1,0 +1,945 @@
+{
+  "generatedFromCount": 35,
+  "slugOrder": [
+    "东方雪华祭",
+    "第五届东方南堂界遇",
+    "lingang-th03",
+    "jiyouying-vi",
+    "华理-touhouparty02-虹彩月梨时",
+    "live-东方光华语-05",
+    "mingzhuyan-2026",
+    "live-东方光华语-04",
+    "第五届同济大学东方例会-东方济悠樱05",
+    "東方虹柒錄02-枫梅之行",
+    "东序佳荟幻录01",
+    "曹路三月精",
+    "第四届东方南堂界遇",
+    "第四届同济大学东方例会-东方济悠樱04",
+    "第二届临港例会-湖光幻想祭",
+    "华理-touhouparty01理想诗映花東",
+    "东方彩幽树175",
+    "live-东方光华语-03",
+    "上海松江东方高校联合例会东方华星祭",
+    "第二届东方明珠宴",
+    "東方虹柒錄-上海电子信息上海城建上海中侨上海立达東方联合例会",
+    "民俗幻想乡上海海关学院东方例会",
+    "上财东方例会15-东方彩幽树",
+    "第三届同济大学东方例会",
+    "临港东方例会01湖光幻想祭",
+    "live-東方光華語-02",
+    "上财东方例会01东方彩幽树-",
+    "第三届东方南堂界遇",
+    "第二届同济大学东方例会东方济悠樱",
+    "海域东方祭",
+    "上海高校东方only东方明珠宴",
+    "东方济悠樱",
+    "第二届东方南堂界遇",
+    "东方南堂界遇",
+    "live-东方光华语-01"
+  ],
+  "profiles": {
+    "desktop": {
+      "profile": "desktop",
+      "canonicalW": 1160,
+      "rows": [
+        {
+          "aligned": "justify",
+          "gap": 36.1,
+          "gapPct": 3.1121,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "东方雪华祭",
+              "cardW": 361.76,
+              "widthPct": 31.1862
+            },
+            {
+              "slug": "第五届东方南堂界遇",
+              "cardW": 362.02,
+              "widthPct": 31.2086
+            },
+            {
+              "slug": "lingang-th03",
+              "cardW": 364.02,
+              "widthPct": 31.381
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 22,
+          "gapPct": 1.8966,
+          "scale": 0.981,
+          "cards": [
+            {
+              "slug": "jiyouying-vi",
+              "cardW": 345.49,
+              "widthPct": 29.7836
+            },
+            {
+              "slug": "华理-touhouparty02-虹彩月梨时",
+              "cardW": 354.86,
+              "widthPct": 30.5914
+            },
+            {
+              "slug": "live-东方光华语-05",
+              "cardW": 415.65,
+              "widthPct": 35.8319
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 34.09,
+          "gapPct": 2.9388,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "mingzhuyan-2026",
+              "cardW": 764,
+              "widthPct": 65.8621
+            },
+            {
+              "slug": "live-东方光华语-04",
+              "cardW": 361.91,
+              "widthPct": 31.1991
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 49.97,
+          "gapPct": 4.3078,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "第五届同济大学东方例会-东方济悠樱05",
+              "cardW": 371.85,
+              "widthPct": 32.056
+            },
+            {
+              "slug": "東方虹柒錄02-枫梅之行",
+              "cardW": 326.52,
+              "widthPct": 28.1483
+            },
+            {
+              "slug": "东序佳荟幻录01",
+              "cardW": 361.7,
+              "widthPct": 31.181
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 37.17,
+          "gapPct": 3.2043,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "曹路三月精",
+              "cardW": 361.7,
+              "widthPct": 31.181
+            },
+            {
+              "slug": "第四届东方南堂界遇",
+              "cardW": 371.64,
+              "widthPct": 32.0379
+            },
+            {
+              "slug": "第四届同济大学东方例会-东方济悠樱04",
+              "cardW": 352.33,
+              "widthPct": 30.3733
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 22,
+          "gapPct": 1.8966,
+          "scale": 0.99,
+          "cards": [
+            {
+              "slug": "第二届临港例会-湖光幻想祭",
+              "cardW": 356.14,
+              "widthPct": 30.7017
+            },
+            {
+              "slug": "华理-touhouparty01理想诗映花東",
+              "cardW": 352.05,
+              "widthPct": 30.3491
+            },
+            {
+              "slug": "东方彩幽树175",
+              "cardW": 407.81,
+              "widthPct": 35.156
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 24.5,
+          "gapPct": 2.1121,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "live-东方光华语-03",
+              "cardW": 371.64,
+              "widthPct": 32.0379
+            },
+            {
+              "slug": "上海松江东方高校联合例会东方华星祭",
+              "cardW": 346.75,
+              "widthPct": 29.8922
+            },
+            {
+              "slug": "第二届东方明珠宴",
+              "cardW": 392.62,
+              "widthPct": 33.8466
+            }
+          ]
+        },
+        {
+          "aligned": "space",
+          "gap": 53,
+          "gapPct": 4.569,
+          "scale": 1.04,
+          "cards": [
+            {
+              "slug": "東方虹柒錄-上海电子信息上海城建上海中侨上海立达東方联合例会",
+              "cardW": 374.15,
+              "widthPct": 32.2543
+            },
+            {
+              "slug": "民俗幻想乡上海海关学院东方例会",
+              "cardW": 503.55,
+              "widthPct": 43.4095
+            }
+          ]
+        },
+        {
+          "aligned": "space",
+          "gap": 53,
+          "gapPct": 4.569,
+          "scale": 1.04,
+          "cards": [
+            {
+              "slug": "上财东方例会15-东方彩幽树",
+              "cardW": 440.83,
+              "widthPct": 38.0026
+            },
+            {
+              "slug": "第三届同济大学东方例会",
+              "cardW": 361.56,
+              "widthPct": 31.169
+            }
+          ]
+        },
+        {
+          "aligned": "space",
+          "gap": 53,
+          "gapPct": 4.569,
+          "scale": 1.04,
+          "cards": [
+            {
+              "slug": "临港东方例会01湖光幻想祭",
+              "cardW": 531.95,
+              "widthPct": 45.8578
+            },
+            {
+              "slug": "live-東方光華語-02",
+              "cardW": 386.29,
+              "widthPct": 33.3009
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 22,
+          "gapPct": 1.8966,
+          "scale": 0.902,
+          "cards": [
+            {
+              "slug": "上财东方例会01东方彩幽树-",
+              "cardW": 461.53,
+              "widthPct": 39.7871
+            },
+            {
+              "slug": "第三届东方南堂界遇",
+              "cardW": 326.37,
+              "widthPct": 28.1353
+            },
+            {
+              "slug": "第二届同济大学东方例会东方济悠樱",
+              "cardW": 328.1,
+              "widthPct": 28.2845
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 34.31,
+          "gapPct": 2.9578,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "海域东方祭",
+              "cardW": 361.91,
+              "widthPct": 31.1991
+            },
+            {
+              "slug": "上海高校东方only东方明珠宴",
+              "cardW": 367.56,
+              "widthPct": 31.6862
+            },
+            {
+              "slug": "东方济悠樱",
+              "cardW": 361.91,
+              "widthPct": 31.1991
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 31.09,
+          "gapPct": 2.6802,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "第二届东方南堂界遇",
+              "cardW": 361.7,
+              "widthPct": 31.181
+            },
+            {
+              "slug": "东方南堂界遇",
+              "cardW": 371.64,
+              "widthPct": 32.0379
+            },
+            {
+              "slug": "live-东方光华语-01",
+              "cardW": 364.48,
+              "widthPct": 31.4207
+            }
+          ]
+        }
+      ]
+    },
+    "narrow": {
+      "profile": "narrow",
+      "canonicalW": 960,
+      "rows": [
+        {
+          "aligned": "justify",
+          "gap": 18,
+          "gapPct": 1.875,
+          "scale": 0.99,
+          "cards": [
+            {
+              "slug": "东方雪华祭",
+              "cardW": 307.3,
+              "widthPct": 32.0104
+            },
+            {
+              "slug": "第五届东方南堂界遇",
+              "cardW": 307.52,
+              "widthPct": 32.0333
+            },
+            {
+              "slug": "lingang-th03",
+              "cardW": 309.18,
+              "widthPct": 32.2063
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 18,
+          "gapPct": 1.875,
+          "scale": 0.947,
+          "cards": [
+            {
+              "slug": "jiyouying-vi",
+              "cardW": 286.41,
+              "widthPct": 29.8344
+            },
+            {
+              "slug": "华理-touhouparty02-虹彩月梨时",
+              "cardW": 294.04,
+              "widthPct": 30.6292
+            },
+            {
+              "slug": "live-东方光华语-05",
+              "cardW": 343.54,
+              "widthPct": 35.7854
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 18,
+          "gapPct": 1.875,
+          "scale": 0.997,
+          "cards": [
+            {
+              "slug": "mingzhuyan-2026",
+              "cardW": 632.39,
+              "widthPct": 65.874
+            },
+            {
+              "slug": "live-东方光华语-04",
+              "cardW": 309.61,
+              "widthPct": 32.251
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 25.21,
+          "gapPct": 2.626,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "第五届同济大学东方例会-东方济悠樱05",
+              "cardW": 318.78,
+              "widthPct": 33.2062
+            },
+            {
+              "slug": "東方虹柒錄02-枫梅之行",
+              "cardW": 280.58,
+              "widthPct": 29.2271
+            },
+            {
+              "slug": "东序佳荟幻录01",
+              "cardW": 310.22,
+              "widthPct": 32.3146
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 18,
+          "gapPct": 1.875,
+          "scale": 0.992,
+          "cards": [
+            {
+              "slug": "曹路三月精",
+              "cardW": 307.84,
+              "widthPct": 32.0667
+            },
+            {
+              "slug": "第四届东方南堂界遇",
+              "cardW": 316.16,
+              "widthPct": 32.9333
+            },
+            {
+              "slug": "第四届同济大学东方例会-东方济悠樱04",
+              "cardW": 300,
+              "widthPct": 31.25
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 18,
+          "gapPct": 1.875,
+          "scale": 0.956,
+          "cards": [
+            {
+              "slug": "第二届临港例会-湖光幻想祭",
+              "cardW": 295.09,
+              "widthPct": 30.7385
+            },
+            {
+              "slug": "华理-touhouparty01理想诗映花東",
+              "cardW": 291.76,
+              "widthPct": 30.3917
+            },
+            {
+              "slug": "东方彩幽树175",
+              "cardW": 337.16,
+              "widthPct": 35.1208
+            }
+          ]
+        },
+        {
+          "aligned": "space",
+          "gap": 43,
+          "gapPct": 4.4792,
+          "scale": 1.04,
+          "cards": [
+            {
+              "slug": "live-东方光华语-03",
+              "cardW": 331.35,
+              "widthPct": 34.5156
+            },
+            {
+              "slug": "上海松江东方高校联合例会东方华星祭",
+              "cardW": 309.53,
+              "widthPct": 32.2427
+            }
+          ]
+        },
+        {
+          "aligned": "space",
+          "gap": 43,
+          "gapPct": 4.4792,
+          "scale": 1.04,
+          "cards": [
+            {
+              "slug": "第二届东方明珠宴",
+              "cardW": 349.74,
+              "widthPct": 36.4312
+            },
+            {
+              "slug": "東方虹柒錄-上海电子信息上海城建上海中侨上海立达東方联合例会",
+              "cardW": 320.93,
+              "widthPct": 33.4302
+            }
+          ]
+        },
+        {
+          "aligned": "space",
+          "gap": 43,
+          "gapPct": 4.4792,
+          "scale": 1.04,
+          "cards": [
+            {
+              "slug": "民俗幻想乡上海海关学院东方例会",
+              "cardW": 430.01,
+              "widthPct": 44.7927
+            },
+            {
+              "slug": "上财东方例会15-东方彩幽树",
+              "cardW": 377.14,
+              "widthPct": 39.2854
+            }
+          ]
+        },
+        {
+          "aligned": "space",
+          "gap": 43,
+          "gapPct": 4.4792,
+          "scale": 1.04,
+          "cards": [
+            {
+              "slug": "第三届同济大学东方例会",
+              "cardW": 310.32,
+              "widthPct": 32.325
+            },
+            {
+              "slug": "临港东方例会01湖光幻想祭",
+              "cardW": 453.95,
+              "widthPct": 47.2865
+            }
+          ]
+        },
+        {
+          "aligned": "space",
+          "gap": 43,
+          "gapPct": 4.4792,
+          "scale": 1.04,
+          "cards": [
+            {
+              "slug": "live-東方光華語-02",
+              "cardW": 331.17,
+              "widthPct": 34.4969
+            },
+            {
+              "slug": "上财东方例会01东方彩幽树-",
+              "cardW": 453.95,
+              "widthPct": 47.2865
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 18,
+          "gapPct": 1.875,
+          "scale": 0.991,
+          "cards": [
+            {
+              "slug": "第三届东方南堂界遇",
+              "cardW": 307.4,
+              "widthPct": 32.0208
+            },
+            {
+              "slug": "第二届同济大学东方例会东方济悠樱",
+              "cardW": 309.01,
+              "widthPct": 32.1885
+            },
+            {
+              "slug": "海域东方祭",
+              "cardW": 307.58,
+              "widthPct": 32.0396
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 18,
+          "gapPct": 1.875,
+          "scale": 0.987,
+          "cards": [
+            {
+              "slug": "上海高校东方only东方明珠宴",
+              "cardW": 311.2,
+              "widthPct": 32.4167
+            },
+            {
+              "slug": "东方济悠樱",
+              "cardW": 306.49,
+              "widthPct": 31.926
+            },
+            {
+              "slug": "第二届东方南堂界遇",
+              "cardW": 306.31,
+              "widthPct": 31.9073
+            }
+          ]
+        },
+        {
+          "aligned": "left",
+          "gap": 26,
+          "gapPct": 2.7083,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "东方南堂界遇",
+              "cardW": 318.6,
+              "widthPct": 33.1875
+            },
+            {
+              "slug": "live-东方光华语-01",
+              "cardW": 312.57,
+              "widthPct": 32.5594
+            }
+          ]
+        }
+      ]
+    },
+    "tablet": {
+      "profile": "tablet",
+      "canonicalW": 720,
+      "rows": [
+        {
+          "aligned": "justify",
+          "gap": 56,
+          "gapPct": 7.7778,
+          "scale": 1.052,
+          "cards": [
+            {
+              "slug": "东方雪华祭",
+              "cardW": 331.88,
+              "widthPct": 46.0944
+            },
+            {
+              "slug": "第五届东方南堂界遇",
+              "cardW": 332.12,
+              "widthPct": 46.1278
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 56,
+          "gapPct": 7.7778,
+          "scale": 1.063,
+          "cards": [
+            {
+              "slug": "lingang-th03",
+              "cardW": 337.33,
+              "widthPct": 46.8514
+            },
+            {
+              "slug": "jiyouying-vi",
+              "cardW": 326.67,
+              "widthPct": 45.3708
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 35.88,
+          "gapPct": 4.9833,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "华理-touhouparty02-虹彩月梨时",
+              "cardW": 315.45,
+              "widthPct": 43.8125
+            },
+            {
+              "slug": "live-东方光华语-05",
+              "cardW": 368.66,
+              "widthPct": 51.2028
+            }
+          ]
+        },
+        {
+          "aligned": "center",
+          "gap": 0,
+          "gapPct": 0,
+          "scale": 1.173,
+          "cards": [
+            {
+              "slug": "mingzhuyan-2026",
+              "cardW": 720,
+              "widthPct": 100
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 56,
+          "gapPct": 7.7778,
+          "scale": 1.038,
+          "cards": [
+            {
+              "slug": "live-东方光华语-04",
+              "cardW": 327.57,
+              "widthPct": 45.4958
+            },
+            {
+              "slug": "第五届同济大学东方例会-东方济悠樱05",
+              "cardW": 336.43,
+              "widthPct": 46.7264
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 56,
+          "gapPct": 7.7778,
+          "scale": 1.106,
+          "cards": [
+            {
+              "slug": "東方虹柒錄02-枫梅之行",
+              "cardW": 315.3,
+              "widthPct": 43.7917
+            },
+            {
+              "slug": "东序佳荟幻录01",
+              "cardW": 348.7,
+              "widthPct": 48.4306
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 56,
+          "gapPct": 7.7778,
+          "scale": 1.039,
+          "cards": [
+            {
+              "slug": "曹路三月精",
+              "cardW": 327.57,
+              "widthPct": 45.4958
+            },
+            {
+              "slug": "第四届东方南堂界遇",
+              "cardW": 336.43,
+              "widthPct": 46.7264
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 56,
+          "gapPct": 7.7778,
+          "scale": 1.069,
+          "cards": [
+            {
+              "slug": "第四届同济大学东方例会-东方济悠樱04",
+              "cardW": 328.59,
+              "widthPct": 45.6375
+            },
+            {
+              "slug": "第二届临港例会-湖光幻想祭",
+              "cardW": 335.41,
+              "widthPct": 46.5847
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 51.48,
+          "gapPct": 7.15,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "华理-touhouparty01理想诗映花東",
+              "cardW": 310.08,
+              "widthPct": 43.0667
+            },
+            {
+              "slug": "东方彩幽树175",
+              "cardW": 358.44,
+              "widthPct": 49.7833
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 56,
+          "gapPct": 7.7778,
+          "scale": 1.06,
+          "cards": [
+            {
+              "slug": "live-东方光华语-03",
+              "cardW": 343.32,
+              "widthPct": 47.6833
+            },
+            {
+              "slug": "上海松江东方高校联合例会东方华星祭",
+              "cardW": 320.68,
+              "widthPct": 44.5389
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 56,
+          "gapPct": 7.7778,
+          "scale": 1.013,
+          "cards": [
+            {
+              "slug": "第二届东方明珠宴",
+              "cardW": 346.29,
+              "widthPct": 48.0958
+            },
+            {
+              "slug": "東方虹柒錄-上海电子信息上海城建上海中侨上海立达東方联合例会",
+              "cardW": 317.71,
+              "widthPct": 44.1264
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 16,
+          "gapPct": 2.2222,
+          "scale": 0.892,
+          "cards": [
+            {
+              "slug": "民俗幻想乡上海海关学院东方例会",
+              "cardW": 375.09,
+              "widthPct": 52.0958
+            },
+            {
+              "slug": "上财东方例会15-东方彩幽树",
+              "cardW": 328.91,
+              "widthPct": 45.6819
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 16,
+          "gapPct": 2.2222,
+          "scale": 0.942,
+          "cards": [
+            {
+              "slug": "第三届同济大学东方例会",
+              "cardW": 285.74,
+              "widthPct": 39.6861
+            },
+            {
+              "slug": "临港东方例会01湖光幻想祭",
+              "cardW": 418.26,
+              "widthPct": 58.0917
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 16,
+          "gapPct": 2.2222,
+          "scale": 0.917,
+          "cards": [
+            {
+              "slug": "live-東方光華語-02",
+              "cardW": 296.86,
+              "widthPct": 41.2306
+            },
+            {
+              "slug": "上财东方例会01东方彩幽树-",
+              "cardW": 407.14,
+              "widthPct": 56.5472
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 56,
+          "gapPct": 7.7778,
+          "scale": 1.05,
+          "cards": [
+            {
+              "slug": "第三届东方南堂界遇",
+              "cardW": 331.13,
+              "widthPct": 45.9903
+            },
+            {
+              "slug": "第二届同济大学东方例会东方济悠樱",
+              "cardW": 332.87,
+              "widthPct": 46.2319
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 56,
+          "gapPct": 7.7778,
+          "scale": 1.044,
+          "cards": [
+            {
+              "slug": "海域东方祭",
+              "cardW": 329.47,
+              "widthPct": 45.7597
+            },
+            {
+              "slug": "上海高校东方only东方明珠宴",
+              "cardW": 334.53,
+              "widthPct": 46.4625
+            }
+          ]
+        },
+        {
+          "aligned": "justify",
+          "gap": 56,
+          "gapPct": 7.7778,
+          "scale": 1.053,
+          "cards": [
+            {
+              "slug": "东方济悠樱",
+              "cardW": 332.1,
+              "widthPct": 46.125
+            },
+            {
+              "slug": "第二届东方南堂界遇",
+              "cardW": 331.9,
+              "widthPct": 46.0972
+            }
+          ]
+        },
+        {
+          "aligned": "left",
+          "gap": 24,
+          "gapPct": 3.3333,
+          "scale": 1,
+          "cards": [
+            {
+              "slug": "东方南堂界遇",
+              "cardW": 323.83,
+              "widthPct": 44.9764
+            },
+            {
+              "slug": "live-东方光华语-01",
+              "cardW": 317.68,
+              "widthPct": 44.1222
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

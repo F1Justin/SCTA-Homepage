@@ -85,6 +85,16 @@
   height: auto;
 }
 
+.eventTitle {
+  font: 700 clamp(2.4rem, 5.3vw, 4.75rem) / 1.06 var(--vi-serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.edition:lang(en) {
+  letter-spacing: .055em;
+}
+
 .quote {
   margin-top: clamp(1.35rem, 3vw, 2.5rem);
   font: 600 clamp(1.25rem, 2.3vw, 2.2rem) / 1.6 var(--vi-serif);
@@ -102,8 +112,10 @@
   font-variant-numeric: tabular-nums;
 }
 
-.event time span {
-  margin-left: .25em;
+.quote:lang(en) {
+  font-size: clamp(1.1rem, 1.85vw, 1.65rem);
+  line-height: 1.45;
+  letter-spacing: 0;
 }
 
 .event p {
@@ -235,6 +247,11 @@
 .storyTitle h2 {
   font: 700 clamp(3.5rem, 7.8vw, 7rem) / 1.08 var(--vi-serif);
   letter-spacing: .04em;
+}
+
+.storyTitle:lang(en) h2 {
+  font-size: clamp(2.25rem, 5vw, 4.375rem);
+  letter-spacing: -.035em;
 }
 
 .storyText {

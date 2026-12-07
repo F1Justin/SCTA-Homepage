@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useRef, useState, type MouseEvent } from 'react';
+import ImageLightbox from '@/components/ImageLightbox';
 import styles from './jiyouying-vi.module.css';
 
 interface ArtworkViewerProps {
@@ -32,13 +33,13 @@ export default function ArtworkViewer({
   close,
 }: ArtworkViewerProps) {
   const trigger = useRef<HTMLAnchorElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
   function showArtwork(event: MouseEvent<HTMLAnchorElement>) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.current?.showModal) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
     event.preventDefault();
-    dialog.current.showModal();
     setOpen(true);
   }
 
@@ -46,7 +47,14 @@ export default function ArtworkViewer({
     <>
       <a ref={trigger} href={original} className={styles.artworkLink} onClick={showArtwork}>
         <div className={[styles.artworkThumb, treatment].filter(Boolean).join(' ')}>
-          <Image src={thumbnail} alt="" width={thumbnailWidth} height={thumbnailHeight} sizes={sizes} />
+          <Image
+            src={thumbnail}
+            alt=""
+            width={thumbnailWidth}
+            height={thumbnailHeight}
+            sizes={sizes}
+            unoptimized
+          />
         </div>
         <span className={styles.artworkLabel}>
           {title}
@@ -54,25 +62,15 @@ export default function ArtworkViewer({
         </span>
       </a>
 
-      <dialog
-        ref={dialog}
-        aria-label={title}
-        className={styles.artworkDialog}
+      <ImageLightbox
+        image={open ? { src: original, alt: title, width: originalWidth, height: originalHeight } : null}
+        closeLabel={close}
+        openOriginalLabel={openOriginal}
         onClose={() => {
           setOpen(false);
           trigger.current?.focus({ preventScroll: true });
         }}
-      >
-        <div className={styles.dialogBar}>
-          <button type="button" onClick={() => dialog.current?.close()}>{close}</button>
-          <a href={original} target="_blank" rel="noreferrer">{openOriginal}</a>
-        </div>
-        {open ? (
-          <div className={styles.zoomScroll} tabIndex={0} role="region" aria-label={title}>
-            <Image src={original} alt={title} width={originalWidth} height={originalHeight} unoptimized />
-          </div>
-        ) : null}
-      </dialog>
+      />
     </>
   );
 }

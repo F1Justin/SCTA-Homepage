@@ -1,13 +1,19 @@
 'use client';
-
-import { useTranslations } from 'next-intl';
-
+import { useLocale, useTranslations } from 'next-intl';
+import { getPathname } from '@/i18n/navigation';
+import type { Locale } from '@/i18n/routing';
 export default function RouteError({ reset }: { reset: () => void }) {
-  const t = useTranslations('errors');
+  const t = useTranslations('errors'),
+    locale = useLocale() as Locale;
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 px-4 text-center">
-      <h1 className="text-xl font-medium dark:text-white">{t('failed')}</h1>
-      <button type="button" className="btn-primary" onClick={reset}>{t('retry')}</button>
-    </div>
+    <main className="wrap error-page" id="main">
+      <a className="wordmark" href={getPathname({ locale, href: '/' })}>
+        SCTA
+      </a>
+      <h1>{t('failed')}</h1>
+      <button type="button" className="ink-button" onClick={reset}>
+        {t('retry')}
+      </button>
+    </main>
   );
 }

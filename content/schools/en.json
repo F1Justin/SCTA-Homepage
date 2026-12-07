@@ -1,0 +1,354 @@
+{
+  "fudan": {
+    "name": "Fudan University",
+    "groups": {
+      "305785855": {
+        "name": "An Ordinary FDU Touhou Group",
+        "description": "FDU’s ordinary Touhou group."
+      },
+      "570042132": {
+        "name": "Touhou Guanghuayu Visitors",
+        "description": "Chat for Fudan University’s Touhou gathering."
+      }
+    }
+  },
+  "sjtu": {
+    "name": "Shanghai Jiao Tong University",
+    "groups": {
+      "326840538": {
+        "name": "Scarlet Joyful Touhou Univ.",
+        "description": "The public group. Undercover fans from all corners are welcome to come and chat~~"
+      },
+      "471319153": {
+        "name": "Touhou Nantang Jieyu Visitor Group",
+        "description": "Visitor group for SJTU Nantang Jieyu gatherings"
+      },
+      "686922858": {
+        "name": "FZ Western Culture Exchange",
+        "description": "The inner circle, meow. Students and alumni, come hang out~~"
+      }
+    }
+  },
+  "tongji": {
+    "name": "Tongji University",
+    "groups": {
+      "895825069": {
+        "name": "Tongji University ❀ Jiyouying",
+        "description": "Chat for Tongji University’s Touhou Project gathering."
+      },
+      "928225852": {
+        "name": "Gensokyo Universal Gravitation",
+        "description": "Generally open to Tongji students only. Welcome aboard ✧٩(ˊωˋ*)و✧ If searching the group number doesn’t work, try the Gensokyo ‖ Universal Gravitation gathering chat or this invitation link: https://qm.qq.com/q/WEdL13t6mI"
+      }
+    }
+  },
+  "shu": {
+    "name": "Shanghai University",
+    "groups": {
+      "805604480": {
+        "name": "Shanghai University Touhou Culture Forum",
+        "description": "Open to Shanghai University students, with a few exceptions. Official website: sdygroup.xyz"
+      }
+    }
+  },
+  "shiep": {
+    "name": "Shanghai University of Electric Power",
+    "groups": {
+      "513758886": {
+        "name": "Palace of the Earth Spirits Tokamak Lab",
+        "description": "For students at this university. If you have special circumstances, mention them in your join request."
+      }
+    }
+  },
+  "usst": {
+    "name": "University of Shanghai for Science and Technology",
+    "groups": {
+      "910755656": {
+        "name": "USST Touhou Chat",
+        "description": "A place for USST Touhou fans to chat."
+      }
+    }
+  },
+  "dhu": {
+    "name": "Donghua University",
+    "groups": {
+      "511594207": {
+        "name": "Donghua / Songjiang Touhou Beer Hall",
+        "description": "A chat for Touhou fans in Songjiang University Town, formerly the Donghua Touhou Project Fan Club."
+      },
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
+      }
+    }
+  },
+  "ecust": {
+    "name": "East China University of Science and Technology",
+    "groups": {
+      "547764191": {
+        "name": "ECUST Touhou Group",
+        "description": "The group organizer arranges occasional outings to Huanzou concerts and meetups to play the board game Zhuimeng Dongfangquan. Come join us!"
+      },
+      "1070148070": {
+        "name": "ECUST TouhouParty Event Group",
+        "description": "Visitor group for ECUST Touhou gatherings"
+      }
+    }
+  },
+  "shnu": {
+    "name": "Shanghai Normal University",
+    "groups": {
+      "459538957": {
+        "name": "Haisi Road Terakoya",
+        "description": "Welcome to Shanghai Normal University’s Gengakudan!"
+      }
+    }
+  },
+  "sit": {
+    "name": "Shanghai Institute of Technology",
+    "groups": {
+      "1043620753": {
+        "name": "Eiki Touhou Project",
+        "description": "Everyone’s welcome to join."
+      }
+    }
+  },
+  "ecnu": {
+    "name": "East China Normal University",
+    "groups": {
+      "833917518": {
+        "name": "ECNU Touhou Fan Chat",
+        "description": "Welcome to the ECNU Touhou chat!"
+      }
+    }
+  },
+  "shufe": {
+    "name": "Shanghai University of Finance and Economics",
+    "groups": {
+      "591679113": {
+        "name": "SUFE Touhou-Brand Mochi Factory and Lao Huang Fan Club",
+        "description": "Fellow Touhou fans at SUFE, come join us!"
+      },
+      "950687679": {
+        "name": "SUFE Touhou Gathering",
+        "description": "Chat for the SUFE Touhou gathering."
+      }
+    }
+  },
+  "ecupl": {
+    "name": "East China University of Political Science and Law",
+    "groups": {
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
+      },
+      "2167037234": {
+        "name": "Fengyi Huameng | ECUPL Touhou Chat",
+        "description": "Fans at ECUPL and other universities are welcome to drop by!"
+      }
+    }
+  },
+  "shou": {
+    "name": "Shanghai Ocean University",
+    "groups": {
+      "586928891": {
+        "name": "Touhou Project on the Water",
+        "description": "A laid-back place to settle in and chat. Welcome!"
+      },
+      "1045140617": {
+        "name": "Lingang Lake of Illusions Visitor Group",
+        "description": "Visitor group for Lingang campus Touhou gatherings"
+      }
+    }
+  },
+  "shmtu": {
+    "name": "Shanghai Maritime University",
+    "groups": {
+      "457747541": {
+        "name": "Shenqu Manga Association Touhou Club | Shanghai Aihai Si Fantasy Ensemble",
+        "description": "Welcome, Maritime Touhou fans! We hold a small Touhou Party every week and have our own doujin circle, the Witches’ Secret Clubhouse."
+      },
+      "1045140617": {
+        "name": "Lingang Lake of Illusions Visitor Group",
+        "description": "Visitor group for Lingang campus Touhou gatherings"
+      }
+    }
+  },
+  "shcc": {
+    "name": "Shanghai Customs College",
+    "groups": {
+      "670856523": {
+        "name": "Customs College Touhou Newcomers’ Training Camp",
+        "description": "Open to Shanghai Customs College students on any campus, students from other schools based on the Zhangjiang campus, and students whose schools are in Beicai or Zhangjiang."
+      }
+    }
+  },
+  "lixin": {
+    "name": "Shanghai Lixin University of Accounting and Finance",
+    "groups": {
+      "698534855": {
+        "name": "Gensokyo Overload",
+        "description": "Lixin’s Touhou group used to be packed. These days QQ feels like a single-player game QAQ. Fellow Lixin students and alumni, come make Lixin great again (scratch that). Undercover fans can join too (shh)."
+      }
+    }
+  },
+  "sues": {
+    "name": "Shanghai Dianji University",
+    "groups": {
+      "993840410": {
+        "name": "Shanghai Dianji University Touhou Project Fan Club",
+        "description": "Friends from any campus are welcome to go undercover and lurk. Even better if you’re a Dianji student!"
+      }
+    }
+  },
+  "sandau": {
+    "name": "Sanda University",
+    "groups": {
+      "763759124": {
+        "name": "Sanda Touhou Group | Miho-ya Circle",
+        "description": "Come chat with fellow Touhou fans at Sanda University!"
+      }
+    }
+  },
+  "gench": {
+    "name": "Shanghai Jian Qiao University",
+    "groups": {
+      "171782589": {
+        "name": "Bridge Brick Touhou Club",
+        "description": "The Touhou Project fan club at Shanghai Jian Qiao University. Touhou fans are welcome, undercover ones too."
+      }
+    }
+  },
+  "shupl": {
+    "name": "Shanghai University of Political Science and Law",
+    "groups": {
+      "490567412": {
+        "name": "Moonlit Gensokyo",
+        "description": "Welcome, fellow washed-up Touhou fans (ha)! Find someone for a photo shoot, an anime convention or a concert. If anyone can actually get tickets, that is!"
+      },
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
+      }
+    }
+  },
+  "sues-engineering": {
+    "name": "Shanghai University of Engineering Science",
+    "groups": {
+      "974334274": {
+        "name": "SUES Touhou Fan Club",
+        "description": "Welcome to the Shanghai University of Engineering Science Touhou Fan Club."
+      },
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
+      }
+    }
+  },
+  "suibe": {
+    "name": "Shanghai University of International Business and Economics",
+    "groups": {
+      "914878315": {
+        "name": "SUIBE Touhou Fan Club",
+        "description": "Rounding up SUIBE’s undercover Touhou fans!"
+      },
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
+      }
+    }
+  },
+  "shanghaitech": {
+    "name": "ShanghaiTech University",
+    "groups": {
+      "█████████": {
+        "name": "Tieke’s Unlicensed Cab",
+        "description": "ShanghaiTech’s Touhou fan club ☆~ For ShanghaiTech students only. Find our group number in the shared group directory in the student life handbook. The main campus chats have the handbook link in their announcements."
+      }
+    }
+  },
+  "joint-colleges": {
+    "name": "Shanghai Technical Institute of Electronics & Information, Shanghai Zhongqiao Vocational and Technical University, Shanghai Urban Construction Vocational College & Shanghai Lida University",
+    "groups": {
+      "117933986": {
+        "name": "Touhou Base | Electronics, Urban Construction, Zhongqiao and Lida",
+        "description": "Touhou fans from our campuses, come have a chat!"
+      },
+      "1038925807": {
+        "name": "Touhou Hongqilu Visitor Hub",
+        "description": "Chat for the four colleges’ joint Touhou gathering."
+      }
+    }
+  },
+  "sbs": {
+    "name": "Shanghai Business School",
+    "groups": {
+      "1040936221": {
+        "name": "Dongxu Jiahui Event Group",
+        "description": "Visitor group for the Xuhui six-university joint gathering"
+      }
+    }
+  },
+  "shzq": {
+    "name": "Shanghai Zhongqiao Vocational and Technical University",
+    "groups": {
+      "240733648": {
+        "name": "SHZQ Touhou Group",
+        "description": "Shanghai Zhongqiao Vocational and Technical University campus Touhou group"
+      }
+    }
+  },
+  "sisu": {
+    "name": "Shanghai International Studies University",
+    "groups": {
+      "976101878": {
+        "name": "Songjiang Joint Gathering Visitor Group",
+        "description": "Visitor group for Songjiang joint gatherings (Huaxingji / Xuehuaji)"
+      },
+      "1064822274": {
+        "name": "SISU Institute for International Touhou Studies",
+        "description": "An unofficial SISU Touhou chat started by a few students who enrolled in 2025. Everyone at SISU is welcome!"
+      }
+    }
+  },
+  "sumhs": {
+    "name": "Shanghai University of Medicine & Health Sciences",
+    "groups": {
+      "1048559132": {
+        "name": "SUMHS Touhou Project Circle",
+        "description": "Shanghai University of Medicine & Health Sciences campus Touhou group"
+      }
+    }
+  },
+  "sisu-xianda": {
+    "name": "Xianda College of SISU",
+    "groups": {
+      "1057600633": {
+        "name": "Xianda College Touhou Project Fan Chat",
+        "description": "A chat for Touhou Project fans at Xianda College of Shanghai International Studies University."
+      }
+    }
+  },
+  "sspu": {
+    "name": "Shanghai Polytechnic University",
+    "groups": {
+      "220249211": {
+        "name": "Pudong Three-Campus Caolu Event Group",
+        "description": "Joint gathering visitor group for the three Pudong campuses"
+      },
+      "1044745272": {
+        "name": "SSPU Gensokyo (Under Construction)",
+        "description": "Shanghai Polytechnic University Touhou group"
+      }
+    }
+  },
+  "sus": {
+    "name": "Shanghai University of Sport",
+    "groups": {
+      "2160056139": {
+        "name": "Shanghai Hong Meiling University of Sport",
+        "description": "Shanghai University of Sport Touhou group"
+      }
+    }
+  }
+}

@@ -13,17 +13,21 @@ export function siteUrl(locale: Locale, pathname: string) {
 
 export function alternateUrls(pathname: string) {
   return {
-    ...Object.fromEntries(routing.locales.map(locale => [locale, siteUrl(locale, pathname)])),
+    ...Object.fromEntries(routing.locales.map((locale) => [locale, siteUrl(locale, pathname)])),
     'x-default': siteUrl(routing.defaultLocale, pathname),
   };
 }
 
-export async function pageMetadata(locale: Locale, pathname: string, options: {
-  title?: string;
-  description?: string;
-  image?: string;
-  hidden?: boolean;
-} = {}): Promise<Metadata> {
+export async function pageMetadata(
+  locale: Locale,
+  pathname: string,
+  options: {
+    title?: string;
+    description?: string;
+    image?: string;
+    hidden?: boolean;
+  } = {},
+): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'metadata' });
   const siteName = t('siteName');
   const title = options.title ? `${options.title} | ${siteName}` : t('title');
@@ -31,7 +35,7 @@ export async function pageMetadata(locale: Locale, pathname: string, options: {
   const canonical = siteUrl(locale, pathname);
   const image = options.image
     ? { url: options.image, alt: options.title ?? siteName }
-    : { url: '/Logos/上海.png', width: 2989, height: 4094, alt: siteName };
+    : { url: '/icons/scta-share.png', width: 1200, height: 630, alt: siteName };
 
   return {
     title,
@@ -41,7 +45,9 @@ export async function pageMetadata(locale: Locale, pathname: string, options: {
       type: 'website',
       url: canonical,
       locale: openGraphLocales[locale],
-      alternateLocale: routing.locales.filter(other => other !== locale).map(other => openGraphLocales[other]),
+      alternateLocale: routing.locales
+        .filter((other) => other !== locale)
+        .map((other) => openGraphLocales[other]),
       siteName,
       title,
       description,

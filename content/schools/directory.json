@@ -1,0 +1,242 @@
+[
+  {
+    "id": "fudan",
+    "logo": "/School-Logos/复旦大学.webp",
+    "groups": [
+      "305785855",
+      "570042132"
+    ]
+  },
+  {
+    "id": "sjtu",
+    "logo": "/School-Logos/上海交通大学.webp",
+    "groups": [
+      "326840538",
+      "686922858",
+      "471319153"
+    ]
+  },
+  {
+    "id": "tongji",
+    "logo": "/School-Logos/同济大学.webp",
+    "groups": [
+      "928225852",
+      "895825069"
+    ]
+  },
+  {
+    "id": "shu",
+    "logo": "/School-Logos/上海大学.webp",
+    "groups": [
+      "805604480"
+    ]
+  },
+  {
+    "id": "shiep",
+    "logo": "/School-Logos/上海电力大学.webp",
+    "groups": [
+      "513758886"
+    ]
+  },
+  {
+    "id": "usst",
+    "logo": "/School-Logos/上海理工大学.webp",
+    "groups": [
+      "910755656"
+    ]
+  },
+  {
+    "id": "dhu",
+    "logo": "/School-Logos/东华大学.webp",
+    "groups": [
+      "511594207",
+      "976101878"
+    ]
+  },
+  {
+    "id": "ecust",
+    "logo": "/School-Logos/华东理工大学.webp",
+    "groups": [
+      "547764191",
+      "1070148070"
+    ]
+  },
+  {
+    "id": "shnu",
+    "logo": "/School-Logos/上海师范大学.webp",
+    "groups": [
+      "459538957"
+    ]
+  },
+  {
+    "id": "sit",
+    "logo": "/School-Logos/上海应用技术大学.webp",
+    "groups": [
+      "1043620753"
+    ]
+  },
+  {
+    "id": "ecnu",
+    "logo": "/School-Logos/华东师范大学.webp",
+    "groups": [
+      "833917518"
+    ]
+  },
+  {
+    "id": "shufe",
+    "logo": "/School-Logos/上海财经大学.webp",
+    "groups": [
+      "591679113",
+      "950687679"
+    ]
+  },
+  {
+    "id": "ecupl",
+    "logo": "/School-Logos/华东政法大学.webp",
+    "groups": [
+      "2167037234",
+      "976101878"
+    ]
+  },
+  {
+    "id": "shou",
+    "logo": "/School-Logos/上海海洋大学.webp",
+    "groups": [
+      "586928891",
+      "1045140617"
+    ]
+  },
+  {
+    "id": "shmtu",
+    "logo": "/School-Logos/上海海事大学.webp",
+    "groups": [
+      "457747541",
+      "1045140617"
+    ]
+  },
+  {
+    "id": "shcc",
+    "logo": "/School-Logos/上海海关学院.webp",
+    "groups": [
+      "670856523"
+    ]
+  },
+  {
+    "id": "lixin",
+    "logo": "/School-Logos/上海立信会计金融学院.webp",
+    "groups": [
+      "698534855"
+    ]
+  },
+  {
+    "id": "sues",
+    "logo": "/School-Logos/上海电机学院.webp",
+    "groups": [
+      "993840410"
+    ]
+  },
+  {
+    "id": "sandau",
+    "logo": "/School-Logos/上海杉达学院.webp",
+    "groups": [
+      "763759124"
+    ]
+  },
+  {
+    "id": "gench",
+    "logo": "/School-Logos/上海建桥学院.webp",
+    "groups": [
+      "171782589"
+    ]
+  },
+  {
+    "id": "shupl",
+    "logo": "/School-Logos/上海政法学院.webp",
+    "groups": [
+      "490567412",
+      "976101878"
+    ]
+  },
+  {
+    "id": "sues-engineering",
+    "logo": "/School-Logos/上海工程技术大学.webp",
+    "groups": [
+      "974334274",
+      "976101878"
+    ]
+  },
+  {
+    "id": "suibe",
+    "logo": "/School-Logos/上海对外经贸大学.webp",
+    "groups": [
+      "914878315",
+      "976101878"
+    ]
+  },
+  {
+    "id": "shanghaitech",
+    "logo": "/School-Logos/上海科技大学.webp",
+    "groups": [
+      "█████████"
+    ]
+  },
+  {
+    "id": "joint-colleges",
+    "logo": "/School-Logos/电子信息&城建&中侨&立达.webp",
+    "groups": [
+      "117933986",
+      "1038925807"
+    ]
+  },
+  {
+    "id": "sbs",
+    "logo": "/School-Logos/上海商学院.webp",
+    "groups": [
+      "1040936221"
+    ]
+  },
+  {
+    "id": "shzq",
+    "logo": "/School-Logos/上海中侨职业技术大学.webp",
+    "groups": [
+      "240733648"
+    ]
+  },
+  {
+    "id": "sisu",
+    "logo": "/School-Logos/上海外国语大学.webp",
+    "groups": [
+      "1064822274",
+      "976101878"
+    ]
+  },
+  {
+    "id": "sumhs",
+    "logo": "/School-Logos/上海健康医学院.webp",
+    "groups": [
+      "1048559132"
+    ]
+  },
+  {
+    "id": "sisu-xianda",
+    "logo": "/School-Logos/上外贤达学院.webp",
+    "groups": [
+      "1057600633"
+    ]
+  },
+  {
+    "id": "sspu",
+    "logo": "/School-Logos/上海第二工业大学.webp",
+    "groups": [
+      "1044745272",
+      "220249211"
+    ]
+  },
+  {
+    "id": "sus",
+    "logo": "/School-Logos/上海体育大学.webp",
+    "groups": [
+      "2160056139"
+    ]
+  }
+]

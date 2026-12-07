@@ -1,49 +1,82 @@
-import { Link } from '@/i18n/navigation';
-import { useTranslations } from 'next-intl';
+import { getPathname } from '@/i18n/navigation';
+import { editorial, bilibili, repository } from '@/i18n/editorial';
+import type { Locale } from '@/i18n/routing';
+import SctaLogo from './SctaLogo';
 
-export default function AppFooter() {
-  const t = useTranslations('footer');
-  const nav = useTranslations('nav');
+const footerCopy = {
+  zh: {
+    title: '上海高校东方联合会',
+    tagline: '连接上海各高校东方Project爱好者，共同交流创作与游戏乐趣。',
+    linksHead: '快速链接',
+    contactHead: '联系我们',
+    qqLine: 'QQ 群：949959173',
+    biliLabel: 'B 站：上海高校东方联合会 ↗',
+    ghLabel: 'GitHub：SCTA-Homepage ↗',
+    copyright: '© 2026 上海高校东方联合会. 保留所有权利.',
+  },
+  en: {
+    title: 'Shanghai Collegiate Touhou Association',
+    tagline: 'Connecting university Touhou Project fans across Shanghai for gatherings, live shows, and doujin creation.',
+    linksHead: 'Quick links',
+    contactHead: 'Contact',
+    qqLine: 'QQ Group: 949959173',
+    biliLabel: 'Bilibili ↗',
+    ghLabel: 'GitHub: SCTA-Homepage ↗',
+    copyright: '© 2026 Shanghai Collegiate Touhou Association.',
+  },
+  ja: {
+    title: '上海高校東方連合会',
+    tagline: '上海各大学の東方Project愛好者をつなぎ、例会・ライブ・同人創作の交流を広げています。',
+    linksHead: 'クイックリンク',
+    contactHead: '連絡先',
+    qqLine: 'QQ グループ：949959173',
+    biliLabel: 'Bilibili ↗',
+    ghLabel: 'GitHub：SCTA-Homepage ↗',
+    copyright: '© 2026 上海高校東方連合会',
+  },
+};
 
+export default function AppFooter({ locale }: { locale: Locale }) {
+  const t = editorial[locale];
+  const f = footerCopy[locale];
+  const href = (p: string) => getPathname({ locale, href: p });
   return (
-    <footer className="site-footer bg-gray-900 dark:bg-gray-950 text-white py-12 transition-colors duration-300">
-      <div className="container-custom">
-        <div className="site-footer-columns grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <h3 className="text-xl font-bold mb-4 text-white">{t('orgName')}</h3>
-            <p className="text-gray-300 dark:text-gray-400 mb-4">{t('orgDesc')}</p>
-            <div className="flex space-x-4">
-              <a aria-label={t('bilibili')} href="https://space.bilibili.com/188894280" className="text-white hover:text-brand-gold transition-colors" target="_blank" rel="noopener noreferrer">
-                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z"/>
-                </svg>
-              </a>
-              <a aria-label={t('github')} href="https://github.com/F1Justin/SCTA-Homepage" className="text-white hover:text-brand-gold transition-colors" target="_blank" rel="noopener noreferrer">
-                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.237 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
+    <footer className="site-colophon">
+      <div className="tri-lintel" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="site-colophon-inner">
+        <div>
+          <div className="site-colophon-brand">
+            <SctaLogo className="site-colophon-svg" />
+            <h3 className="visually-hidden">{f.title}</h3>
           </div>
-          <div>
-            <h3 className="text-xl font-bold mb-4 text-white">{t('quickLinks')}</h3>
-            <ul className="space-y-2">
-              <li><Link href={{ pathname: '/', hash: 'about' }} className="text-gray-300 dark:text-gray-400 hover:text-white transition-colors">{nav('about')}</Link></li>
-              <li><Link href={{ pathname: '/', hash: 'activities' }} className="text-gray-300 dark:text-gray-400 hover:text-white transition-colors">{nav('activities')}</Link></li>
-              <li><Link href="/activities-library" className="text-gray-300 dark:text-gray-400 hover:text-white transition-colors">{nav('library')}</Link></li>
-              <li><Link href={{ pathname: '/', hash: 'schools' }} className="text-gray-300 dark:text-gray-400 hover:text-white transition-colors">{nav('schools')}</Link></li>
-              <li><Link href={{ pathname: '/', hash: 'contact' }} className="text-gray-300 dark:text-gray-400 hover:text-white transition-colors">{nav('contact')}</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-xl font-bold mb-4 text-white">{t('contactUs')}</h3>
-            <p className="text-gray-300 dark:text-gray-400 mb-2">{t('qqGroup')}</p>
-            <p className="text-gray-300 dark:text-gray-400 mb-2">{t('biliAccount')}</p>
-          </div>
+          <p>{f.tagline}</p>
         </div>
-        <div className="border-t border-gray-800 dark:border-gray-700 mt-8 pt-8 text-center text-gray-400 dark:text-gray-500">
-          <p>{t('copyright', { year: new Date().getFullYear() })}</p>
+        <div>
+          <h4>{f.linksHead}</h4>
+          <ul className="site-colophon-links">
+            <li><a href={href('/')}>{t.home}</a></li>
+            <li><a href={href('/activities')}>{t.archive}</a></li>
+            <li><a href={href('/schools')}>{t.schools}</a></li>
+            <li><a href={href('/activities-library')}>{t.library}</a></li>
+            <li><a href={href('/about')}>{t.about}</a></li>
+          </ul>
         </div>
+        <div>
+          <h4>{f.contactHead}</h4>
+          <ul className="site-colophon-links">
+            <li>{f.qqLine}</li>
+            <li><a href={bilibili} target="_blank" rel="noopener noreferrer">{f.biliLabel}</a></li>
+            <li><a href={repository} target="_blank" rel="noopener noreferrer">{f.ghLabel}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div className="site-colophon-bottom">
+        <span>{f.copyright}</span>
+        <a href="#top">{t.toTop}</a>
       </div>
     </footer>
   );

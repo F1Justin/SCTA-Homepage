@@ -8,6 +8,8 @@ import Image from 'next/image';
 
 export default function SJTUCBadgePage() {
   const t = useTranslations('badges');
+  const school = t('sjtuc.school');
+  const name = t('sjtuc.name');
   const { stage, rotateY, controls } = useBadgeRotation();
 
   return (
@@ -20,7 +22,7 @@ export default function SJTUCBadgePage() {
             </svg>
             {t('back')}
           </Link>
-          <h1 lang="zh" className="text-xl font-bold">上海交通大学创作之星勋章</h1>
+          <h1 className="text-xl font-bold">{t('fullTitle', { school, name })}</h1>
         </div>
       </header>
 
@@ -102,7 +104,7 @@ export default function SJTUCBadgePage() {
                 <div className="w-[85%] h-[85%] flex items-center justify-center overflow-hidden rounded-full">
                   <Image
                     src="/School-Logos/上海交通大学.webp"
-                    alt={t('emblem', { name: '上海交通大学' })}
+                    alt={t('emblem', { name: school })}
                     width={200}
                     height={200}
                     className="w-full h-full object-cover"
@@ -114,15 +116,15 @@ export default function SJTUCBadgePage() {
               </div>
 
               {/* 底部文字 */}
-              <div className="absolute bottom-8 text-center w-full" style={{
+              <div className="absolute inset-x-[8%] bottom-8 text-center leading-tight" style={{
                 transform: 'translateZ(1.4px)'
               }}>
                 <div className="text-white text-xl font-bold mb-1" style={{
                   textShadow: '0 1px 3px rgba(0, 0, 0, 0.7)'
-                }} lang="zh">上海交通大学</div>
+                }}>{school}</div>
                 <div className="text-white text-sm opacity-90" style={{
                   textShadow: '0 1px 2px rgba(0, 0, 0, 0.7)'
-                }} lang="zh">创作之星勋章</div>
+                }}>{name}</div>
               </div>
             </MotionDiv>
           </MotionProvider>
@@ -131,12 +133,11 @@ export default function SJTUCBadgePage() {
         <div className="badge-detail-caption mt-16 text-center max-w-md">
           <h2 className="text-2xl font-bold mb-3 text-red-500" style={{
             textShadow: '0 0 10px rgba(197, 51, 48, 0.3)'
-          }} lang="zh">创作之星勋章</h2>
-          <p lang="zh" className="text-gray-400 mb-6">
-            此勋章授予在同人创作领域表现突出的上海交通大学东方社团成员，
-            表彰其对东方文化传播的杰出贡献。
+          }}>{name}</h2>
+          <p className="text-gray-400 mb-6">
+            {t('sjtuc.description')}
           </p>
-          <div className="flex justify-center gap-3 text-xs text-gray-500">
+          <div className="flex justify-center gap-3 text-xs text-gray-400">
             <div className="flex items-center">
               <span className="w-3 h-3 inline-block rounded-full bg-blue-800 mr-1"></span>
               {t('sjtucColor')}
