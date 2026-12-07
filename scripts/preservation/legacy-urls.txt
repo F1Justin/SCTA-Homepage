@@ -10,7 +10,6 @@
 /activities/live-东方光华语-05
 /activities/live-東方光華語-02
 /activities/mingzhuyan-2026
-/activities/nantang-hanami-01
 /activities/上海松江东方高校联合例会东方华星祭
 /activities/上海高校东方only东方明珠宴
 /activities/上财东方例会01东方彩幽树-
@@ -54,7 +53,6 @@
 /en/activities/live-东方光华语-05
 /en/activities/live-東方光華語-02
 /en/activities/mingzhuyan-2026
-/en/activities/nantang-hanami-01
 /en/activities/上海松江东方高校联合例会东方华星祭
 /en/activities/上海高校东方only东方明珠宴
 /en/activities/上财东方例会01东方彩幽树-
@@ -98,7 +96,6 @@
 /ja/activities/live-东方光华语-05
 /ja/activities/live-東方光華語-02
 /ja/activities/mingzhuyan-2026
-/ja/activities/nantang-hanami-01
 /ja/activities/上海松江东方高校联合例会东方华星祭
 /ja/activities/上海高校东方only东方明珠宴
 /ja/activities/上财东方例会01东方彩幽树-

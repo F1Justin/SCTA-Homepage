@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import { getPathname } from '@/i18n/navigation';
 import { editorial, bilibili, repository } from '@/i18n/editorial';
 import type { Locale } from '@/i18n/routing';
+import SctaLogo from './SctaLogo';
 
 const footerCopy = {
   zh: {
@@ -50,18 +50,8 @@ export default function AppFooter({ locale }: { locale: Locale }) {
       <div className="site-colophon-inner">
         <div>
           <div className="site-colophon-brand">
-            <Image
-              src="/Logos/submark_1栅格版彩色带边距.png"
-              alt=""
-              width={50}
-              height={50}
-              className="site-colophon-logo"
-              unoptimized
-            />
-            <div>
-              <h3>{f.title}</h3>
-              <div className="site-colophon-en">Shanghai Collegiate Touhou Association</div>
-            </div>
+            <SctaLogo className="site-colophon-svg" />
+            <h3 className="visually-hidden">{f.title}</h3>
           </div>
           <p>{f.tagline}</p>
         </div>

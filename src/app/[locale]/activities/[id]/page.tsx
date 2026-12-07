@@ -5,6 +5,7 @@ import { getEventFacts } from '@/lib/event-facts';
 import { resolveActivityCategory } from '@/lib/home-activities';
 import ActivityAnnouncements, { announcementSectionId } from '@/components/ActivityAnnouncements';
 import PosterViewer from '@/components/PosterViewer';
+import ReadingContent from '@/components/ReadingContent';
 import { getPathname } from '@/i18n/navigation';
 import { getActivityAnnouncements } from '@/lib/activity-announcements';
 import { notFound } from 'next/navigation';
@@ -193,13 +194,8 @@ export default async function ActivityPage({ params }: Props) {
   const posterNode = e.poster ? (
     <PosterViewer
       poster={e.poster}
-      preview={
-        e.poster.src.startsWith('/')
-          ? '/prints/' + encodeURIComponent(e.slug) + '-display.webp'
-          : undefined
-      }
       alt={e.title}
-      viewOriginalLabel={a('viewOriginalPoster')}
+      locale={locale}
       openOriginalLabel={a('openOriginal')}
       closeLabel={a('close')}
     />
@@ -351,10 +347,10 @@ export default async function ActivityPage({ params }: Props) {
               </div>
               <div className="detail-wide-body">
                 <div className="detail-main-col">
-                  <div
-                    className="reading detail-reading"
-                    lang={e.contentLocale}
-                    dangerouslySetInnerHTML={{ __html: article }}
+                  <ReadingContent
+                    html={article}
+                    contentLocale={e.contentLocale}
+                    locale={locale}
                   />
                   <ActivityAnnouncements
                     notices={notices}
@@ -377,10 +373,10 @@ export default async function ActivityPage({ params }: Props) {
               <div className="detail-main-col">
                 {headingBlock}
                 {factsPlinth}
-                <div
-                  className="reading detail-reading"
-                  lang={e.contentLocale}
-                  dangerouslySetInnerHTML={{ __html: article }}
+                <ReadingContent
+                  html={article}
+                  contentLocale={e.contentLocale}
+                  locale={locale}
                 />
                 <ActivityAnnouncements
                   notices={notices}

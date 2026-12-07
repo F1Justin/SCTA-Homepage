@@ -9,12 +9,22 @@
  *  The pointer position is low-pass filtered once (τ ≈ 45 ms); dots carry no state.
  */
 
-  const INK = [0.165, 0.245, 0.345];     // clean architectural Prussian slate-blue (zero charcoal smudge!)
-  const SEA = [0.310, 0.595, 0.810];     // crisp Yangtze sky-blue
-  const ARC_SEA = [0.600, 0.000, 0.200]; // unified SCTA Brick Crimson ribbons
-  const GOLD = [1.0, 0.702, 0.063];
-  const CRIMSON = [0.600, 0.000, 0.200];
-  const STONE = [0.949, 0.933, 0.902];
+  const LIGHT_PALETTE = {
+    ink: [0.165, 0.245, 0.345],     // clean architectural Prussian slate-blue
+    sea: [0.310, 0.595, 0.810],     // crisp Yangtze sky-blue
+    arcSea: [0.600, 0.000, 0.200],  // unified SCTA Brick Crimson ribbons
+    gold: [1.0, 0.702, 0.063],
+    crimson: [0.600, 0.000, 0.200],
+    stone: [0.949, 0.933, 0.902],   // #F2EEE6 warm stone
+  };
+  const DARK_PALETTE = {
+    ink: [0.715, 0.690, 0.648],     // warm silver-parchment land stipple
+    sea: [0.345, 0.625, 0.835],     // nocturnal Yangtze azure
+    arcSea: [0.865, 0.245, 0.415],  // luminous vermilion-crimson ribbons
+    gold: [1.0, 0.745, 0.185],
+    crimson: [0.855, 0.220, 0.395], // luminous crimson-rose on obsidian
+    stone: [0.075, 0.067, 0.082],   // #131115 warm sumi-obsidian
+  };
 
   // ---------- math ----------
   const M = {
@@ -85,7 +95,7 @@
     layout(location=3) in vec4 aM; // shade, dollCol(0/1/2), delay(0..1), phase
     uniform mat4 uVP; uniform float uTime; uniform float uMode; uniform float uGrow; uniform float uLift;
     uniform float uMorph; uniform float uMorphDir; uniform float uIntro; uniform vec3 uCamRight; uniform vec3 uCamUp;
-    uniform vec4 uFocus;
+    uniform vec4 uFocus; uniform float uDark;
     ${LENS_GLSL}
     out vec2 vC; out float vKind; out float vK; out float vT; out float vDCol; out float vShade;
     out float vFlight; out float vLayer; out float vPhase; out float vIntroA; out float vDim;
@@ -178,7 +188,7 @@
       w.z += (1.0 - t) * 1.15 * sin(uTime * 1.45 + aS.y * 0.024 + aM.w);
 
       // Pure single-hex non-overlapping Doll dots -> airy varied-depth blossoms -> spotless architectural estuary stipple
-      float dollR = aS.w;
+      float dollR = aS.w * mix(1.0, 1.14, uDark);
       float estR = mix(0.24, aP.z, 0.66) * 0.94;
       float r = mix(dollR, estR, t) * uS;
       r *= mix(0.28, 1.0, iT);
@@ -227,7 +237,7 @@
     in vec2 vC; in float vKind; in float vK; in float vT; in float vDCol; in float vShade;
     in float vFlight; in float vLayer; in float vPhase; in float vIntroA; in float vDim;
     uniform vec3 uInk; uniform vec3 uSea; uniform vec3 uCrimson; uniform vec3 uGold;
-    uniform float uTime; uniform float uMode; uniform float uAlpha;
+    uniform float uTime; uniform float uMode; uniform float uAlpha; uniform float uDark;
     out vec4 o;
     void main(){
       float d = length(vC);
@@ -248,7 +258,8 @@
       vec3 estC = mix(uInk, uSea, vKind);
       // Vibrant SCTA Tri-Primaries stay luminous throughout flight, cooling into ink-stone as they land!
       vec3 dollBase = vDCol > 1.5 ? uSea : (vDCol > 0.5 ? uGold : uCrimson);
-      vec3 dollC = clamp(dollBase * mix(vShade, 1.08, vFlight), 0.0, 1.0);
+      float darkShade = mix(vShade, vShade * 1.38 + 0.22, uDark);
+      vec3 dollC = clamp(dollBase * mix(darkShade, mix(1.08, 1.24, uDark), vFlight), 0.0, 1.0);
       vec3 c = mix(dollC, estC, smoothstep(0.66, 0.97, vT));
 
       // Sunlit petal glint & warm golden-ivory aura shimmer while tumbling in the breeze
@@ -633,7 +644,7 @@
       let dlo = 50, dhi = 20000;
       for (let it = 0; it < 40; it++) {
         const D = (dlo + dhi) / 2, m = cameraFromEye(D, curAsp, dollPose(D, 0.14, 0), [0, 1, 0], dollFov, shD);
-        const ok = dCorners.every(([x, y]) => { const p = M.xf(m, x, y, 0); return Math.abs(p[0]) <= 0.94 && p[1] <= 0.92 && p[1] >= -1.04; });
+        const ok = dCorners.every(([x, y]) => { const p = M.xf(m, x, y, 0); return Math.abs(p[0]) <= 0.84 && p[1] <= 0.80 && p[1] >= -0.84; });
         if (ok) dhi = D; else dlo = D;
       }
       fitDDoll = dhi;
@@ -1060,8 +1071,19 @@
       if (settling || animating) raf = requestAnimationFrame(frame);
     }
 
+    const darkMql = window.matchMedia('(prefers-color-scheme: dark)');
+    let isDark = darkMql.matches;
+    const activePalette = () => (isDark ? DARK_PALETTE : LIGHT_PALETTE);
+    const onThemeChange = (ev) => {
+      isDark = ev.matches;
+      kick();
+    };
+    if (darkMql.addEventListener) darkMql.addEventListener('change', onThemeChange);
+    else if (darkMql.addListener) darkMql.addListener(onThemeChange);
+
     function draw() {
-      gl.clearColor(...(opts.background || STONE), 1);
+      const pal = activePalette();
+      gl.clearColor(...(opts.background || pal.stone), 1);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
@@ -1101,10 +1123,11 @@
       gl.uniform1f(pDot.u.uIntro, introP);
       gl.uniform3fv(pDot.u.uCamRight, camRight);
       gl.uniform3fv(pDot.u.uCamUp, camUp);
-      gl.uniform3fv(pDot.u.uInk, opts.ink || INK);
-      gl.uniform3fv(pDot.u.uSea, SEA);
-      gl.uniform3fv(pDot.u.uCrimson, CRIMSON);
-      gl.uniform3fv(pDot.u.uGold, GOLD);
+      gl.uniform3fv(pDot.u.uInk, opts.ink || pal.ink);
+      gl.uniform3fv(pDot.u.uSea, pal.sea);
+      gl.uniform3fv(pDot.u.uCrimson, pal.crimson);
+      gl.uniform3fv(pDot.u.uGold, pal.gold);
+      gl.uniform1f(pDot.u.uDark, isDark ? 1.0 : 0.0);
       gl.uniform1f(pDot.u.uGrow, opts.grow ?? 1.9); gl.uniform1f(pDot.u.uLift, opts.lift ?? 1.5);
       gl.uniform1f(pDot.u.uAlpha, opts.alpha ?? 1);
       gl.uniform4f(pDot.u.uFocus, focusCur[0], focusCur[1], 115.0, focusBlend);
@@ -1122,7 +1145,7 @@
         gl.useProgram(pMark.p);
         gl.uniformMatrix4fv(pMark.u.uVP, false, VP); gl.uniform1f(pMark.u.uTime, clock);
         gl.uniform3fv(pMark.u.uCamRight, camRight); gl.uniform3fv(pMark.u.uCamUp, camUp); gl.uniform1f(pMark.u.uReveal, markReveal); lensU(pMark.u);
-        gl.uniform3fv(pMark.u.uInk, INK); gl.uniform3fv(pMark.u.uGold, GOLD); gl.uniform3fv(pMark.u.uCrimson, CRIMSON); gl.uniform3fv(pMark.u.uStone, STONE);
+        gl.uniform3fv(pMark.u.uInk, pal.ink); gl.uniform3fv(pMark.u.uGold, pal.gold); gl.uniform3fv(pMark.u.uCrimson, pal.crimson); gl.uniform3fv(pMark.u.uStone, pal.stone);
         gl.bindVertexArray(markVao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, pinBase);
       }
 
@@ -1134,7 +1157,7 @@
         gl.useProgram(pArc.p);
         gl.uniformMatrix4fv(pArc.u.uVP, false, VP); gl.uniform2f(pArc.u.uView, view[0], view[1]);
         gl.uniform1f(pArc.u.uTime, clock); gl.uniform1f(pArc.u.uDpr, dpr);
-        gl.uniform3fv(pArc.u.uCrimson, CRIMSON); gl.uniform3fv(pArc.u.uGold, GOLD); gl.uniform3fv(pArc.u.uInk, INK); gl.uniform3fv(pArc.u.uSea, ARC_SEA);
+        gl.uniform3fv(pArc.u.uCrimson, pal.crimson); gl.uniform3fv(pArc.u.uGold, pal.gold); gl.uniform3fv(pArc.u.uInk, pal.ink); gl.uniform3fv(pArc.u.uSea, pal.arcSea);
         gl.bindVertexArray(arcVao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2, arcs.length);
       }
 
@@ -1171,6 +1194,8 @@
         if (raf) { cancelAnimationFrame(raf); raf = 0; }
         ro.disconnect(); io.disconnect();
         document.removeEventListener('visibilitychange', onVis);
+        if (darkMql.removeEventListener) darkMql.removeEventListener('change', onThemeChange);
+        else if (darkMql.removeListener) darkMql.removeListener(onThemeChange);
         canvas.remove();
       },
       staticAct() { // reduced-motion: show the most recent joint event fully drawn

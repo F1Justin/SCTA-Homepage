@@ -201,20 +201,6 @@
       },
       "source": "https://www.marriott.com/en-us/hotels/sharn-renaissance-shanghai-pudong-hotel/overview/"
     },
-    "gucun-park": {
-      "kind": "venue",
-      "placeName": {
-        "zh": "顾村公园",
-        "en": "Gucun Park",
-        "ja": "顧村公園"
-      },
-      "streetAddress": {
-        "zh": "宝山区沪太路4788号",
-        "en": "4788 Hutai Road, Baoshan District",
-        "ja": "宝山区滬太路4788号"
-      },
-      "source": "https://www.shanghai.gov.cn/nw17239/20260716/c04c1f61b7c14ee6ab7607cf1d97fae7.html"
-    },
     "suhe-one": {
       "kind": "venue",
       "placeName": {
@@ -507,26 +493,6 @@
         "ja": "上海の大学合同東方オンリー第3回。復旦科技園別棟のフロア図、参加サークルの一覧、日程変更の告知、当時のチケット案内を収録。"
       },
       "addressId": "fudan-science-park-annex"
-    },
-    "nantang-hanami-01": {
-      "memberIds": [
-        "sjtu"
-      ],
-      "venue": {
-        "zh": "顾村公园",
-        "en": "Gucun Park",
-        "ja": "顧村公園"
-      },
-      "sources": [
-        "article",
-        "2026-03-19T11:31:28+08:00"
-      ],
-      "summary": {
-        "zh": "上海交大东方同好相约顾村公园，自由结伴赏樱、拍照，携带桌游和 Fumo 野游。",
-        "en": "Shanghai Jiao Tong University fans planned an informal cherry-blossom outing at Gucun Park, bringing board games, snacks and Fumo plushies.",
-        "ja": "上海交通大学の東方ファンが顧村公園で企画したお花見。ボードゲームやおやつ、ふもふもを持ち寄り、自由に集まって散策する会。"
-      },
-      "addressId": "gucun-park"
     },
     "上海松江东方高校联合例会东方华星祭": {
       "seriesId": "songjiang",

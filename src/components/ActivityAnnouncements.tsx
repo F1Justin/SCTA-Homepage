@@ -1,9 +1,9 @@
-import Image from 'next/image';
 import { formatActivityDate } from '@/i18n/activity-date';
 import type { Locale } from '@/i18n/routing';
 import { getPathname } from '@/i18n/navigation';
 import { editorial } from '@/i18n/editorial';
 import type { ActivityAnnouncement } from '@/lib/activity-announcements';
+import LightboxImageLink from './LightboxImageLink';
 import styles from './activity-announcements.module.css';
 export const announcementSectionId = 'activity-announcements';
 export default function ActivityAnnouncements({
@@ -61,20 +61,15 @@ export default function ActivityAnnouncements({
                 {n.images?.length ? (
                   <div className={styles.images}>
                     {n.images.map((art, index) => (
-                      <a
+                      <LightboxImageLink
                         key={index}
-                        href={art.originalSrc ?? art.src}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Image
-                          src={art.src}
-                          width={art.width}
-                          height={art.height}
-                          alt={art.alt}
-                          unoptimized
-                        />
-                      </a>
+                        src={art.src}
+                        originalSrc={art.originalSrc}
+                        width={art.width}
+                        height={art.height}
+                        alt={art.alt}
+                        locale={locale}
+                      />
                     ))}
                   </div>
                 ) : null}

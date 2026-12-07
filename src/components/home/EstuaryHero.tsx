@@ -30,7 +30,6 @@ interface ActHudState {
   date: string;
   index: string;
   title: string;
-  shortTitle: string;
   sub: string;
   href: string;
   swap: boolean;
@@ -53,40 +52,18 @@ function pad2(n: number) {
   return String(n).padStart(2, '0');
 }
 
-function shortenTitle(title: string) {
-  const colonParts = title.split(/[：:]/);
-  if (colonParts.length >= 2) {
-    const tail = colonParts[1].trim();
-    if (tail.length >= 3 && tail.length <= 14) return tail;
-  }
-  const pipeParts = title.split(/[|｜]/);
-  if (pipeParts.length >= 2) {
-    const head = pipeParts[0].trim();
-    const tail = pipeParts[1].trim();
-    if (/^live$/i.test(head) && tail.length >= 3) return tail;
-    if (head.length >= 4 && head.length <= 14) return head;
-  }
-  return title.length <= 14 ? title : title.slice(0, 13) + '…';
-}
-
 const colophonSub = {
   zh: {
-    dollCoord: '31°14′N  121°28′E',
-    dollSub: (n: number) => `上海高校东方联合会 / ${n} 所成员高校`,
     eventsCount: (n: number) => `${n} 场关联活动`,
     qqPrefix: 'QQ',
     offSeasonNote: '近期暂无待办新场次，可先浏览历届归档或加入高校社团',
   },
   en: {
-    dollCoord: '31°14′N  121°28′E',
-    dollSub: (n: number) => `SCTA / ${n} Member Universities`,
     eventsCount: (n: number) => `${n} events`,
     qqPrefix: 'QQ',
     offSeasonNote: 'No upcoming gatherings yet — explore past archives or campus circles',
   },
   ja: {
-    dollCoord: '31°14′N  121°28′E',
-    dollSub: (n: number) => `上海高校東方連合会 / ${n} 大学`,
     eventsCount: (n: number) => `${n} 件のイベント`,
     qqPrefix: 'QQ',
     offSeasonNote: '予定中のイベントはありません。過去の記録やサークル一覧をご覧ください',
@@ -102,7 +79,6 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
   const fieldRef = useRef<HTMLDivElement>(null);
   const efRef = useRef<EstuaryHandle | null>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
-  const beaconRef = useRef<HTMLAnchorElement>(null);
   const schoolCardRef = useRef<HTMLDivElement>(null);
   const leaderSvgRef = useRef<SVGSVGElement>(null);
   const leaderLineRef = useRef<SVGLineElement>(null);
@@ -116,7 +92,6 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
     date: '',
     index: '',
     title: '',
-    shortTitle: '',
     sub: '',
     href: '',
     swap: false,
@@ -146,7 +121,6 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
 
     function updateSpatialOverlays(anchor: EstuaryAnchor) {
       const progEl = progressRef.current;
-      const beaconEl = beaconRef.current;
       const cardEl = schoolCardRef.current;
       const svgEl = leaderSvgRef.current;
       const lineEl = leaderLineRef.current;
@@ -160,31 +134,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
       const shellOffset = Math.max(0, (anchor.w - 1360) / 2);
       const safeLeft = isDesktop ? Math.min(anchor.w * 0.52, shellOffset + 636) : 16;
 
-      // 1. Pin-side whisper beacon during Estuary event story (blooms in exact unison with crimson pin)
-      if (beaconEl) {
-        if (
-          anchor.kind === 'event' &&
-          anchor.pinVisible &&
-          isDesktop &&
-          anchor.x > safeLeft - 40 &&
-          anchor.y > 40 &&
-          anchor.y < anchor.h - 40
-        ) {
-          const flipLeft = anchor.x > anchor.w - 220;
-          const bx = flipLeft ? anchor.x - 16 : anchor.x + 16;
-          const by = Math.max(44, Math.min(anchor.h - 110, anchor.y - 6));
-          beaconEl.style.opacity = '1';
-          beaconEl.style.pointerEvents = 'auto';
-          beaconEl.style.transform = flipLeft
-            ? `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0) translate(-100%, -50%)`
-            : `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0) translate(0, -50%)`;
-        } else {
-          beaconEl.style.opacity = '0';
-          beaconEl.style.pointerEvents = 'none';
-        }
-      }
-
-      // 2. Pin-anchored Floating Heraldic Card + SVG diagonal hairline during School Focus
+      // Pin-anchored Floating Heraldic Card + SVG diagonal hairline during School Focus
       if (cardEl && svgEl && lineEl && dotEl) {
         if (anchor.kind === 'school') {
           if (isDesktop) {
@@ -243,7 +193,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
       intro: true,
       holdDoll: 2.65,
       morphDur: 4.0,
-      dollShift: () => (window.innerWidth > 1080 ? [0.42, -0.06] : [0, 0.02]),
+      dollShift: () => (window.innerWidth > 1080 ? [0.42, 0.02] : [0, 0.02]),
       shift: () => (window.innerWidth > 1080 ? [0.48, 0.14] : [0, 0.06]),
       zoom: window.innerWidth > 1080 ? 1.94 : 1.5,
       onMorph(st) {
@@ -251,7 +201,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
         setMorphState(st);
         if (st === 'doll') {
           setMapSchool(null);
-          setActHud({ date: '', index: '', title: '', shortTitle: '', sub: '', href: '', swap: false });
+          setActHud({ date: '', index: '', title: '', sub: '', href: '', swap: false });
         }
       },
       onHover(campus: EstuaryCampus | null, pos?: [number, number]) {
@@ -289,7 +239,6 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
             date: fmtDotDate(e.date),
             index: `${pad2(i + 1)} / ${pad2(n)}`,
             title: displayTitle,
-            shortTitle: shortenTitle(displayTitle),
             sub: hostTxt,
             href: matched?.href || fallbackHref,
             swap: false,
@@ -382,20 +331,6 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
           ) : null}
         </div>
 
-        {/* Pin-anchored cartographic whisper label for active Estuary event */}
-        <a
-          ref={beaconRef}
-          href={actHud.href || '#activities'}
-          className="pin-beacon"
-          onClick={(e) => e.stopPropagation()}
-          onMouseEnter={() => efRef.current?.pause(true)}
-          onMouseLeave={() => efRef.current?.pause(false)}
-          aria-hidden={!actHud.title || Boolean(mapSchool)}
-          tabIndex={actHud.title && !mapSchool ? 0 : -1}
-        >
-          <span className="pin-beacon-text">{actHud.shortTitle}</span>
-        </a>
-
         {/* Architectural hairline leader connecting focused crimson pin to floating school card */}
         <svg className="school-focus-leader" ref={leaderSvgRef} aria-hidden="true">
           <line ref={leaderLineRef} x1="0" y1="0" x2="0" y2="0" />
@@ -439,7 +374,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
             <div className="sfc-meta">
               <span className="sfc-campus">{mapSchool?.campusLabel}</span>
               {mapSchool && mapSchool.eventCount > 0 && (
-                <span className="sfc-events">/ {cs.eventsCount(mapSchool.eventCount)}</span>
+                <span className="sfc-events">{cs.eventsCount(mapSchool.eventCount)}</span>
               )}
             </div>
             {mapSchool?.primaryQq && (
@@ -459,10 +394,6 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
       <div className="hero-shell">
         <div className="hero-col">
           <div className="hero-copy">
-            <div className="hero-kicker">
-              <span className="hero-kicker-bar" />
-              <span>{c.kicker}</span>
-            </div>
             <h1>
               {c.h1Line1}
               <br />
@@ -546,14 +477,13 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
           )}
         </div>
 
-        {/* Quiet, borderless, zero-button stone-printed folio colophon */}
+        {/* Quiet, borderless, zero-button stone-printed event colophon (Estuary state only) */}
         <div className="hero-right">
-          <div className={`hero-folio${mapSchool ? ' is-hidden' : ''}`}>
+          <div
+            className={`hero-folio${morphState !== 'estuary' || !actHud.title || Boolean(mapSchool) ? ' is-hidden' : ''}`}
+          >
             <div className="folio-rule" aria-hidden="true">
-              <span
-                className={`folio-rule-fill${morphState !== 'estuary' ? ' is-doll' : ''}`}
-                ref={progressRef}
-              />
+              <span className="folio-rule-fill" ref={progressRef} />
             </div>
 
             {morphState === 'estuary' && actHud.title ? (
@@ -575,15 +505,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
                 </div>
                 {actHud.sub && <div className="folio-sub">{actHud.sub}</div>}
               </a>
-            ) : (
-              <div className="folio-static">
-                <div className="folio-meta">
-                  <span className="folio-date">{cs.dollCoord}</span>
-                </div>
-                <div className="folio-title">{c.dollTitle}</div>
-                <div className="folio-sub">{cs.dollSub(schools.length)}</div>
-              </div>
-            )}
+            ) : null}
           </div>
         </div>
       </div>

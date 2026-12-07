@@ -71,9 +71,15 @@ if (/\.detail-wide-body\s*\{[^}]*align-items:\s*start/.test(homeCss)) {
   errors.push('home.css .detail-wide-body must use align-items: stretch so .detail-sticky works');
 }
 
-// 4. Zero AI-slop round-dot characters or decorative dot icons in UI source & messages
+// 4. Zero AI-slop round-dot characters, decorative dot icons, or redundant captions / 1:1 wireframe boxes
 if (/\.pin-beacon-dot\b/.test(homeCss)) {
   errors.push('home.css must not define decorative round-dot class .pin-beacon-dot');
+}
+if (/\.poster-viewer-caption\b/.test(homeCss)) {
+  errors.push('home.css must not define redundant .poster-viewer-caption bar');
+}
+if (/\.scta-event-thumb-mat\s*\{[^}]*border:\s*[1-9]/.test(homeCss)) {
+  errors.push('home.css .scta-event-thumb-mat must not draw a 1:1 wireframe border box');
 }
 const dotScanDirs = ['src/components', 'src/app', 'messages'];
 const dotRe = /[·•●]/;

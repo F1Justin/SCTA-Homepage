@@ -2,13 +2,14 @@
 
 import Image from 'next/image';
 import { useRef, useState } from 'react';
+import type { Locale } from '@/i18n/routing';
 import type { ActivityPoster } from '@/types/content';
+import ImageLightbox from './ImageLightbox';
 
 interface PosterViewerProps {
   poster: ActivityPoster;
   alt: string;
-  preview?: string;
-  viewOriginalLabel: string;
+  locale?: Locale;
   openOriginalLabel: string;
   closeLabel: string;
 }
@@ -16,12 +17,10 @@ interface PosterViewerProps {
 export default function PosterViewer({
   poster,
   alt,
-  preview,
-  viewOriginalLabel,
+  locale = 'zh',
   openOriginalLabel,
   closeLabel,
 }: PosterViewerProps) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLAnchorElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -33,6 +32,7 @@ export default function PosterViewer({
         target="_blank"
         rel="noreferrer"
         aria-haspopup="dialog"
+        aria-label={alt}
         className="poster-viewer-trigger"
         onClick={(event) => {
           if (
@@ -44,10 +44,8 @@ export default function PosterViewer({
           ) {
             return;
           }
-          if (!dialog.current?.showModal) return;
           event.preventDefault();
           setOpen(true);
-          dialog.current.showModal();
         }}
       >
         <div
@@ -55,7 +53,7 @@ export default function PosterViewer({
           style={{ aspectRatio: `${poster.width} / ${poster.height}` }}
         >
           <Image
-            src={preview ?? poster.src}
+            src={poster.src}
             alt={alt}
             width={poster.width}
             height={poster.height}
@@ -64,56 +62,18 @@ export default function PosterViewer({
             priority
           />
         </div>
-        <span className="poster-viewer-caption">{viewOriginalLabel}</span>
       </a>
 
-      <dialog
-        ref={dialog}
-        aria-label={alt}
-        className="poster-viewer-dialog"
-        onClick={(event) => {
-          if (event.target === dialog.current) dialog.current.close();
-        }}
+      <ImageLightbox
+        image={open ? { src: poster.src, alt, width: poster.width, height: poster.height } : null}
+        locale={locale}
+        closeLabel={closeLabel}
+        openOriginalLabel={openOriginalLabel}
         onClose={() => {
           setOpen(false);
           trigger.current?.focus({ preventScroll: true });
         }}
-      >
-        <div className="poster-viewer-bar">
-          <button
-            type="button"
-            onClick={() => dialog.current?.close()}
-            className="poster-viewer-close"
-          >
-            {closeLabel}
-          </button>
-          <a
-            href={poster.src}
-            target="_blank"
-            rel="noreferrer"
-            className="poster-viewer-open"
-          >
-            {openOriginalLabel} ↗
-          </a>
-        </div>
-        {open ? (
-          <div
-            className="poster-viewer-stage"
-            tabIndex={0}
-            role="region"
-            aria-label={alt}
-          >
-            <Image
-              src={poster.src}
-              alt={alt}
-              width={poster.width}
-              height={poster.height}
-              unoptimized
-              className="poster-viewer-full"
-            />
-          </div>
-        ) : null}
-      </dialog>
+      />
     </>
   );
 }

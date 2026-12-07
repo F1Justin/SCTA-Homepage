@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import { getPathname } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 import { editorial } from '@/i18n/editorial';
 import LanguageLinks from './LanguageLinks';
+import SctaLogo from './SctaLogo';
 
 const navText = {
   zh: ['活动', '成员社团', '活动方案库', '关于我们'],
@@ -10,9 +10,9 @@ const navText = {
   ja: ['活動', 'サークル', '企画集', '連合会'],
 };
 const brandText = {
-  zh: { main: '上海高校东方联合会', sub: 'Shanghai Collegiate Touhou Association' },
-  en: { main: 'SCTA', sub: 'Shanghai Collegiate Touhou Association' },
-  ja: { main: '上海高校東方連合会', sub: 'Shanghai Collegiate Touhou Association' },
+  zh: '上海高校东方联合会',
+  en: 'Shanghai Collegiate Touhou Association',
+  ja: '上海高校東方連合会',
 };
 const navPaths = ['/activities', '/schools', '/activities-library', '/about'];
 
@@ -41,20 +41,10 @@ export default function AppHeader({
         <a
           href={getPathname({ locale, href: '/' })}
           className="site-brand"
-          aria-label={brand.main + ' - ' + t.home}
+          aria-label={brand + ' - ' + t.home}
         >
-          <Image
-            src="/Logos/submark_1栅格版彩色带边距.png"
-            alt=""
-            width={40}
-            height={40}
-            className="site-brand-mark"
-            unoptimized
-          />
-          <span className="site-brand-text">
-            <span className="site-brand-zh">{brand.main}</span>
-            <span className="site-brand-en">{brand.sub}</span>
-          </span>
+          <SctaLogo className="site-brand-svg" />
+          <span className="visually-hidden">{brand}</span>
         </a>
         <div className="site-header-right">
           <nav className="site-nav" aria-label={t.navigation}>

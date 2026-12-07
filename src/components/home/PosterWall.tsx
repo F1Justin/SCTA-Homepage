@@ -186,13 +186,15 @@ export default function PosterWall({
   const resultNote =
     isUnfiltered && !asMainPage ? '' : c.matchCount(filteredList.length);
 
-  const catButtons: { key: 'all' | HomeActivity['categoryKey']; label: string }[] = [
-    { key: 'all', label: c.allCat },
-    { key: 'gathering', label: c.cats.gathering },
-    { key: 'live', label: c.cats.live },
-    { key: 'only', label: c.cats.only },
-    { key: 'club', label: c.cats.club },
-  ];
+  const catButtons: { key: 'all' | HomeActivity['categoryKey']; label: string }[] = (
+    [
+      { key: 'all', label: c.allCat },
+      { key: 'gathering', label: c.cats.gathering },
+      { key: 'live', label: c.cats.live },
+      { key: 'only', label: c.cats.only },
+      { key: 'club', label: c.cats.club },
+    ] as { key: 'all' | HomeActivity['categoryKey']; label: string }[]
+  ).filter((btn) => btn.key === 'all' || (catCounts[btn.key] || 0) > 0);
 
   let cardIndex = 0;
 
@@ -502,7 +504,7 @@ export default function PosterWall({
                 }
               }}
             >
-              {expanded ? c.collapseWall : c.expandWall(shownCount, filteredList.length)}
+              {expanded ? c.collapseWall : c.expandWall}
             </button>
           )}
           {resultNote && <span className="wall-footer-note">{resultNote}</span>}

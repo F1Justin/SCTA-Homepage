@@ -44,6 +44,8 @@ This document locks the visual, structural, and functional invariants of `scta.c
 - **Off-Season Schedule Plinth**: When no upcoming events are scheduled (`upcoming.length === 0`), the left Hero plinth transitions calmly into an ink-topped "最近举办" (`is-quiet`) state listing the 2 most recent completed events plus a quiet off-season note, keeping Hero vertical rhythm balanced year-round.
 - **Restrained Structural Hairlines**: On detail pages (`/activities/[id]`, `/schools/[id]`), separate sections by generous whitespace rather than stacked heavy horizontal borders.
 - **Unified Editorial Serif Stack**: Display headings use a full-coverage CJK serif stack (`Source Han Serif SC` / `Songti SC` / `Noto Serif CJK SC`) so no Chinese headline mixes subset and fallback fonts.
+- **VIS-Compliant Header & Adaptive Dark Mode**: Header and footer use the official horizontal SCTA primary vector lockup (`main矢量版带边距.svg` with `上`-unit clearspace); all pages and the WebGL2 point field adapt natively to `prefers-color-scheme: dark` with deep obsidian ground, luminous tri-primary particles, and soft circular parchment crest vignettes.
+- **Unified Full-Viewport Lightbox & Frameless Thumbnails**: All clickable artwork across posters, reading prose, announcements, and `jiyouying-vi` opens the single full-viewport `ImageLightbox` (with 1:1 zoom toggle), inline detail posters always render full-resolution `poster.src` without redundant "点击查看大图" bars, and `EventRows` thumbnails render at their natural aspect ratio with zero 1:1 wireframe boxes.
 
 ## 3. Release Verification Gates
 
