@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props) {
   if (!school) notFound();
   return pageMetadata(locale, '/schools/' + id, {
     title: school.name,
-    description: [school.name, t.schools, ...school.groups.map((g) => g.name)].join(' · '),
+    description: [school.name, t.schools, ...school.groups.map((g) => g.name)].join(' / '),
     image: school.logo,
   });
 }

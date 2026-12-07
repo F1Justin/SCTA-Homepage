@@ -71,22 +71,25 @@ function shortenTitle(title: string) {
 
 const colophonSub = {
   zh: {
-    dollCoord: '31°14′N · 121°28′E',
-    dollSub: (n: number) => `上海高校东方联合会 · ${n} 所成员高校`,
+    dollCoord: '31°14′N  121°28′E',
+    dollSub: (n: number) => `上海高校东方联合会 / ${n} 所成员高校`,
     eventsCount: (n: number) => `${n} 场关联活动`,
     qqPrefix: 'QQ',
+    offSeasonNote: '近期暂无待办新场次，可先浏览历届归档或加入高校社团',
   },
   en: {
-    dollCoord: '31°14′N · 121°28′E',
-    dollSub: (n: number) => `SCTA · ${n} Member Universities`,
+    dollCoord: '31°14′N  121°28′E',
+    dollSub: (n: number) => `SCTA / ${n} Member Universities`,
     eventsCount: (n: number) => `${n} events`,
     qqPrefix: 'QQ',
+    offSeasonNote: 'No upcoming gatherings yet — explore past archives or campus circles',
   },
   ja: {
-    dollCoord: '31°14′N · 121°28′E',
-    dollSub: (n: number) => `上海高校東方連合会 · ${n} 大学`,
+    dollCoord: '31°14′N  121°28′E',
+    dollSub: (n: number) => `上海高校東方連合会 / ${n} 大学`,
     eventsCount: (n: number) => `${n} 件のイベント`,
     qqPrefix: 'QQ',
+    offSeasonNote: '予定中のイベントはありません。過去の記録やサークル一覧をご覧ください',
   },
 };
 
@@ -157,9 +160,16 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
       const shellOffset = Math.max(0, (anchor.w - 1360) / 2);
       const safeLeft = isDesktop ? Math.min(anchor.w * 0.52, shellOffset + 636) : 16;
 
-      // 1. Pin-side whisper beacon during Estuary event story
+      // 1. Pin-side whisper beacon during Estuary event story (blooms in exact unison with crimson pin)
       if (beaconEl) {
-        if (anchor.kind === 'event' && isDesktop && anchor.x > safeLeft - 40 && anchor.y > 40 && anchor.y < anchor.h - 40) {
+        if (
+          anchor.kind === 'event' &&
+          anchor.pinVisible &&
+          isDesktop &&
+          anchor.x > safeLeft - 40 &&
+          anchor.y > 40 &&
+          anchor.y < anchor.h - 40
+        ) {
           const flipLeft = anchor.x > anchor.w - 220;
           const bx = flipLeft ? anchor.x - 16 : anchor.x + 16;
           const by = Math.max(44, Math.min(anchor.h - 110, anchor.y - 6));
@@ -233,9 +243,9 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
       intro: true,
       holdDoll: 2.65,
       morphDur: 4.0,
-      dollShift: () => (window.innerWidth > 1080 ? [0.4, 0.08] : [0, 0.04]),
-      shift: () => (window.innerWidth > 1080 ? [0.54, 0.04] : [0, 0.04]),
-      zoom: window.innerWidth > 1080 ? 1.82 : 1.45,
+      dollShift: () => (window.innerWidth > 1080 ? [0.42, -0.06] : [0, 0.02]),
+      shift: () => (window.innerWidth > 1080 ? [0.48, 0.14] : [0, 0.06]),
+      zoom: window.innerWidth > 1080 ? 1.94 : 1.5,
       onMorph(st) {
         if (cancelled) return;
         setMorphState(st);
@@ -383,7 +393,6 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
           aria-hidden={!actHud.title || Boolean(mapSchool)}
           tabIndex={actHud.title && !mapSchool ? 0 : -1}
         >
-          <span className="pin-beacon-dot" aria-hidden="true" />
           <span className="pin-beacon-text">{actHud.shortTitle}</span>
         </a>
 
@@ -430,7 +439,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
             <div className="sfc-meta">
               <span className="sfc-campus">{mapSchool?.campusLabel}</span>
               {mapSchool && mapSchool.eventCount > 0 && (
-                <span className="sfc-events">· {cs.eventsCount(mapSchool.eventCount)}</span>
+                <span className="sfc-events">/ {cs.eventsCount(mapSchool.eventCount)}</span>
               )}
             </div>
             {mapSchool?.primaryQq && (
@@ -480,7 +489,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
           </div>
 
           {programme.length > 0 && (
-            <div className="schedule-plinth">
+            <div className={`schedule-plinth${hasUpcoming ? '' : ' is-quiet'}`}>
               <div className="schedule-head">
                 <h2>{hasUpcoming ? c.upcomingHead : c.recentHead}</h2>
                 <a className="schedule-more" href="#activities">
@@ -532,6 +541,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
                   );
                 })}
               </ul>
+              {!hasUpcoming && <p className="schedule-quiet-note">{cs.offSeasonNote}</p>}
             </div>
           )}
         </div>

@@ -71,10 +71,33 @@ if (/\.detail-wide-body\s*\{[^}]*align-items:\s*start/.test(homeCss)) {
   errors.push('home.css .detail-wide-body must use align-items: stretch so .detail-sticky works');
 }
 
+// 4. Zero AI-slop round-dot characters or decorative dot icons in UI source & messages
+if (/\.pin-beacon-dot\b/.test(homeCss)) {
+  errors.push('home.css must not define decorative round-dot class .pin-beacon-dot');
+}
+const dotScanDirs = ['src/components', 'src/app', 'messages'];
+const dotRe = /[·•●]/;
+function walk(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, out);
+    else if (/\.(ts|tsx|js|mjs|json)$/.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+for (const relDir of dotScanDirs) {
+  for (const file of walk(path.join(root, relDir))) {
+    const content = fs.readFileSync(file, 'utf8');
+    if (dotRe.test(content)) {
+      errors.push(`Forbidden round-dot character (·/•/●) found in ${path.relative(root, file)}`);
+    }
+  }
+}
+
 if (errors.length) {
   console.error('Design invariant check FAILED:');
   for (const e of errors) console.error(' -', e);
   process.exit(1);
 }
 
-console.log('Design invariants verified: zero-crop CSS, strict chronological order, max 3/row, prominence separation, sticky grid alignment.');
+console.log('Design invariants verified: zero-crop CSS, strict chronological order, max 3/row, prominence separation, sticky grid alignment, zero AI-slop dots.');

@@ -2,7 +2,7 @@ import type { Locale } from '@/i18n/routing';
 
 export const homeCopy = {
   zh: {
-    kicker: '上海高校东方联合会 · 東方Project',
+    kicker: '上海高校东方联合会 / 東方Project',
     h1Line1: '幻想乡的弹幕，',
     h1Line2: '现实中的交流。',
     quote1:
@@ -15,7 +15,7 @@ export const homeCopy = {
     ctaActivities: '探索活动 ↓',
     ctaSchools: '寻找高校社团',
     upcomingHead: '近期活动',
-    recentHead: '近期活动记录',
+    recentHead: '最近举办',
     allActivities: '全部活动 ↓',
     jointBadge: (n: number) => `${n} 校联合`,
     dollTitle: '上海人形',
@@ -76,7 +76,7 @@ export const homeCopy = {
     qrCaption: '扫描二维码加入上海高校东方联合会',
   },
   en: {
-    kicker: 'Shanghai Collegiate Touhou Association · Touhou Project',
+    kicker: 'Shanghai Collegiate Touhou Association / Touhou Project',
     h1Line1: 'Danmaku of Gensokyo,',
     h1Line2: 'Connection in Reality.',
     quote1:
@@ -151,7 +151,7 @@ export const homeCopy = {
     qrCaption: 'Scan to join the SCTA QQ group',
   },
   ja: {
-    kicker: '上海高校東方連合会 · 東方Project',
+    kicker: '上海高校東方連合会 / 東方Project',
     h1Line1: '幻想郷の弾幕、',
     h1Line2: '現実での交流。',
     quote1:

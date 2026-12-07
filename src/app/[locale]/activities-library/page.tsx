@@ -64,9 +64,9 @@ export default async function Library({
             <a key={e.slug} href={href('/activities-library/' + encodeURIComponent(e.slug))}>
               <h2 lang={e.contentLocale}>{e.title}</h2>
               <p>
-                {e.category.map((c) => c.label).join(' · ')}
+                {e.category.map((c) => c.label).join(' / ')}
                 {e.participantsPerRound &&
-                  ' · ' + translation('participantsPerRound') + ' ' + e.participantsPerRound}
+                  ' / ' + translation('participantsPerRound') + ' ' + e.participantsPerRound}
               </p>
               <span className="under">{t.play}</span>
             </a>

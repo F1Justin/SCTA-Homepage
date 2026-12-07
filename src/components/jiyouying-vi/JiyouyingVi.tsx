@@ -146,7 +146,7 @@ export default async function JiyouyingVi({
                 className="original-link"
                 href={getPathname({ locale: 'zh', href: '/activities/jiyouying-vi' }) + '#story'}
               >
-                {editorial[locale].original} · <span lang="zh">{activity.originalTitle}</span>
+                {editorial[locale].original} / <span lang="zh">{activity.originalTitle}</span>
               </a>
             )}
           </div>

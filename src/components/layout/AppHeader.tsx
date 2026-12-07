@@ -41,7 +41,7 @@ export default function AppHeader({
         <a
           href={getPathname({ locale, href: '/' })}
           className="site-brand"
-          aria-label={brand.main + ' · ' + t.home}
+          aria-label={brand.main + ' - ' + t.home}
         >
           <Image
             src="/Logos/submark_1栅格版彩色带边距.png"

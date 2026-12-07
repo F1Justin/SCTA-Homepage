@@ -25,6 +25,7 @@ export interface EstuaryAnchor {
   x: number;
   y: number;
   progress: number;
+  pinVisible: boolean;
   w: number;
   h: number;
 }

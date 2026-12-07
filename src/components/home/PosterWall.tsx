@@ -450,7 +450,7 @@ export default function PosterWall({
                         </span>
                         <span className="idx-sub">
                           {schoolsTxt}
-                          {a.venue ? ` · ${a.venue.split('，')[0]}` : ''}
+                          {a.venue ? ` / ${a.venue.split('，')[0]}` : ''}
                         </span>
                       </span>
                     </a>

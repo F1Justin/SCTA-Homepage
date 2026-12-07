@@ -38,6 +38,13 @@ This document locks the visual, structural, and functional invariants of `scta.c
 - `/schools` uses the same uncropped 6-column heraldic crest gallery language as the homepage, with working multilingual search.
 - `/schools/[id]` splits campus groups and event/visitor groups clearly and lists related events without cropping posters.
 
+### E. Hero Spatial Composition, Typography & Zero AI-Slop Dots
+- **Zero Round-Dot Separators / Decorative Dots**: Visible `·` (U+00B7), `•` (U+2022), `●` (U+25CF), and decorative round-dot indicator elements (e.g., `.pin-beacon-dot`) are forbidden in UI templates and message strings; use clean slashes (`/`), whitespace, or crisp vertical crimson rules instead.
+- **Zero-Button Hero Canvas**: No playback buttons, close buttons, or boxed floating HUD cards on the Hero right side; clicking non-school space toggles Shanghai Doll ↔ Yangtze Estuary, clicking a campus triggers 3D camera zoom + spotlight + floating heraldic card with hairline leader, and the Doll may overlap gracefully behind the stone-printed right-bottom colophon.
+- **Off-Season Schedule Plinth**: When no upcoming events are scheduled (`upcoming.length === 0`), the left Hero plinth transitions calmly into an ink-topped "最近举办" (`is-quiet`) state listing the 2 most recent completed events plus a quiet off-season note, keeping Hero vertical rhythm balanced year-round.
+- **Restrained Structural Hairlines**: On detail pages (`/activities/[id]`, `/schools/[id]`), separate sections by generous whitespace rather than stacked heavy horizontal borders.
+- **Unified Editorial Serif Stack**: Display headings use a full-coverage CJK serif stack (`Source Han Serif SC` / `Songti SC` / `Noto Serif CJK SC`) so no Chinese headline mixes subset and fallback fonts.
+
 ## 3. Release Verification Gates
 
 Every change before commit/push must pass:

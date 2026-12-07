@@ -24,7 +24,7 @@ export default async function Home({ params }: { params: LocaleParams }) {
   ]);
 
   const upcoming = activities.filter((a) => a.upcoming).reverse();
-  const programme = (upcoming.length ? upcoming : activities).slice(0, 3);
+  const programme = upcoming.length ? upcoming.slice(0, 3) : activities.slice(0, 2);
   const schools: HomeSchool[] = rawSchools.map((s) => ({
     ...s,
     href: href('/schools/' + s.id),

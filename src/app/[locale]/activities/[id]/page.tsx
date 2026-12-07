@@ -236,7 +236,7 @@ export default async function ActivityPage({ params }: Props) {
       </h1>
       {locale !== 'zh' && (
         <a className="detail-original-link" href={getPathname({ locale: 'zh', href: path })}>
-          {t.original} · <span lang="zh">{e.originalTitle}</span>
+          {t.original} / <span lang="zh">{e.originalTitle}</span>
         </a>
       )}
     </header>
@@ -249,7 +249,7 @@ export default async function ActivityPage({ params }: Props) {
         <dd>
           <time dateTime={date}>
             {formatActivityDate(date, locale)}
-            {hasHour && ' · ' + clock.format(parseActivityDate(date))}
+            {hasHour && ' ' + clock.format(parseActivityDate(date))}
           </time>
           {facts.endDate && (
             <>
@@ -293,7 +293,7 @@ export default async function ActivityPage({ params }: Props) {
         {facts.organizers?.length ? (
           <>
             <dt>{t.organizer}</dt>
-            <dd>{facts.organizers.join(' · ')}</dd>
+            <dd>{facts.organizers.join(' / ')}</dd>
           </>
         ) : null}
       </dl>

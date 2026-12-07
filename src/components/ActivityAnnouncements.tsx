@@ -79,7 +79,7 @@ export default function ActivityAnnouncements({
                   </div>
                 ) : null}
                 <div className="notice-links">
-                  <a href={'#' + id} aria-label={permalink + ' · ' + n.title}>
+                  <a href={'#' + id} aria-label={permalink + ' - ' + n.title}>
                     {permalink}
                   </a>
                   {locale !== 'zh' && (

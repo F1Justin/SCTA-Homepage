@@ -70,12 +70,12 @@ export default async function Guide({ params }: Props) {
           {copy.library}
         </a>
         <header className="guide-head">
-          <p className="guide-type">{e.category.map((c) => c.label).join(' · ')}</p>
+          <p className="guide-type">{e.category.map((c) => c.label).join(' / ')}</p>
           <h1 lang={e.contentLocale}>{e.title}</h1>
           <p lang={e.contentLocale}>{e.summary}</p>
           {locale !== 'zh' && (
             <a className="original-link" href={getPathname({ locale: 'zh', href: p })}>
-              {copy.original} · <span lang="zh">{e.originalTitle}</span>
+              {copy.original} / <span lang="zh">{e.originalTitle}</span>
             </a>
           )}
           <dl className="guide-stats">

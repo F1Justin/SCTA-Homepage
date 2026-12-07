@@ -628,12 +628,12 @@
         if (ok) hi = D; else lo = D;
       }
       fitD = hi * (opts.zoom ? 1 / opts.zoom : 1);
-      // Separate clean framing distance for the upright Shanghai Doll (20° portrait lens, never clips!)
+      // Separate clean framing distance for the upright Shanghai Doll (20° portrait lens, monumental & proud!)
       const dCorners = [[-hw * 0.62, -hh * 0.86], [hw * 0.62, -hh * 0.86], [-hw * 0.62, hh * 0.86], [hw * 0.62, hh * 0.86]];
       let dlo = 50, dhi = 20000;
       for (let it = 0; it < 40; it++) {
         const D = (dlo + dhi) / 2, m = cameraFromEye(D, curAsp, dollPose(D, 0.14, 0), [0, 1, 0], dollFov, shD);
-        const ok = dCorners.every(([x, y]) => { const p = M.xf(m, x, y, 0); return Math.abs(p[0]) <= 0.90 && Math.abs(p[1]) <= 0.86; });
+        const ok = dCorners.every(([x, y]) => { const p = M.xf(m, x, y, 0); return Math.abs(p[0]) <= 0.94 && p[1] <= 0.92 && p[1] >= -1.04; });
         if (ok) dhi = D; else dlo = D;
       }
       fitDDoll = dhi;
@@ -828,7 +828,7 @@
       const arriveBase = isFinite(firstArrive) ? Math.min(firstArrive, t + 0.95) : t + 0.45;
       addArc(e.w, e.w, arriveBase - 0.50, tail + 0.6, 1, 0, 0, pinH, 1.15);
       raisePin(e.w, arriveBase - 0.04, tail + 1.6, pinH);
-      activeActAnchor = { w: e.w, pinH, start: t, end: tail + 1.1, id: e.id };
+      activeActAnchor = { w: e.w, pinH, start: t, pinAt: arriveBase - 0.04, end: tail + 1.1, id: e.id };
       uploadMarks();
       return tail + 1.8;
     }
@@ -1041,14 +1041,15 @@
       if (opts.onAnchor) {
         if (mode === 'school' && activeSchoolAnchor && morph > 0.92) {
           const [ax, ay] = project(activeSchoolAnchor.w[0], activeSchoolAnchor.w[1], activeSchoolAnchor.pinH);
-          opts.onAnchor({ kind: 'school', x: ax, y: ay, progress: 1, w: cssW, h: cssH });
+          opts.onAnchor({ kind: 'school', x: ax, y: ay, progress: 1, pinVisible: true, w: cssW, h: cssH });
         } else if (mode !== 'school' && activeActAnchor && !morphActive && morph > 0.98) {
           const [ax, ay] = project(activeActAnchor.w[0], activeActAnchor.w[1], activeActAnchor.pinH);
           const span = Math.max(0.1, activeActAnchor.end - activeActAnchor.start);
           const progress = Math.max(0, Math.min(1, (clock - activeActAnchor.start) / span));
-          opts.onAnchor({ kind: 'event', x: ax, y: ay, progress, w: cssW, h: cssH });
+          const pinVisible = clock >= activeActAnchor.pinAt && clock <= activeActAnchor.end;
+          opts.onAnchor({ kind: 'event', x: ax, y: ay, progress, pinVisible, w: cssW, h: cssH });
         } else {
-          opts.onAnchor({ kind: 'none', x: 0, y: 0, progress: 0, w: cssW, h: cssH });
+          opts.onAnchor({ kind: 'none', x: 0, y: 0, progress: 0, pinVisible: false, w: cssW, h: cssH });
         }
       }
 
