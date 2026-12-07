@@ -144,19 +144,7 @@ html:lang(ja) {
   transition: opacity 0.16s ease;
 }
 .site-brand:hover {
-  opacity: 0.92;
-}
-.site-brand .scta-logo-doll {
-  transform-box: fill-box;
-  transform-origin: 50% 62%;
-  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.site-brand:hover .scta-logo-doll {
-  transform: scale(1.06, 0.96) rotate(-2deg);
-}
-.site-brand:active .scta-logo-doll {
-  transform: scale(1.13, 0.87) rotate(2deg);
-  transition-duration: 0.1s;
+  opacity: 0.88;
 }
 .site-brand-svg {
   display: block;
@@ -1313,11 +1301,7 @@ html:lang(ja) {
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .crest-tile:hover .crest-logo {
-  transform: scale(1.07);
-}
-.crest-tile:active .crest-logo {
-  transform: scale(1.12, 0.88);
-  transition-duration: 0.08s;
+  transform: scale(1.06);
 }
 .crest-meta {
   display: flex;
