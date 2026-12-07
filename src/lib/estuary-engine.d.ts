@@ -11,11 +11,22 @@ export interface EstuaryCampus {
 }
 
 export interface EstuaryEvent {
-  slug: string;
+  id: string;
+  slug?: string;
   title: string;
   date: string;
   kind: 'single' | 'joint' | 'all';
   schools: string[];
+  venue?: string;
+}
+
+export interface EstuaryAnchor {
+  kind: 'none' | 'event' | 'school';
+  x: number;
+  y: number;
+  progress: number;
+  w: number;
+  h: number;
 }
 
 export interface EstuaryMeta {
@@ -47,6 +58,7 @@ export interface EstuaryMountOptions {
     schoolCampuses: EstuaryCampus[],
   ) => void;
   onResume?: () => void;
+  onAnchor?: (anchor: EstuaryAnchor) => void;
 }
 
 export interface EstuaryHandle {

@@ -56,6 +56,7 @@ export default function HomeExperience({
       <EstuaryHero
         ref={heroRef}
         locale={locale}
+        activities={activities}
         programme={programme}
         hasUpcoming={hasUpcoming}
         schools={schools}

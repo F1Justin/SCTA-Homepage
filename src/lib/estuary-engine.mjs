@@ -85,9 +85,10 @@
     layout(location=3) in vec4 aM; // shade, dollCol(0/1/2), delay(0..1), phase
     uniform mat4 uVP; uniform float uTime; uniform float uMode; uniform float uGrow; uniform float uLift;
     uniform float uMorph; uniform float uMorphDir; uniform float uIntro; uniform vec3 uCamRight; uniform vec3 uCamUp;
+    uniform vec4 uFocus;
     ${LENS_GLSL}
     out vec2 vC; out float vKind; out float vK; out float vT; out float vDCol; out float vShade;
-    out float vFlight; out float vLayer; out float vPhase; out float vIntroA;
+    out float vFlight; out float vLayer; out float vPhase; out float vIntroA; out float vDim;
     float hash1(float n){ return fract(sin(n) * 43758.5453123); }
     vec2 rot2(vec2 p, float a){ float c = cos(a), s = sin(a); return vec2(c*p.x - s*p.y, s*p.x + c*p.y); }
 
@@ -200,6 +201,9 @@
       vC = aC * qScale;
       vKind = aP.w; vK = k; vT = t; vDCol = aM.y; vShade = aM.x;
       vFlight = flight; vLayer = buoy; vPhase = aM.w + h1 * 6.283; vIntroA = iT;
+      float fDist = distance(aP.xy, uFocus.xy);
+      float fOut = smoothstep(uFocus.z * 0.42, uFocus.z * 1.65, fDist);
+      vDim = mix(1.0, 0.36, fOut * uFocus.w * t);
 
       // Delicate tumbling petal silhouette while drifting through the air
       vec2 shapedC = vC;
@@ -221,7 +225,7 @@
   const DOT_FS = `#version 300 es
     precision highp float;
     in vec2 vC; in float vKind; in float vK; in float vT; in float vDCol; in float vShade;
-    in float vFlight; in float vLayer; in float vPhase; in float vIntroA;
+    in float vFlight; in float vLayer; in float vPhase; in float vIntroA; in float vDim;
     uniform vec3 uInk; uniform vec3 uSea; uniform vec3 uCrimson; uniform vec3 uGold;
     uniform float uTime; uniform float uMode; uniform float uAlpha;
     out vec4 o;
@@ -236,7 +240,7 @@
 
       // Soft luminous backlit aura halo around drifting blossoms (vanishes cleanly at t=0 and t=1!)
       float aura = exp(-d * d * 1.9) * 0.42 * vFlight * (0.35 + 0.65 * vLayer);
-      float a = clamp(core + aura, 0.0, 1.0) * uAlpha * vIntroA;
+      float a = clamp(core + aura, 0.0, 1.0) * uAlpha * vIntroA * vDim;
       // Airy depth-of-field translucency on high-soaring petals
       a *= mix(1.0, 0.56 + 0.40 * (1.0 - vLayer), vFlight * 0.85);
       if (a <= 0.002) discard;
@@ -509,6 +513,10 @@
     let camRight = [1, 0, 0], camUp = [0, 1, 0];
     let VP, IVP, view = [1, 1], dpr = 1, cssW = 1, cssH = 1;
     const focus = opts.focus || [0, 0];
+    let focusBlend = 0, focusTargetBlend = 0;
+    let focusCur = [focus[0], focus[1]], focusGoal = [focus[0], focus[1]];
+    let activeActAnchor = null;
+    let activeSchoolAnchor = null;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const introEnabled = hasDoll && Boolean(opts.intro) && !reduce;
@@ -530,19 +538,17 @@
       }
     }
 
-    function cameraFromEye(D, asp, eye, up, fovRad = estFov, shOverride = null) {
-      const tx = focus[0], ty = focus[1];
+    function cameraFromEye(D, asp, eye, up, fovRad = estFov, shOverride = null, txOverride = focus[0], tyOverride = focus[1]) {
       const sh = shOverride || (opts.shift && opts.shift()) || [0, 0];
       const T = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, sh[0],sh[1],0,1]);
-      return M.mul(T, M.mul(M.persp(fovRad, asp, D * 0.08, D * 6), M.look(eye, [tx, ty, 0], up)));
+      return M.mul(T, M.mul(M.persp(fovRad, asp, D * 0.08, D * 6), M.look(eye, [txOverride, tyOverride, 0], up)));
     }
-    function heliPose(D, tlt, az) {
+    function heliPose(D, tlt, az, txOverride = focus[0], tyOverride = focus[1]) {
       // True Z-up helicopter on a constant-altitude circle around Shanghai center (XY = solid ground, +Z = sky!)
       // az < 0 = Southwest looking NE toward center; az = 0 = due South; az > 0 = Southeast looking NW toward center
-      const tx = focus[0], ty = focus[1];
       const R = D * Math.sin(tlt); // horizontal ground distance from center (tlt = angle from vertical, e.g. 54 deg)
       const H = D * Math.cos(tlt); // constant helicopter altitude above solid earth
-      return [tx + R * Math.sin(az), ty - R * Math.cos(az), H];
+      return [txOverride + R * Math.sin(az), tyOverride - R * Math.cos(az), H];
     }
     function dollPose(D, pitch, yaw) {
       const tx = focus[0], ty = focus[1];
@@ -552,6 +558,7 @@
     }
     function updateCameraForMorph() {
       const e = ease3(morph);
+      const fb = focusBlend * e;
       // 1. Standing Shanghai Doll subtle 3D gallery turn (up = +Y)
       const turnDur = Math.max(3.5, (opts.holdDoll ?? 2.65) + 0.95);
       const tu = Math.min(1, Math.max(0, (clock - turnStart) / turnDur));
@@ -562,12 +569,15 @@
       const dollPitchRad = ((9.0 + (-3.0 - 9.0) * te) + poisePitch) * Math.PI / 180;
 
       // 2. Solid-earth Z-up helicopter tracking orbit from Southwest (-18°) -> South (0°) -> Southeast (+18°)
-      // Ultra-calm documentary aerial drift (~0.55°/sec, ~3 min full cycle) so enlarged 150% landscape feels monumental!
+      // Gently settles and zooms in ~1.47x toward the selected school when School Focus is active!
       const orbOn = orbitEnabled && !reduce;
-      const estAzRad = orbOn ? Math.sin(clock * 0.032 - 0.85) * 18.0 * Math.PI / 180 : 0;
+      const estAzRad = orbOn ? Math.sin(clock * 0.032 - 0.85) * 18.0 * (1 - 0.68 * fb) * Math.PI / 180 : 0;
+      const tx = focus[0] + (focusCur[0] - focus[0]) * fb * 0.78;
+      const ty = focus[1] + (focusCur[1] - focus[1]) * fb * 0.78;
+      const estD = fitD * (1 - 0.32 * fb);
 
       const eyeD = dollPose(fitDDoll, dollPitchRad, dollYawRad);
-      const eyeH = heliPose(fitD, targetTilt, estAzRad);
+      const eyeH = heliPose(estD, targetTilt, estAzRad, tx, ty);
       const eye = hasDoll
         ? [eyeD[0] + (eyeH[0] - eyeD[0]) * e, eyeD[1] + (eyeH[1] - eyeD[1]) * e, eyeD[2] + (eyeH[2] - eyeD[2]) * e]
         : eyeH;
@@ -578,8 +588,9 @@
       const up = [ux / ul, uy / ul, uz / ul];
 
       // Exact orthonormal camera right & up basis from (eye -> target, up)
-      const tx = focus[0], ty = focus[1];
-      let fx = tx - eye[0], fy = ty - eye[1], fz = -eye[2];
+      const lookX = hasDoll ? (focus[0] + (tx - focus[0]) * e) : tx;
+      const lookY = hasDoll ? (focus[1] + (ty - focus[1]) * e) : ty;
+      let fx = lookX - eye[0], fy = lookY - eye[1], fz = -eye[2];
       const fl = Math.hypot(fx, fy, fz) || 1;
       fx /= fl; fy /= fl; fz /= fl;
       let rx = fy * up[2] - fz * up[1], ry = fz * up[0] - fx * up[2], rz = fx * up[1] - fy * up[0];
@@ -588,12 +599,12 @@
       camRight = [rx, ry, rz];
       camUp = [ry * fz - rz * fy, rz * fx - rx * fz, rx * fy - ry * fx];
 
-      const curD = hasDoll ? (fitDDoll + (fitD - fitDDoll) * e) : fitD;
+      const curD = hasDoll ? (fitDDoll + (estD - fitDDoll) * e) : estD;
       const curFov = hasDoll ? (dollFov + (estFov - dollFov) * e) : estFov;
       const shE = (opts.shift && opts.shift()) || [0, 0];
       const shD = (opts.dollShift && opts.dollShift()) || shE;
       const curSh = hasDoll ? [shD[0] + (shE[0] - shD[0]) * e, shD[1] + (shE[1] - shD[1]) * e] : shE;
-      VP = cameraFromEye(curD, curAsp, eye, up, curFov, curSh);
+      VP = cameraFromEye(curD, curAsp, eye, up, curFov, curSh, lookX, lookY);
       IVP = M.inv(VP);
       pxPerUnit = Math.abs(project(S, 0, 0)[0] - project(0, 0, 0)[0]);
     }
@@ -663,7 +674,7 @@
         }
       }
       if (best !== hover) { hover = best; opts.onHover && opts.onHover(best, best && project(best.w[0], best.w[1], 0)); }
-      canvas.style.cursor = (best || morph < 0.05) ? 'pointer' : 'default';
+      canvas.style.cursor = 'pointer';
       kick();
     }
     function leave() { lens.ts = 0; if (hover) { hover = null; opts.onHover && opts.onHover(null); } kick(); }
@@ -671,10 +682,23 @@
     canvas.addEventListener('pointerdown', e => { pointer(e); });
     canvas.addEventListener('pointerleave', leave);
     canvas.addEventListener('pointercancel', leave);
-    canvas.addEventListener('click', () => {
-      if (morph < 0.15) { morphTo(1); return; }
-      if (hover) showSchool(hover.school, hover.id);
-      else if (mode === 'school') resumeStory();
+    canvas.addEventListener('click', (e) => {
+      pointer(e);
+      if (morphActive) {
+        toggleMorph();
+        return;
+      }
+      if (morph < 0.5) {
+        morphTo(1);
+        return;
+      }
+      if (hover) {
+        showSchool(hover.school, hover.id);
+      } else if (mode === 'school') {
+        resumeStory();
+      } else {
+        toggleMorph();
+      }
     });
     canvas.style.touchAction = 'pan-y';
 
@@ -804,6 +828,7 @@
       const arriveBase = isFinite(firstArrive) ? Math.min(firstArrive, t + 0.95) : t + 0.45;
       addArc(e.w, e.w, arriveBase - 0.50, tail + 0.6, 1, 0, 0, pinH, 1.15);
       raisePin(e.w, arriveBase - 0.04, tail + 1.6, pinH);
+      activeActAnchor = { w: e.w, pinH, start: t, end: tail + 1.1, id: e.id };
       uploadMarks();
       return tail + 1.8;
     }
@@ -836,10 +861,17 @@
       if (!c0) return;
       if (hasDoll && morph < 0.95) morphTo(1, 1.35);
       mode = 'school';
+      // Compute smooth camera focus centroid (60% clicked campus, 40% all-campus mean)
+      let cx = 0, cy = 0;
+      for (const sc of schoolCampuses) { cx += sc.w[0]; cy += sc.w[1]; }
+      cx /= schoolCampuses.length; cy /= schoolCampuses.length;
+      focusGoal = [c0.w[0] * 0.6 + cx * 0.4, c0.w[1] * 0.6 + cy * 0.4];
+      focusTargetBlend = 1;
+
       const t = clock + 0.02;
       clearLights(t);
-      // Gracefully pause & let flying arcs finish smoothly along their tails
-      arcs.forEach(a => { if (a.d[10] > t) a.d[10] = t; a.end = Math.min(a.end, t + 1.8); });
+      // Gracefully retire previous arcs & pins
+      arcs.forEach(a => { if (a.d[10] > t) a.d[10] = t; a.end = Math.min(a.end, t + 1.6); });
       for (let j = pinBase; j < pinBase + 64; j++) if (marks[j * MK + 5] > t) marks[j * MK + 5] = t;
 
       const tail = t + 1e6;
@@ -851,14 +883,32 @@
         addArc(c.w, c.w, t0, tail, 1, 0, 0, pinH, 1.3);
         raisePin(c.w, t0 + 0.14, tail, pinH);
       });
-      uploadMarks();
+
+      // Gently illuminate real Shanghai event connections radiating from this school
       const evs = events.filter(e => e.schools.includes(sid));
+      const linked = new Set();
+      let arcCount = 0;
+      for (const ev of evs) {
+        if (arcCount >= 6) break;
+        const dVenue = Math.hypot(ev.w[0] - c0.w[0], ev.w[1] - c0.w[1]);
+        const key = `${Math.round(ev.w[0] / 4)},${Math.round(ev.w[1] / 4)}`;
+        if (dVenue > 10 && !linked.has(key)) {
+          linked.add(key);
+          addArc(c0.w, ev.w, t + 0.12 + arcCount * 0.09, tail, arcCount % 2 === 0 ? 0 : 2, undefined, 0, 0, 1.15);
+          arcCount++;
+        }
+      }
+
+      activeSchoolAnchor = { w: c0.w, pinH };
+      uploadMarks();
       opts.onSchool && opts.onSchool(sid, c0, evs, schoolCampuses);
       kick();
     }
     function resumeStory() {
       if (mode === 'story') return;
       mode = 'story';
+      focusTargetBlend = 0;
+      activeSchoolAnchor = null;
       const t = clock;
       arcs.forEach(a => { if (a.d[10] > t) a.d[10] = t; a.end = Math.min(a.end, t + 1.6); });
       for (let i = pinBase; i < pinBase + 64; i++) if (marks[i * MK + 5] > t) marks[i * MK + 5] = t;
@@ -892,11 +942,17 @@
       nextAt = Infinity;
       nextAmbientAt = Infinity;
       if (target < 0.5) {
-        // Gently retire arcs & pins before reassembling into the Shanghai Doll
+        // Gently retire arcs, pins & school focus before reassembling into the Shanghai Doll
+        const wasSchool = mode === 'school';
+        mode = 'story';
+        focusTargetBlend = 0;
+        activeSchoolAnchor = null;
+        activeActAnchor = null;
         const t = clock;
         arcs.forEach(a => { if (a.d[10] > t) a.d[10] = t; a.end = Math.min(a.end, t + 1.2); });
         for (let i = pinBase; i < pinBase + 64; i++) if (marks[i * MK + 5] > t) marks[i * MK + 5] = t;
         clearLights(t); uploadMarks();
+        if (wasSchool) opts.onResume && opts.onResume();
       }
       notifyMorph();
       kick();
@@ -951,8 +1007,20 @@
         }
         notifyMorph();
       }
-      // Continuously update camera for Doll 3D turn, morph transition, AND subtle Estuary helicopter orbit!
-      if ((hasDoll && morph < 0.999) || (orbitEnabled && !reduce)) {
+      // Smooth camera focus damping for School Focus
+      const fbStep = 1 - Math.exp(-dt / 0.32);
+      const focusMoving =
+        Math.abs(focusBlend - focusTargetBlend) > 0.001 ||
+        Math.hypot(focusCur[0] - focusGoal[0], focusCur[1] - focusGoal[1]) > 0.05;
+      if (focusMoving) {
+        focusBlend += (focusTargetBlend - focusBlend) * fbStep;
+        if (Math.abs(focusBlend - focusTargetBlend) < 0.001) focusBlend = focusTargetBlend;
+        focusCur[0] += (focusGoal[0] - focusCur[0]) * fbStep;
+        focusCur[1] += (focusGoal[1] - focusCur[1]) * fbStep;
+      }
+
+      // Continuously update camera for Doll 3D turn, morph transition, School Focus glide, AND subtle Estuary orbit!
+      if ((hasDoll && morph < 0.999) || focusMoving || (orbitEnabled && !reduce)) {
         updateCameraForMorph();
       }
 
@@ -970,7 +1038,21 @@
 
       draw();
 
-      const settling = Math.abs(lens.tx - lens.x) + Math.abs(lens.ty - lens.y) > 0.01 || Math.abs(lens.ts - lens.s) > 0.003;
+      if (opts.onAnchor) {
+        if (mode === 'school' && activeSchoolAnchor && morph > 0.92) {
+          const [ax, ay] = project(activeSchoolAnchor.w[0], activeSchoolAnchor.w[1], activeSchoolAnchor.pinH);
+          opts.onAnchor({ kind: 'school', x: ax, y: ay, progress: 1, w: cssW, h: cssH });
+        } else if (mode !== 'school' && activeActAnchor && !morphActive && morph > 0.98) {
+          const [ax, ay] = project(activeActAnchor.w[0], activeActAnchor.w[1], activeActAnchor.pinH);
+          const span = Math.max(0.1, activeActAnchor.end - activeActAnchor.start);
+          const progress = Math.max(0, Math.min(1, (clock - activeActAnchor.start) / span));
+          opts.onAnchor({ kind: 'event', x: ax, y: ay, progress, w: cssW, h: cssH });
+        } else {
+          opts.onAnchor({ kind: 'none', x: 0, y: 0, progress: 0, w: cssW, h: cssH });
+        }
+      }
+
+      const settling = Math.abs(lens.tx - lens.x) + Math.abs(lens.ty - lens.y) > 0.01 || Math.abs(lens.ts - lens.s) > 0.003 || focusMoving;
       const dollBreathing = morph < 0.99;
       const orbiting = orbitEnabled && !reduce;
       const animating = morphActive || autoMorphAt >= 0 || dollBreathing || orbiting || (!reduce && mode === 'story') || arcs.some(x => x.d[8] + x.d[9] > clock - 0.1) || lens.s > 0;
@@ -1024,6 +1106,7 @@
       gl.uniform3fv(pDot.u.uGold, GOLD);
       gl.uniform1f(pDot.u.uGrow, opts.grow ?? 1.9); gl.uniform1f(pDot.u.uLift, opts.lift ?? 1.5);
       gl.uniform1f(pDot.u.uAlpha, opts.alpha ?? 1);
+      gl.uniform4f(pDot.u.uFocus, focusCur[0], focusCur[1], 115.0, focusBlend);
       lensU(pDot.u);
       gl.bindVertexArray(dotVao); gl.uniform1f(pDot.u.uMode, 0);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N);
