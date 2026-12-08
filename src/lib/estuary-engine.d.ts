@@ -36,6 +36,7 @@ export interface EstuaryMeta {
 
 export interface EstuaryMountOptions {
   base?: string;
+  signal?: AbortSignal;
   tilt?: number;
   estFov?: number;
   radius?: number;
@@ -60,6 +61,8 @@ export interface EstuaryMountOptions {
   ) => void;
   onResume?: () => void;
   onAnchor?: (anchor: EstuaryAnchor) => void;
+  onContextLost?: () => void;
+  onContextRestored?: () => void;
 }
 
 export interface EstuaryHandle {
@@ -80,6 +83,7 @@ export interface EstuaryHandle {
   setMorph: (value: number) => void;
   toggleMorph: () => void;
   pause: (paused: boolean) => void;
+  setMotionPaused: (paused: boolean) => void;
   destroy: () => void;
 }
 

@@ -1,5 +1,6 @@
 import { editorial } from '@/i18n/editorial';
-import { siteUrl, SITE_URL } from '@/i18n/metadata';
+import { siteUrl } from '@/i18n/metadata';
+import { organization, organizationId, websiteId } from '@/lib/public-entities';
 import type { Locale } from '@/i18n/routing';
 export function JsonLd({ data }: { data: object }) {
   return (
@@ -30,18 +31,21 @@ export function Breadcrumbs({ locale, trail }: { locale: Locale; trail: [string,
     />
   );
 }
-export function Organization({ locale }: { locale: Locale }) {
+export function SiteIdentity({ locale }: { locale: Locale }) {
   return (
     <JsonLd
       data={{
-        '@type': 'Organization',
-        '@id': SITE_URL + '/#organization',
-        name: editorial[locale].rights,
-        alternateName: ['SCTA', 'Shanghai Collegiate Touhou Association'],
-        url: SITE_URL,
-        foundingDate: '2023-11',
-        logo: SITE_URL + '/icons/icon-512x512.png',
-        sameAs: ['https://space.bilibili.com/188894280'],
+        '@graph': [
+          organization(locale),
+          {
+            '@type': 'WebSite',
+            '@id': websiteId,
+            url: siteUrl('zh', '/'),
+            name: editorial[locale].rights,
+            inLanguage: ['zh', 'en', 'ja'],
+            publisher: { '@id': organizationId },
+          },
+        ],
       }}
     />
   );

@@ -1,25 +1,12 @@
 import Image from 'next/image';
 import { getPathname } from '@/i18n/navigation';
-import { formatActivityDate, parseActivityDate, ACTIVITY_TIME_ZONE } from '@/i18n/activity-date';
+import { dayKey, formatActivityDate, parseActivityDate } from '@/i18n/activity-date';
 import { getEventFacts } from '@/lib/event-facts';
 import { homeCopy } from '@/components/home/copy';
 import type { Locale } from '@/i18n/routing';
 import type { ActivitySummary } from '@/types/content';
-
-export function eventPath(slug: string) {
-  return '/activities/' + encodeURIComponent(slug);
-}
-
-const calendar = new Intl.DateTimeFormat('sv-SE', {
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-  timeZone: ACTIVITY_TIME_ZONE,
-});
-
-export function dayKey(date: Date) {
-  return calendar.format(date);
-}
+import { eventPath } from '@/lib/public-entities';
+import { isMingzhuyan } from '@/lib/activity-source.mjs';
 
 export function EventRows({
   events,
@@ -37,7 +24,7 @@ export function EventRows({
         const facts = getEventFacts(event.slug, locale);
         const d = parseActivityDate(event.date);
         const dateKey = dayKey(d);
-        const isMingzhu = facts.seriesId === 'mingzhuyan' || /明珠宴/.test(event.originalTitle);
+        const isMingzhu = isMingzhuyan(facts.seriesId, event.originalTitle);
         const catKey = isMingzhu
           ? 'only'
           : event.category?.id === 'tho'

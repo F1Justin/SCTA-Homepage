@@ -6,7 +6,7 @@ import { getSchools } from '@/data/schools';
 import { setRouteLocale, type LocaleParams } from '@/i18n/route-locale';
 import { pageMetadata } from '@/i18n/metadata';
 import { getPathname } from '@/i18n/navigation';
-import { Organization } from '@/components/editorial/Metadata';
+import { SiteIdentity } from '@/components/editorial/Metadata';
 
 export const revalidate = 3600;
 
@@ -32,7 +32,7 @@ export default async function Home({ params }: { params: LocaleParams }) {
 
   return (
     <SitePage locale={locale} path="/">
-      <Organization locale={locale} />
+      <SiteIdentity locale={locale} />
       <HomeExperience
         locale={locale}
         activities={activities}

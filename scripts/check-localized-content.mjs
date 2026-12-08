@@ -218,8 +218,8 @@ function checkSchools() {
   assert(Array.isArray(schools), sourceFile + ': expected a school directory');
   for (const [i, school] of schools.entries()) {
     text(school.id, sourceFile + '[' + i + '].id');
-    assert(Array.isArray(school.groups), sourceFile + ': ' + school.id + '.groups: expected a list of QQ numbers');
-    school.groups.forEach((group, j) => text(group, sourceFile + ': ' + school.id + '.groups[' + j + ']'));
+    assert(Array.isArray(school.groups), sourceFile + ': ' + school.id + '.groups: expected listed public groups');
+    school.groups.forEach((group, j) => text(group.key, sourceFile + ': ' + school.id + '.groups[' + j + '].key'));
   }
   for (const locale of routing.locales) {
     const file = directory + '/' + locale + '.json';
@@ -230,8 +230,8 @@ function checkSchools() {
       const school = record(copy[id], where);
       text(school.name, where + '.name');
       const entries = record(school.groups ?? {}, where + '.groups');
-      sameKeys(Object.keys(entries), groups, where + '.groups');
-      for (const group of groups) {
+      sameKeys(Object.keys(entries), groups.map(group => group.key), where + '.groups');
+      for (const { key: group } of groups) {
         const label = where + '.groups.' + group;
         const entry = record(entries[group], label);
         text(entry.name, label + '.name');

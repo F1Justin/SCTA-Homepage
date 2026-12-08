@@ -33,7 +33,7 @@ export default function LanguageLinks({
           lang={link.locale}
           hrefLang={link.locale}
           aria-current={locale === link.locale ? 'true' : undefined}
-          aria-label={names[link.locale].name}
+          aria-label={names[link.locale].short + ' ' + names[link.locale].name}
         >
           {names[link.locale].short}
         </a>

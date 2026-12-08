@@ -50,13 +50,13 @@ export default function AppFooter({ locale }: { locale: Locale }) {
       <div className="site-colophon-inner">
         <div>
           <div className="site-colophon-brand">
-            <SctaLogo className="site-colophon-svg" />
-            <h3 className="visually-hidden">{f.title}</h3>
+            <SctaLogo tone="colophon" className="site-colophon-svg" />
+            <h2 className="visually-hidden">{f.title}</h2>
           </div>
           <p>{f.tagline}</p>
         </div>
         <div>
-          <h4>{f.linksHead}</h4>
+          <h3>{f.linksHead}</h3>
           <ul className="site-colophon-links">
             <li><a href={href('/')}>{t.home}</a></li>
             <li><a href={href('/activities')}>{t.archive}</a></li>
@@ -66,7 +66,7 @@ export default function AppFooter({ locale }: { locale: Locale }) {
           </ul>
         </div>
         <div>
-          <h4>{f.contactHead}</h4>
+          <h3>{f.contactHead}</h3>
           <ul className="site-colophon-links">
             <li>{f.qqLine}</li>
             <li><a href={bilibili} target="_blank" rel="noopener noreferrer">{f.biliLabel}</a></li>

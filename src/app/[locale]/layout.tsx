@@ -32,7 +32,6 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
     metadataBase: new URL(SITE_URL),
     title: t('title'),
     description: t('description'),
-    keywords: t('keywords'),
     icons: {
       icon: [
         { url: '/icons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },

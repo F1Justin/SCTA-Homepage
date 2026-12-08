@@ -9,6 +9,7 @@ import type { Activity } from '@/types/content';
 import type { ActivityAnnouncement } from '@/lib/activity-announcements';
 import ActivityAnnouncements, { announcementSectionId } from '@/components/ActivityAnnouncements';
 import ArtworkViewer from './ArtworkViewer';
+import TicketPreview from './TicketPreview';
 import styles from './jiyouying-vi.module.css';
 
 const assets = '/content/activities/jiyouying-vi';
@@ -247,18 +248,8 @@ export default async function JiyouyingVi({
             </div>
           </div>
 
-          <details className={styles.ticketEmbed}>
-            <summary>{t('ticketEmbedToggle')}</summary>
-            <p className={styles.ticketEmbedHint}>{t('ticketEmbedHint')}</p>
-            <iframe
-              className={styles.ticketFrame}
-              src={ticketSite + '/embed/vi'}
-              title={t('ticketPreview')}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              sandbox=""
-            />
-          </details>
+          <TicketPreview src={ticketSite + '/embed/vi'} toggle={t('ticketEmbedToggle')}
+            hint={t('ticketEmbedHint')} title={t('ticketPreview')} />
         </section>
 
         <section id="artwork" className={styles.chapter} aria-labelledby="vi-artwork-heading">

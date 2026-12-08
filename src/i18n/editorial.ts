@@ -156,7 +156,7 @@ const en: typeof zh = {
     'Rules, running orders and equipment lists for organisers planning their next gathering.',
   contribution: 'Contribute a guide',
   aboutIntro:
-    'Founded in November 2023, the Shanghai Collegiate Touhou Alliance connects university Touhou circles across Shanghai. Fans from other cities and outside the universities are welcome.',
+    'Founded in November 2023, the Shanghai Collegiate Touhou Association connects university Touhou circles across Shanghai. Fans from other cities and outside the universities are welcome.',
   aboutBody:
     'From a single classroom gathering to a convention organised by several campuses, these events are the work of local circles and artists. The archive preserves their posters, venues and dated announcements alongside practical guides for the next organiser.',
   firstConcert: 'In May 2019, the Boiling Point Manga Club and its Fenglin branch staged the first Touhou Guanghuayu concert on Fudan’s Fenglin Campus.',
@@ -182,7 +182,7 @@ const en: typeof zh = {
   toProgramme: 'View programme',
   item: 'entries',
   portal: 'Public chat group',
-  rights: 'Shanghai Collegiate Touhou Alliance',
+  rights: 'Shanghai Collegiate Touhou Association',
 };
 const ja: typeof zh = {
   home: 'ホーム',

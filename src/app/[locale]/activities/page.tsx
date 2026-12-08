@@ -3,10 +3,11 @@ import PosterWall from '@/components/home/PosterWall';
 import type { HomeActivity } from '@/components/home/types';
 import { getHomeActivities } from '@/lib/home-activities';
 import { setRouteLocale, type LocaleParams } from '@/i18n/route-locale';
-import { pageMetadata } from '@/i18n/metadata';
+import { pageMetadata, siteUrl } from '@/i18n/metadata';
 import { editorial } from '@/i18n/editorial';
 import { Breadcrumbs } from '@/components/editorial/Metadata';
 import { one, type QueryParams } from '@/lib/directory-query';
+import { eventsCalendarPath, eventsJsonPath } from '@/lib/public-events';
 
 export async function generateMetadata({ params, searchParams }: { params: LocaleParams; searchParams: QueryParams }) {
   const locale = setRouteLocale((await params).locale);
@@ -16,6 +17,10 @@ export async function generateMetadata({ params, searchParams }: { params: Local
     title: t.archive,
     description: t.archiveIntro,
     filtered: Boolean(one(query.q) || one(query.year) || one(query.type ?? query.category)),
+    types: {
+      'application/ld+json': siteUrl(locale, eventsJsonPath),
+      'text/calendar': siteUrl(locale, eventsCalendarPath),
+    },
   });
 }
 

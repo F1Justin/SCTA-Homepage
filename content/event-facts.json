@@ -1,4 +1,8 @@
 {
+  "publicationDates": {
+    "东方雪华祭": "2026-12-08",
+    "民俗幻想乡上海海关学院东方例会": "2026-12-08"
+  },
   "series": {
     "jiyouying": {
       "zh": "东方济悠樱",
@@ -734,6 +738,7 @@
     },
     "东方雪华祭": {
       "seriesId": "songjiang",
+      "posterNames": ["東方雪華祭", "festival of winter blossoms"],
       "memberIds": [
         "dhu",
         "sues-engineering",
@@ -789,6 +794,7 @@
       },
       "sources": [
         "article",
+        "poster",
         "2026-11-28T19:01:06+08:00"
       ],
       "summary": {
@@ -948,6 +954,7 @@
       "addressId": "jinshanzui-hotel"
     },
     "民俗幻想乡上海海关学院东方例会": {
+      "posterNames": ["Custom of Gensokyo"],
       "memberIds": [
         "shcc"
       ],

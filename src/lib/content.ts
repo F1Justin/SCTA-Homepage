@@ -6,6 +6,7 @@ import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeRaw from 'rehype-raw';
+import rehypeSanitize from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 import type { Root, Element, ElementContent, Text } from 'hast';
 import { getTranslations } from 'next-intl/server';
@@ -17,6 +18,7 @@ import { routing, type Locale } from '@/i18n/routing';
 import type { Activity, ActivitySummary, Blueprint, BlueprintSummary } from '@/types/content';
 import { readActivityPoster } from './posters';
 import { getEventFacts } from './event-facts';
+import { activitySourceDate, posterProminence } from './activity-source.mjs';
 
 function linkifyText(node: Text): ElementContent[] {
   const parts: ElementContent[] = [];
@@ -45,6 +47,9 @@ function prepareArticleMarkup() {
         if (followsSourceTitle && /^h[1-5]$/.test(node.tagName)) {
           node.tagName = 'h' + (Number(node.tagName.slice(1)) + 1);
         }
+        if (node.tagName === 'a' && node.properties.target === '_blank') {
+          node.properties.rel = ['noopener', 'noreferrer'];
+        }
         if (['a', 'pre', 'code', 'script', 'style', 'textarea'].includes(node.tagName)) continue;
         adjust(node);
         node.children = node.children.flatMap(child => child.type === 'text' ? linkifyText(child) : [child]);
@@ -59,6 +64,29 @@ const processor = unified()
   .use(remarkRehype, { allowDangerousHtml: true })
   .use(rehypeRaw)
   .use(prepareArticleMarkup)
+  .use(rehypeSanitize, {
+    tagNames: [
+      'p', 'br', 'hr', 'span', 'a', 'em', 'strong', 'b', 'i', 'del', 's', 'sup', 'sub',
+      'blockquote', 'ul', 'ol', 'li', 'pre', 'code', 'h2', 'h3', 'h4', 'h5', 'h6',
+      'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td',
+      'figure', 'figcaption', 'img', 'details', 'summary', 'time',
+    ],
+    attributes: {
+      '*': ['lang', 'title'],
+      a: ['href', ['target', '_blank'], ['rel', 'noopener', 'noreferrer']],
+      img: ['src', 'alt', 'width', 'height', ['loading', 'lazy', 'eager'], ['decoding', 'async', 'sync']],
+      h2: [['id', /^section-\d+$/]],
+      h3: [['id', /^section-\d+$/]],
+      ol: ['start'],
+      td: ['colSpan', 'rowSpan'],
+      th: ['colSpan', 'rowSpan', 'scope'],
+      details: ['open'],
+      time: ['dateTime'],
+    },
+    protocols: { href: ['http', 'https', 'mailto'], src: ['https'] },
+    clobber: [],
+    strip: ['script', 'style', 'iframe', 'object', 'embed'],
+  })
   .use(rehypeStringify)
   .freeze();
 
@@ -149,18 +177,18 @@ const activitySources = contentCache(async () => {
       }
       return poster;
     };
-    // YAML turns unquoted calendar dates into midnight UTC. Keep the recorded precision.
-    const literal = data.date instanceof Date && source.matter.match(/^date:[ \t]*(\d[^#\r\n]*)/m)?.[1].trim();
-    const recordedDate = data.date instanceof Date ? literal || data.date.toISOString() : String(data.date ?? '');
-    const date = getEventFacts(slug, routing.defaultLocale).startDate ?? recordedDate;
+    const facts = getEventFacts(slug, routing.defaultLocale);
+    const date = activitySourceDate(source, facts.startDate);
+    const originalTitle = String(data.title).trim();
     const category = data.category ? categoryId(data.category) : null;
-    return { slug, originalTitle: String(data.title).trim(), translate, date, timestamp: parseActivityDate(date).getTime(), category, getPoster };
+    const prominence = posterProminence(data.prominence, facts.seriesId, originalTitle);
+    return { slug, originalTitle, translate, date, timestamp: parseActivityDate(date).getTime(), category, prominence, getPoster };
   }).sort((a, b) => b.timestamp - a.timestamp);
 });
 
 const getActivityIndex = localizedCache(async locale => {
   const [sources, t] = await Promise.all([activitySources(), getTranslations({ locale, namespace: 'categories' })]);
-  const records = await Promise.all(sources.map(async ({ slug, originalTitle, translate, date, category, getPoster }) => {
+  const records = await Promise.all(sources.map(async ({ slug, originalTitle, translate, date, category, prominence, getPoster }) => {
     const { document: { data, content }, contentLocale } = await translate(locale);
     const editorial = getEventFacts(slug, locale).summary;
     const getBody = once(async () => {
@@ -168,7 +196,7 @@ const getActivityIndex = localizedCache(async locale => {
       const text = contentHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       return { contentHtml, description: editorial || text.slice(0, 160), preview: editorial || text.slice(0, 120) };
     });
-    const summary = { slug, originalTitle, title: String(data.title).trim(), contentLocale, date, category: category && { id: category, label: t(category) } };
+    const summary = { slug, originalTitle, title: String(data.title).trim(), contentLocale, date, prominence, category: category && { id: category, label: t(category) } };
     return { summary, editorial, getPoster, getBody };
   }));
   return { records, bySlug: new Map(records.map(record => [record.summary.slug, record])) };

@@ -1459,3 +1459,27 @@ button:disabled {
 :lang(en) .event-row time>span{white-space:nowrap}
 :lang(en) .programme-rows time{font-size:clamp(1.35rem,2.05vw,2rem)}
 @media(max-width:720px){:lang(en) .event-row time,:lang(en) .programme-rows time{font-size:1.08rem}}
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .site-header, .site-colophon, .detail-prevnext, .detail-actions,
+  .skip-link, dialog, .filter-bar, .head-controls {
+    display: none !important;
+  }
+  .scta-page-surface, .detail-reading, .detail-facts-plinth {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+  main .detail-sticky {
+    position: static;
+  }
+  main h1, main h2, main h3, main .detail-facts {
+    break-after: avoid-page;
+  }
+  main figure, .detail-facts-plinth {
+    break-inside: avoid-page;
+  }
+}

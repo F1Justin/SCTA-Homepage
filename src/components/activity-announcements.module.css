@@ -181,7 +181,7 @@
   .section {
     color: var(--vi-ink, #d1d5db);
     --announcement-line: var(--vi-line, #374151);
-    --announcement-accent: var(--vi-accent, #f87171);
+    --announcement-accent: var(--vi-accent, var(--wine, #ffa1b9));
     --announcement-muted: var(--vi-muted, #9ca3af);
     --announcement-surface: var(--vi-paper, #1f2937);
   }

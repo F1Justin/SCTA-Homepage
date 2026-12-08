@@ -15,6 +15,8 @@ const nextConfig = {
     return {
       beforeFiles: [
         { source: '/', destination: '/zh' },
+        { source: '/events.json', destination: '/zh/events.json' },
+        { source: '/events.ics', destination: '/zh/events.ics' },
         ...['activities', 'activities-library', 'schools', 'about', 'badges'].map((section) => ({
           source: '/' + section + '/:rest*',
           destination: '/zh/' + section + '/:rest*',
@@ -24,6 +26,12 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'scta-homepage[.]vercel[.]app' }],
+        destination: 'https://www.scta.cc/:path*',
+        permanent: true,
+      },
       { source: '/zh', destination: '/', permanent: true },
       {
         source: '/zh/:rest((?!manifest\\.webmanifest$|sitemap\\.xml$).+)',

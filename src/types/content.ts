@@ -1,5 +1,6 @@
 import type { CategoryId } from '@/i18n/categories';
 import type { Locale } from '@/i18n/routing';
+import type { PosterProminence } from '@/lib/poster-layout';
 
 export interface ContentCategory {
   id: CategoryId;
@@ -19,6 +20,7 @@ export interface ActivitySummary {
   originalTitle: string;
   contentLocale: Locale;
   date: string;
+  prominence: PosterProminence;
   category: ContentCategory | null;
   poster: ActivityPoster | null;
   preview: string;
