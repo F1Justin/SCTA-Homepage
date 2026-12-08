@@ -7,12 +7,14 @@ import { editorial, guideForm } from '@/i18n/editorial';
 import { Breadcrumbs } from '@/components/editorial/Metadata';
 import { getTranslations } from 'next-intl/server';
 import { one, type QueryParams } from '@/lib/directory-query';
-export async function generateMetadata({ params }: { params: LocaleParams }) {
+export async function generateMetadata({ params, searchParams }: { params: LocaleParams; searchParams: QueryParams }) {
   const locale = setRouteLocale((await params).locale),
     t = editorial[locale];
+  const query = await searchParams;
   return pageMetadata(locale, '/activities-library', {
     title: t.library,
     description: t.libraryIntro,
+    filtered: Boolean(one(query.type || query.category)),
   });
 }
 export default async function Library({

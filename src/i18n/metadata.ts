@@ -26,6 +26,7 @@ export async function pageMetadata(
     description?: string;
     image?: string;
     hidden?: boolean;
+    filtered?: boolean;
   } = {},
 ): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'metadata' });
@@ -55,5 +56,6 @@ export async function pageMetadata(
     },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
     ...(options.hidden && { robots: { index: false, follow: false } }),
+    ...(options.filtered && { robots: { index: false, follow: true } }),
   };
 }

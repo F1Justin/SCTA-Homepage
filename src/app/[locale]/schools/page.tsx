@@ -8,10 +8,14 @@ import { getPathname } from '@/i18n/navigation';
 import { Breadcrumbs } from '@/components/editorial/Metadata';
 import { norm, one, type QueryParams } from '@/lib/directory-query';
 
-export async function generateMetadata({ params }: { params: LocaleParams }) {
+export async function generateMetadata({ params, searchParams }: { params: LocaleParams; searchParams: QueryParams }) {
   const locale = setRouteLocale((await params).locale);
   const t = editorial[locale];
-  return pageMetadata(locale, '/schools', { title: t.schools, description: t.schoolIntro });
+  return pageMetadata(locale, '/schools', {
+    title: t.schools,
+    description: t.schoolIntro,
+    filtered: Boolean(one((await searchParams).q)),
+  });
 }
 
 export default async function Schools({

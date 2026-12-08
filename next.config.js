@@ -31,7 +31,7 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/:locale/sitemap.xml',
+        source: '/:locale(zh|en|ja)/sitemap.xml',
         destination: '/sitemap.xml',
         permanent: true,
       },
@@ -55,7 +55,8 @@ const nextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
-          { key: 'X-XSS-Protection', value: '1; mode=block' },
+          { key: 'X-XSS-Protection', value: '0' },
+          { key: 'Content-Security-Policy', value: "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'" },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
             key: 'Permissions-Policy',

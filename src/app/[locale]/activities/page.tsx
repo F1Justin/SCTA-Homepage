@@ -8,10 +8,15 @@ import { editorial } from '@/i18n/editorial';
 import { Breadcrumbs } from '@/components/editorial/Metadata';
 import { one, type QueryParams } from '@/lib/directory-query';
 
-export async function generateMetadata({ params }: { params: LocaleParams }) {
+export async function generateMetadata({ params, searchParams }: { params: LocaleParams; searchParams: QueryParams }) {
   const locale = setRouteLocale((await params).locale);
   const t = editorial[locale];
-  return pageMetadata(locale, '/activities', { title: t.archive, description: t.archiveIntro });
+  const query = await searchParams;
+  return pageMetadata(locale, '/activities', {
+    title: t.archive,
+    description: t.archiveIntro,
+    filtered: Boolean(one(query.q) || one(query.year) || one(query.type ?? query.category)),
+  });
 }
 
 function normalizeCatParam(raw: string): 'all' | HomeActivity['categoryKey'] {

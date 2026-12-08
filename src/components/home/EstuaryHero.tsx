@@ -306,7 +306,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
   }, [c, locale]);
 
   return (
-    <section className="scta-hero" aria-label={c.kicker}>
+    <section className="scta-hero" id="hero" aria-label={c.kicker}>
       <div className={`field-wrap${live ? ' live' : ''}`} ref={fieldRef}>
         {fallback ? (
           // eslint-disable-next-line @next/next/no-img-element
