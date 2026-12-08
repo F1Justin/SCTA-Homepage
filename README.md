@@ -6,7 +6,7 @@ SCTA 连接上海高校的东方Project同好。网站收录活动原稿、社�
 
 ## 开发与发布
 
-使用 Node.js 24。生产流程从 GitHub 主分支触发 Vercel 构建。预览与生产使用相同的静态内容和服务器端检索。
+使用 Node.js 22 或 24。Vercel 的生产运行时当前为 Node.js 22。生产流程从 GitHub 主分支触发 Vercel 构建。预览与生产使用相同的静态内容和服务器端检索。
 
 ~~~sh
 npm ci
@@ -33,6 +33,6 @@ npm run start
 | 图片原件与海报缩图 | `public/content`、`public/prints` |
 | 页面、版式、界面译文 | `src/app/[locale]`、`src/styles/editorial.css`、`src/i18n/editorial.ts`、`messages` |
 
-[设计与选案](docs/rebirth/design.md) · [史料与翻译录入](docs/rebirth/content.md) · [全站验收](docs/rebirth/verification.md) · [网页归档与离线回放](docs/rebirth/archiving.md)
+[设计与选案](docs/rebirth/design.md) · [史料与翻译录入](docs/rebirth/content.md) · [全站验收](docs/rebirth/verification.md) · [公共网站维护与发布](docs/public-web/maintenance.md) · [网页归档与离线回放](docs/rebirth/archiving.md)
 
 © 上海高校东方联合会。海报、插画和历史材料的署名与出处随原件保留。

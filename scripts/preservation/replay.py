@@ -19,8 +19,9 @@ from warcio.archiveiterator import ArchiveIterator
 
 
 MEDIA = re.compile(
-    r"\.(?:avif|gif|jpe?g|png|svg|webp|ico|woff2?|ttf|otf|pdf|css|m?js|mp4|webm|mp3|ogg|vtt)$", re.I
+    r"\.(?:avif|gif|jpe?g|png|svg|webp|ico|woff2?|ttf|otf|pdf|css|m?js|mp4|webm|mp3|ogg|vtt|webmanifest)$", re.I
 )
+SITE_DATA = re.compile(r"^/(?:robots\.txt|sitemap\.xml|manifest\.json|(?:en/|ja/)?events\.(?:json|ics)|estuary-field/(?:field\.(?:json|bin)|doll\.bin))$")
 ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8"
 
 
@@ -78,7 +79,7 @@ def allowed_asset(url, base):
             k == "v" and re.fullmatch("[a-fA-F0-9]{6,64}", v)
             for k, v in parse_qsl(source.query, keep_blank_values=True)
         )
-    if not MEDIA.search(u.path) and u.path != "/manifest.json":
+    if not MEDIA.search(u.path) and not SITE_DATA.fullmatch(u.path):
         return False
     return all(
         (k == "v" and re.fullmatch("[a-fA-F0-9]{6,64}", v))
@@ -145,6 +146,7 @@ def capture_warc(out, urls):
             "--no-hsts",
             "--quiet",
             "--tries=2",
+            "--waitretry=1",
             "--timeout=20",
             "--max-redirect=0",
             "--compression=none",
@@ -160,6 +162,27 @@ def capture_warc(out, urls):
         ]
         result = subprocess.run(command, cwd=out, check=False)
     return result.returncode
+
+
+def inventory_urls(directory, base):
+    crawl = json.loads((directory / "crawl.json").read_bytes())
+    assets = json.loads((directory / "assets.json").read_bytes())
+    if crawl["origin"] != base or assets["origin"] != base:
+        raise ValueError("inventory was captured from a different origin")
+    pages = (directory / "sitemap-urls.txt").read_text().splitlines()
+    rows = {row["path"]: row for row in crawl["pages"]}
+    if any(not path.startswith("/") or path.startswith("//") or urlsplit(path).query
+           or rows.get(path, {}).get("status") != 200 or rows[path].get("noindex")
+           or rows[path]["final"] != path for path in pages):
+        raise ValueError("inventory contains an unreviewable document")
+    urls = {url_key(base + path) for path in pages}
+    for resource in assets["resources"]:
+        if resource.get("archiveEligible"):
+            url = url_key(base + resource["path"])
+            if not allowed_asset(url, base):
+                raise ValueError(f"unexpected archive reference: {resource['path']}")
+            urls.add(url)
+    return urls
 
 
 def inspect_page(page, url, phase, out, js):
@@ -185,6 +208,12 @@ def inspect_page(page, url, phase, out, js):
         if ready:
             break
         page.wait_for_timeout(100)
+    if js:
+        page.evaluate("""async () => {
+          const decoded = [...document.images].filter(i => i.currentSrc && i.complete && i.naturalWidth && i.getClientRects().length);
+          await Promise.allSettled(decoded.map(i => i.decode()));
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        }""")
     page.wait_for_timeout(120)
     info = page.evaluate(
         """() => {
@@ -349,6 +378,8 @@ def main():
     p.add_argument("--chrome", help="Installed Chromium/Chrome executable (default: Playwright browser)")
     p.add_argument("--width", type=int)
     p.add_argument("--height", type=int)
+    p.add_argument("--http-inventory", type=Path,
+                   help="Include listed documents and their same-origin resources, with browser verification on --page")
     p.add_argument(
         "--replay-only",
         action="store_true",
@@ -382,6 +413,8 @@ def main():
     if not args.replay_only and warc.exists():
         raise SystemExit("Use a new output directory for a new capture, or --replay-only")
     snapshots, pictures, requested = {}, {}, set(seeds)
+    if args.http_inventory and not args.replay_only:
+        requested |= inventory_urls(args.http_inventory, base)
     errors, exclusions, comparisons, live_failures = [], {}, [], set()
     mode = lambda js: "enhanced" if js else "nojs"
     with sync_playwright() as pw:

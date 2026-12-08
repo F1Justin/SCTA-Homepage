@@ -11,7 +11,7 @@ import requests
 
 
 FILES = re.compile(
-    r"\.(?:avif|webp|png|gif|jpe?g|svg|ico|woff2?|otf|ttf|pdf|css|m?js|mp3|mp4|ogg|webm|vtt|json|webmanifest)$",
+    r"\.(?:avif|webp|png|gif|jpe?g|svg|ico|woff2?|otf|ttf|pdf|css|m?js|mp3|mp4|ogg|webm|vtt|json|ics|webmanifest)$",
     re.I,
 )
 CSS_URL = re.compile(r"""url\(\s*["']?([^)"'\s]+)|@import\s+["']([^"']+)["']""", re.I)
@@ -23,6 +23,9 @@ def resources(soup):
         yield el["src"], el.name
     for el in soup.select("video[poster]"):
         yield el["poster"], "poster"
+    for el in soup.find_all("use"):
+        if href := el.get("href") or el.get("xlink:href"):
+            yield href, "svg graphic"
     for el in soup.select("[srcset],link[imagesrcset]"):
         raw = el.get("srcset") or el.get("imagesrcset", "")
         if "data:" not in raw:
@@ -40,6 +43,8 @@ def resources(soup):
         }
         if role:
             yield el["href"], sorted(role)[0]
+        elif "alternate" in el.get("rel", []) and el.get("type") in ("application/ld+json", "text/calendar"):
+            yield el["href"], "alternate data"
     for el in soup.select('meta[property="og:image"][content],meta[name="twitter:image"][content]'):
         yield el["content"], "social image"
     for el in soup.select("a[href]"):
@@ -111,7 +116,7 @@ def fetch_asset(site, target):
     return info, children
 
 
-def audit_assets(site, references, workers):
+def audit_assets(site, references, workers, indexable):
     """Read each declared public resource once, including nested CSS links and manifest icons."""
     owners, kinds, external = defaultdict(set), defaultdict(set), Counter()
 
@@ -136,9 +141,13 @@ def audit_assets(site, references, workers):
                 for raw, kind in children:
                     add(raw, target, kind)
             queue = set(owners) - found.keys()
+    archive_assets = set(indexable)
+    while pending := {path for path, refs in owners.items() if path not in archive_assets and refs & archive_assets}:
+        archive_assets.update(pending)
     for path, row in found.items():
         row["roles"] = sorted(kinds[path])
         row["referrers"] = len(owners[path])
+        row["archiveEligible"] = path in archive_assets and not row.get("error")
         if row.get("error"):
             row["exampleReferrers"] = sorted(owners[path])[:3]
     failures = [r for r in found.values() if r.get("error")]

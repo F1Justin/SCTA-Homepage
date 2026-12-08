@@ -4,7 +4,7 @@ import argparse
 import datetime as dt
 import json
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -16,6 +16,15 @@ def original(url):
         if marker in url:
             return marker[1:] + url.split(marker, 1)[1]
     return url
+
+
+def original_link(url):
+    href = original(url)
+    parts = urlsplit(href)
+    if parts.scheme in ("https", "http") and parts.netloc and not parts.path:
+        # A replay prefix turns a bare origin into path text, so Chromium no longer adds "/".
+        return urlunsplit(parts._replace(path="/"))
+    return href
 
 
 def main():
@@ -74,7 +83,7 @@ def main():
             address = f"{server}/{args.collection}/{stamp}/{url}"
             data, photo = inspect_page(page, address, "pywb", out, False)
             timestamp = page.request.get(address, max_redirects=0).headers.get("memento-datetime")
-            data["links"] = [[text, original(href)] for text, href in data["links"]]
+            data["links"] = [[text, original_link(href)] for text, href in data["links"]]
             data["images"] = [[original(src), w, h] for src, w, h in data["images"]]
             snap = summarize(data)
             equal = {

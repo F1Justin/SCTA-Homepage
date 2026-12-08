@@ -1,5 +1,7 @@
 # 保存与离线重放
 
+全站清单捕获和 Git 发行清单的现行命令见[发布与归档](../public-web/maintenance.md#保存一版)。
+
 每次正式发布都保留对应的 Git 提交、可访问 URL 清单，以及带有实际 HTTP 响应的 WARC。原始活动稿、公告及图片留在内容库，保留作者原话、日期和已知来源。WARC 记录访客当时实际看到的出版物。站点继续更新后，两者都能单独核对。[美国国会图书馆 WARC 格式说明](https://www.loc.gov/preservation/digital/formats/fdd/fdd000236.shtml)
 
 活动和成员资料应可从普通 HTML 链接逐级找到。原图使用同源的稳定地址，图片缩略版和筛选交互都保留原资料的入口。旧地址迁移时保留永久跳转，已经公开的章节书签继续落在相应章节。历史正文和日期由服务端给出，日期精度跟随来源。这些约束让不执行 JavaScript 的读者、搜索爬虫及网页档案共享一份可读内容。[美国国会图书馆](https://www.loc.gov/programs/web-archiving/for-site-owners/creating-preservable-websites/) · [欧盟网页档案](https://op.europa.eu/en/web/euwebarchive/guidelines) · [英国国家档案馆](https://www.nationalarchives.gov.uk/webarchive/archive-a-website/how-to-make-your-website-compliant/)
