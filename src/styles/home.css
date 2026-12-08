@@ -16,6 +16,7 @@
   --rule-hair: rgba(25, 22, 27, 0.11);
   --rule-med: rgba(25, 22, 27, 0.22);
   --wine: #990033;
+  --crimson-ink: #990033;
   --crimson: #990033;
   --crimson-fill: #990033;
   --crimson-dark: #780028;
@@ -63,7 +64,8 @@ html:lang(ja) {
     --rule-soft: rgba(239, 234, 224, 0.13);
     --rule-hair: rgba(239, 234, 224, 0.1);
     --rule-med: rgba(239, 234, 224, 0.22);
-    --wine: #E0436B;
+    --wine: #FFA1B9;
+    --crimson-ink: #FFA1B9;
     --crimson: #E0436B;
     --crimson-fill: #990033;
     --crimson-dark: #B81D46;
@@ -97,20 +99,10 @@ html:lang(ja) {
   overflow-x: clip;
 }
 
-/* Official SCTA Primary Logo VIS Pigments */
-.scta-logo-crimson { fill: var(--logo-crimson); }
-.scta-logo-gold { fill: var(--logo-gold); }
-.scta-logo-sky { fill: var(--logo-sky); }
+.scta-logo-dark { display: none; }
 @media (prefers-color-scheme: dark) {
-  .site-brand {
-    color: #FBF9F4;
-  }
-  .site-brand .scta-logo-wordmark,
-  .site-colophon .scta-logo-wordmark {
-    stroke: currentColor;
-    stroke-width: 0.35px;
-    paint-order: stroke fill;
-  }
+  .scta-logo-dark { display: inline; }
+  .scta-logo-light { display: none; }
 }
 
 /* ============== VIS-COMPLIANT GALLERY MASTHEAD HEADER ============== */
@@ -241,7 +233,7 @@ html:lang(ja) {
   width: auto;
   color: #F2EEE6;
 }
-.site-colophon h3 {
+.site-colophon h2 {
   margin: 0;
   font: 700 20px/1.2 var(--serif);
   color: #FBF9F4;
@@ -255,7 +247,7 @@ html:lang(ja) {
   font: 400 15.5px/1.7 var(--sans);
   color: rgba(242, 238, 230, 0.8);
 }
-.site-colophon h4 {
+.site-colophon h3 {
   margin: 0 0 14px;
   font: 700 15.5px/1.2 var(--sans);
   color: #FFB310;
@@ -331,6 +323,13 @@ html:lang(ja) {
 }
 .field-wrap.live .field-poster {
   opacity: 0;
+}
+.hero-actions .hero-motion {
+  min-width: 42px;
+  padding-inline: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions .hero-motion { display: none; }
 }
 .map-tip {
   position: absolute;
@@ -1262,6 +1261,7 @@ html:lang(ja) {
 .crest-tile {
   appearance: none;
   text-align: center;
+  text-decoration: none;
   cursor: pointer;
   background: var(--paper);
   border: 1.5px solid var(--rule-soft);
@@ -1324,13 +1324,20 @@ html:lang(ja) {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 110;
-  background: rgba(25, 22, 27, 0.78);
-  display: flex;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
   align-items: center;
   justify-content: center;
   padding: clamp(16px, 3vw, 32px);
 }
+.modal-backdrop[open] { display: flex; }
+.modal-backdrop::backdrop { background: rgba(25, 22, 27, 0.78); }
 .school-modal {
   width: min(920px, 100%);
   max-height: min(640px, 86vh);
@@ -1769,7 +1776,7 @@ html:lang(ja) {
   --muted: var(--ink-3);
   --vi-ink: var(--ink);
   --vi-line: var(--rule-soft);
-  --vi-accent: var(--crimson);
+  --vi-accent: var(--crimson-ink);
   --vi-muted: var(--ink-3);
   --vi-paper: var(--paper);
   --vi-heading-font: var(--serif);
@@ -2152,7 +2159,7 @@ html:lang(ja) {
 }
 .detail-pn-label {
   font: 600 13.5px/1.2 var(--sans);
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 .detail-pn-card strong {
   font: 700 18px/1.35 var(--serif);
@@ -2186,7 +2193,7 @@ html:lang(ja) {
 }
 .scta-event-date {
   font: 700 italic 16.5px/1.2 var(--latin);
-  color: var(--crimson);
+  color: var(--crimson-ink);
   font-variant-numeric: tabular-nums;
 }
 .scta-event-thumb-mat {
@@ -2299,7 +2306,7 @@ html:lang(ja) {
 .school-detail-kicker {
   margin: 0 0 6px;
   font: 600 14px/1.2 var(--sans);
-  color: var(--crimson);
+  color: var(--crimson-ink);
   letter-spacing: 0.06em;
 }
 .school-detail-hero h1 {
@@ -2343,7 +2350,7 @@ html:lang(ja) {
   color: var(--ink);
 }
 .school-group-qq b {
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 .school-group-card p {
   margin: 0;

@@ -50,7 +50,10 @@ async function run() {
   for(const language of ['en','ja']) copy('content/activities/'+language+'/'+concert+'.md');
   const fixtureSlug='missing-translation-fixture';
   const originalBody='原文保留的一段。';
-  write('content/activities/'+fixtureSlug+'.md','---\ntitle: 測試文件\ndate: 2026-12-01\n---\n'+originalBody+'\n\nhttps://example.org/archive（原出处）\n\n# 原标题\n\n## 次级标题\n');
+  write('content/activities/'+fixtureSlug+'.md','---\ntitle: 測試文件\ndate: 2026-12-01\n---\n'+originalBody+
+    '\n\nhttps://example.org/archive（原出处）\n\n# 原标题\n\n<h2 id="section-1">次级标题</h2>\n\n'+
+    '<figure><a href="/fixture.webp" target="_blank"><img src="/fixture.webp" alt="作品" width="12" height="20" loading="lazy"></a></figure>\n\n'+
+    '<script>/* fixture marker */</script><a id="main" href="#section-1">回到小节</a>\n');
   write('content/activities/ja/'+fixtureSlug+'.md','---\ntitle: テスト\n---\n');
   for (const language of ['','ja/']) copy('content/blueprints/'+language+'你比我猜.md');
   const blueprint=matter(fs.readFileSync(path.join(root,'content/blueprints/en/你比我猜.md'),'utf8'));
@@ -85,7 +88,10 @@ async function run() {
     const event=assertLocale(await content.getActivityBySlug(fixtureSlug,language),'zh');
     assert.equal(event.date,'2026-12-01');
     assert(event.contentHtml.includes(originalBody));
-    assert(event.contentHtml.includes('<h2>原标题</h2>') && event.contentHtml.includes('<h3>次级标题</h3>'));
+    assert(event.contentHtml.includes('<h2>原标题</h2>') && event.contentHtml.includes('<h3 id="section-1">次级标题</h3>'));
+    assert(event.contentHtml.includes('height="20" loading="lazy"'));
+    assert(event.contentHtml.includes('rel="noopener noreferrer"'));
+    assert(!event.contentHtml.includes('fixture marker') && !event.contentHtml.includes('id="main"'));
     assert(event.contentHtml.includes('<a href="https://example.org/archive">https://example.org/archive</a>（原出处）'));
     const summaries=await content.getActivitySummaries(language);
     assertLocale(summaries.find(e=>e.slug===fixtureSlug),'zh');

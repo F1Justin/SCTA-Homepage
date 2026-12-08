@@ -389,6 +389,7 @@
       const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
       gl.attachShader(p, s);
+      gl.deleteShader(s);
     }
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
@@ -403,11 +404,33 @@
   async function mount(container, opts = {}) {
     const base = opts.base || '';
     const wantDoll = opts.doll !== false;
-    const [meta, bin, dollBin] = await Promise.all([
-      fetch(base + 'field.json').then(r => r.json()),
-      fetch(base + 'field.bin').then(r => r.arrayBuffer()),
-      wantDoll ? fetch(base + 'doll.bin').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null) : Promise.resolve(null),
-    ]);
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2', { antialias: true, premultipliedAlpha: true, alpha: false });
+    if (!gl) throw new Error('WebGL2 unavailable');
+    const load = async (file, type) => {
+      const response = await fetch(base + file, { signal: opts.signal });
+      if (!response.ok) throw new Error('Unable to load estuary ' + file);
+      return response[type]();
+    };
+    try {
+      const [meta, bin, dollBin] = await Promise.all([
+        load('field.json', 'json'),
+        load('field.bin', 'arrayBuffer'),
+        wantDoll ? load('doll.bin', 'arrayBuffer').catch(() => null) : null,
+      ]);
+      if (opts.signal?.aborted) throw new Error('Estuary mount aborted');
+      if (!bin.byteLength || bin.byteLength % 8 || !Array.isArray(meta.campuses)) {
+        throw new Error('Invalid estuary assets');
+      }
+      return setup(container, opts, canvas, gl, meta, bin, dollBin);
+    } catch (error) {
+      canvas.remove();
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      throw error;
+    }
+  }
+
+  function setup(container, opts, canvas, gl, meta, bin, dollBin) {
     const S = meta.meta.spacing;
     const crop = opts.bbox || meta.meta.crop;
     const CX = (crop[0] + crop[2]) / 2, CY = (crop[1] + crop[3]) / 2;
@@ -455,12 +478,9 @@
     const venueKey = e => e.w[0].toFixed(1) + ',' + e.w[1].toFixed(1);
 
     // canvas
-    const canvas = document.createElement('canvas');
     canvas.className = 'ef-canvas';
     canvas.setAttribute('aria-hidden', 'true');
     container.appendChild(canvas);
-    const gl = canvas.getContext('webgl2', { antialias: true, premultipliedAlpha: true, alpha: false });
-    if (!gl) throw new Error('WebGL2 unavailable');
 
     const pDot = compile(gl, DOT_VS, DOT_FS);
     const pMark = compile(gl, MARK_VS, MARK_FS);
@@ -620,6 +640,7 @@
       pxPerUnit = Math.abs(project(S, 0, 0)[0] - project(0, 0, 0)[0]);
     }
     function fit() {
+      if (lost || disposed) return;
       const r = container.getBoundingClientRect();
       cssW = Math.max(1, r.width); cssH = Math.max(1, r.height);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -984,11 +1005,25 @@
     }
 
     // ---------- loop ----------
-    let raf = 0, last = 0, visible = true, running = false;
-    function kick() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    let raf = 0, last = 0, lost = false, disposed = false, motionPaused = false;
+    function intersectsViewport() {
+      const rect = container.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+    }
+    let inViewport = intersectsViewport();
+    const canRender = () => inViewport && !document.hidden && !lost && !disposed;
+    function stop() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    function kick() {
+      if (!raf && canRender()) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    }
     const lensData = new Float32Array(4096 * STRIDE);
     function frame(now) {
       raf = 0;
+      if (!canRender()) return;
+      if (motionPaused) { draw(); return; }
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       clock += dt;
 
@@ -1068,7 +1103,7 @@
       const dollBreathing = morph < 0.99;
       const orbiting = orbitEnabled && !reduce;
       const animating = morphActive || autoMorphAt >= 0 || dollBreathing || orbiting || (!reduce && mode === 'story') || arcs.some(x => x.d[8] + x.d[9] > clock - 0.1) || lens.s > 0;
-      if (settling || animating) raf = requestAnimationFrame(frame);
+      if (!raf && (settling || animating)) raf = requestAnimationFrame(frame);
     }
 
     const darkMql = window.matchMedia('(prefers-color-scheme: dark)');
@@ -1174,10 +1209,29 @@
     }
 
     // ---------- lifecycle ----------
-    const ro = new ResizeObserver(fit); ro.observe(container);
-    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); });
-    io.observe(container);
-    const onVis = () => { visible = !document.hidden; if (visible) kick(); };
+    const onVis = () => { if (canRender()) kick(); else stop(); };
+    const updateViewport = () => { inViewport = intersectsViewport(); onVis(); };
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null;
+    if (ro) ro.observe(container);
+    else window.addEventListener('resize', fit);
+    const io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(([entry]) => {
+      inViewport = entry.isIntersecting && entry.intersectionRatio > 0;
+      onVis();
+    }) : null;
+    if (io) io.observe(container);
+    else {
+      window.addEventListener('scroll', updateViewport, { passive: true });
+      window.addEventListener('resize', updateViewport);
+    }
+    const onLoss = (event) => {
+      event.preventDefault();
+      lost = true;
+      stop();
+      opts.onContextLost?.();
+    };
+    const onRestore = () => opts.onContextRestored?.();
+    canvas.addEventListener('webglcontextlost', onLoss);
+    canvas.addEventListener('webglcontextrestored', onRestore);
     document.addEventListener('visibilitychange', onVis);
 
     const api = {
@@ -1187,20 +1241,38 @@
       get morph() { return morph; },
       get morphState() { return morph < 0.01 ? 'doll' : (morph > 0.99 ? 'estuary' : 'morphing'); },
       pause(v) { storyPaused = v; if (!v) kick(); },
+      setMotionPaused(paused) {
+        motionPaused = paused;
+        if (paused) stop();
+        kick();
+      },
       get mode() { return mode; },
       pxPerUnit: () => pxPerUnit,
       canvas,
       destroy() {
-        if (raf) { cancelAnimationFrame(raf); raf = 0; }
-        ro.disconnect(); io.disconnect();
+        if (disposed) return;
+        disposed = true;
+        stop();
+        ro?.disconnect(); io?.disconnect();
+        window.removeEventListener('resize', fit);
+        window.removeEventListener('scroll', updateViewport);
+        window.removeEventListener('resize', updateViewport);
         document.removeEventListener('visibilitychange', onVis);
+        canvas.removeEventListener('webglcontextlost', onLoss);
+        canvas.removeEventListener('webglcontextrestored', onRestore);
         if (darkMql.removeEventListener) darkMql.removeEventListener('change', onThemeChange);
         else if (darkMql.removeListener) darkMql.removeListener(onThemeChange);
+        for (const array of [dotVao, lensVao, markVao, arcVao]) gl.deleteVertexArray(array);
+        for (const buffer of [quad, dotBuf, lensBuf, markBuf, segBuf, arcBuf]) gl.deleteBuffer(buffer);
+        for (const program of [pDot, pMark, pArc]) gl.deleteProgram(program.p);
         canvas.remove();
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
       },
       staticAct() { // reduced-motion: show the most recent joint event fully drawn
         morph = 1; morphTarget = 1; updateCameraForMorph();
-        const e = acts[acts.length - 1]; clock = 10; playEvent(e, -5, 1e6); opts.onAct && opts.onAct(e, acts.length - 1, acts.length); kick();
+        const e = acts[acts.length - 1];
+        if (e) { clock = 10; playEvent(e, -5, 1e6); opts.onAct?.(e, acts.length - 1, acts.length); }
+        kick();
       },
     };
     fit();

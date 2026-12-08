@@ -520,7 +520,11 @@ def main():
             for r in rows.values()
             if r["path"] == r["final"] and r["status"] == 200
         }
-        asset_report = audit_assets(site, references, args.workers)
+        references.setdefault("/", []).extend((pathname, "release resource") for pathname in (
+            "/robots.txt", "/sitemap.xml", "/estuary-field/field.json",
+            "/estuary-field/field.bin", "/estuary-field/doll.bin", "/estuary-field/poster.svg",
+        ))
+        asset_report = audit_assets(site, references, args.workers, listed.keys())
         (args.out / "assets.json").write_text(json.dumps(asset_report, indent=2, ensure_ascii=False) + "\n")
         asset_count = asset_report["assetURLsChecked"]
         problems.extend(f"{r['path']} {r['error']}" for r in asset_report["resources"] if r.get("error"))

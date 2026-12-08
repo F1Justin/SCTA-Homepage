@@ -5,13 +5,19 @@ import { setRouteLocale, type LocaleParams } from '@/i18n/route-locale';
 import { editorial } from '@/i18n/editorial';
 import { pageMetadata } from '@/i18n/metadata';
 import { getPathname } from '@/i18n/navigation';
-import { Breadcrumbs } from '@/components/editorial/Metadata';
+import { Breadcrumbs, JsonLd } from '@/components/editorial/Metadata';
+import { siteUrl } from '@/i18n/metadata';
+import { schoolId } from '@/lib/public-entities';
 import { norm, one, type QueryParams } from '@/lib/directory-query';
 
-export async function generateMetadata({ params }: { params: LocaleParams }) {
+export async function generateMetadata({ params, searchParams }: { params: LocaleParams; searchParams: QueryParams }) {
   const locale = setRouteLocale((await params).locale);
   const t = editorial[locale];
-  return pageMetadata(locale, '/schools', { title: t.schools, description: t.schoolIntro });
+  return pageMetadata(locale, '/schools', {
+    title: t.schools,
+    description: t.schoolIntro,
+    filtered: Boolean(one((await searchParams).q)),
+  });
 }
 
 export default async function Schools({
@@ -42,6 +48,17 @@ export default async function Schools({
       <div className="scta-page-surface schools-directory-page">
         <div className="content-wrap">
           <Breadcrumbs locale={locale} trail={[[t.schools, '/schools']]} />
+          {!q && (
+            <JsonLd data={{
+              '@type': 'ItemList',
+              '@id': siteUrl(locale, '/schools') + '#directory',
+              name: t.schools,
+              itemListElement: schools.map((school, i) => ({
+                '@type': 'ListItem', position: i + 1,
+                item: { '@id': schoolId(school.id), name: school.name, url: siteUrl(locale, '/schools/' + school.id) },
+              })),
+            }} />
+          )}
           <header className="section-head schools-dir-head">
             <div className="section-head-left">
               <h1>{t.schools}</h1>
@@ -74,13 +91,12 @@ export default async function Schools({
           </header>
 
           {schools.length > 0 ? (
-            <div className="crest-grid" role="list">
+            <ul className="crest-grid m-0 list-none p-0">
               {schools.map((s) => (
+                <li key={s.id}>
                 <a
-                  key={s.id}
                   href={href('/schools/' + s.id)}
                   className="crest-tile crest-tile-link"
-                  role="listitem"
                 >
                   <div className="crest-stage">
                     <Image
@@ -97,8 +113,9 @@ export default async function Schools({
                     {s.name}
                   </span>
                 </a>
+                </li>
               ))}
-            </div>
+            </ul>
           ) : (
             <p className="schools-dir-empty">{t.noSchools}</p>
           )}

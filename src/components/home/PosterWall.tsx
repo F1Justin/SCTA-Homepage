@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import type { Locale } from '@/i18n/routing';
 import precomputedJson from '@/data/poster-layout.generated.json';
 import {
@@ -84,22 +84,56 @@ export default function PosterWall({
   const [wallW, setWallW] = useState(1160);
   const wallRef = useRef<HTMLDivElement>(null);
   const yearPickerRef = useRef<HTMLDivElement>(null);
+  const yearTrigger = useRef<HTMLButtonElement>(null);
+  const yearListId = useId();
+  const archiveHref = (locale === 'zh' ? '' : '/' + locale) + '/activities';
+
+  function setArchiveParam(name: string, value: string) {
+    if (!asMainPage) return;
+    const url = new URL(window.location.href);
+    if (name === 'type') url.searchParams.delete('category');
+    if (value && value !== 'all') url.searchParams.set(name, value);
+    else url.searchParams.delete(name);
+    window.history.replaceState(null, '', url);
+  }
+
+  function chooseYear(value: string) {
+    setYear(value);
+    setArchiveParam('year', value);
+    setYearOpen(false);
+    yearTrigger.current?.focus();
+  }
+
+  function yearListKeys(event: KeyboardEvent<HTMLUListElement>) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setYearOpen(false);
+      yearTrigger.current?.focus();
+      return;
+    }
+    if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+    const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role=option]'));
+    const active = options.indexOf(document.activeElement as HTMLButtonElement);
+    const direction = event.key === 'ArrowUp' ? -1 : 1;
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : (active + direction + options.length) % options.length;
+    event.preventDefault();
+    options[next]?.focus();
+  }
 
   useEffect(() => {
     if (!yearOpen) return;
-    const onPointerDown = (e: MouseEvent) => {
+    const onPointerDown = (e: PointerEvent) => {
       if (yearPickerRef.current && !yearPickerRef.current.contains(e.target as Node)) {
         setYearOpen(false);
       }
     };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setYearOpen(false);
-    };
-    document.addEventListener('mousedown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
+    const box = yearPickerRef.current;
+    const selected = box?.querySelector<HTMLButtonElement>('[aria-selected=true]') ??
+      box?.querySelector<HTMLButtonElement>('[role=option]');
+    selected?.focus();
+    document.addEventListener('pointerdown', onPointerDown);
     return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
     };
   }, [yearOpen]);
 
@@ -111,6 +145,10 @@ export default function PosterWall({
       if (w > 0) setWallW((prev) => (Math.abs(prev - w) > 2 ? w : prev));
     };
     measure();
+    if (typeof ResizeObserver !== 'function') {
+      window.addEventListener('resize', measure);
+      return () => window.removeEventListener('resize', measure);
+    }
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
@@ -232,28 +270,39 @@ export default function PosterWall({
           </div>
         </div>
 
-        <div className="filter-bar">
+        <form className="filter-bar" action={archiveHref} role="search" aria-label={c.activitiesTitle}
+          onSubmit={(event) => event.preventDefault()}>
           <div className="chip-row" role="group" aria-label={c.activitiesTitle}>
             {catButtons.map((btn) => (
               <button
                 key={btn.key}
                 type="button"
                 className={`chip${cat === btn.key ? ' active' : ''}`}
-                onClick={() => setCat(btn.key)}
+                aria-pressed={cat === btn.key}
+                onClick={() => { setCat(btn.key); setArchiveParam('type', btn.key); }}
               >
                 {btn.label} ({catCounts[btn.key] || 0})
               </button>
             ))}
           </div>
           <div className="filter-right">
-            <div className="year-picker" ref={yearPickerRef}>
+            <div className="year-picker" ref={yearPickerRef} onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setYearOpen(false);
+            }}>
               <button
+                ref={yearTrigger}
                 type="button"
                 className={`year-trigger${year !== 'all' ? ' has-value' : ''}`}
                 aria-haspopup="listbox"
                 aria-expanded={yearOpen}
-                aria-label={c.allYears}
+                aria-controls={yearListId}
                 onClick={() => setYearOpen((open) => !open)}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    setYearOpen(true);
+                  }
+                }}
               >
                 <span>{year === 'all' ? c.allYears : `${year}${c.yearSuffix}`}</span>
                 <svg
@@ -272,43 +321,30 @@ export default function PosterWall({
                   />
                 </svg>
               </button>
-              {yearOpen && (
-                <ul className="year-menu" role="listbox" aria-label={c.allYears}>
-                  <li role="option" aria-selected={year === 'all'}>
+              <ul id={yearListId} className="year-menu" role="listbox" aria-label={c.allYears}
+                hidden={!yearOpen} onKeyDown={yearListKeys}>
+                {['all', ...years].map((value) => (
+                  <li key={value} role="presentation">
                     <button
                       type="button"
-                      className={`year-option${year === 'all' ? ' active' : ''}`}
-                      onClick={() => {
-                        setYear('all');
-                        setYearOpen(false);
-                      }}
+                      role="option"
+                      tabIndex={-1}
+                      aria-selected={year === value}
+                      className={`year-option${year === value ? ' active' : ''}`}
+                      onClick={() => chooseYear(value)}
                     >
-                      {c.allYears}
+                      {value === 'all' ? c.allYears : value + c.yearSuffix}
                     </button>
                   </li>
-                  {years.map((y) => (
-                    <li key={y} role="option" aria-selected={year === y}>
-                      <button
-                        type="button"
-                        className={`year-option${year === y ? ' active' : ''}`}
-                        onClick={() => {
-                          setYear(y);
-                          setYearOpen(false);
-                        }}
-                      >
-                        {y}
-                        {c.yearSuffix}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+                ))}
+              </ul>
             </div>
             <input
               className="search-input"
               type="search"
+              name="q"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => { setQuery(e.target.value); setArchiveParam('q', e.target.value); }}
               placeholder={c.searchPlaceholder}
               aria-label={c.searchPlaceholder}
             />
@@ -328,7 +364,7 @@ export default function PosterWall({
               </span>
             )}
           </div>
-        </div>
+        </form>
 
         <div className="poster-wall" ref={wallRef} hidden={view !== 'wall'}>
           {!filteredList.length ? (
@@ -374,7 +410,7 @@ export default function PosterWall({
                         }}
                       >
                         <div className={`poster-tab ${tabClass(a)}`}>
-                          <time>{fmtYm(a.date)}</time>
+                          <time dateTime={a.date.slice(0, 7)}>{fmtYm(a.date)}</time>
                           <span>{a.upcoming ? c.upcomingTag : a.categoryLabel}</span>
                         </div>
                         <div className="poster-mat">
@@ -388,8 +424,10 @@ export default function PosterWall({
                                 src={a.posterSrc}
                                 width={a.width}
                                 height={a.height}
-                                loading={idx < 8 ? 'eager' : 'lazy'}
-                                alt={a.title}
+                                loading={asMainPage && idx < 3 ? 'eager' : 'lazy'}
+                                fetchPriority={asMainPage && idx === 0 ? 'high' : undefined}
+                                decoding="async"
+                                alt=""
                               />
                             </div>
                           ) : (
@@ -444,7 +482,7 @@ export default function PosterWall({
                       onMouseEnter={() => setActiveIndexSlug(a.slug)}
                       onFocus={() => setActiveIndexSlug(a.slug)}
                     >
-                      <span className="idx-date">{fmtDate(a.date)}</span>
+                      <time className="idx-date" dateTime={a.date}>{fmtDate(a.date)}</time>
                       <span className={`idx-cat ${catCls}`}>{a.categoryLabel}</span>
                       <span>
                         <span className="idx-title" lang={a.contentLocale}>
@@ -493,10 +531,12 @@ export default function PosterWall({
 
         <div className="wall-footer" hidden={!showExpandBtn && !resultNote}>
           {showExpandBtn && (
-            <button
+            <a
               className="scta-btn scta-btn-secondary"
-              type="button"
-              onClick={() => {
+              href={archiveHref}
+              onClick={(event) => {
+                if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
                 const next = !expanded;
                 setExpanded(next);
                 if (!next) {
@@ -505,9 +545,9 @@ export default function PosterWall({
               }}
             >
               {expanded ? c.collapseWall : c.expandWall}
-            </button>
+            </a>
           )}
-          {resultNote && <span className="wall-footer-note">{resultNote}</span>}
+          {resultNote && <span className="wall-footer-note" role="status">{resultNote}</span>}
         </div>
       </div>
     </section>

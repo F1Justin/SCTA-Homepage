@@ -15,6 +15,8 @@ const nextConfig = {
     return {
       beforeFiles: [
         { source: '/', destination: '/zh' },
+        { source: '/events.json', destination: '/zh/events.json' },
+        { source: '/events.ics', destination: '/zh/events.ics' },
         ...['activities', 'activities-library', 'schools', 'about', 'badges'].map((section) => ({
           source: '/' + section + '/:rest*',
           destination: '/zh/' + section + '/:rest*',
@@ -24,6 +26,12 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'scta-homepage[.]vercel[.]app' }],
+        destination: 'https://www.scta.cc/:path*',
+        permanent: true,
+      },
       { source: '/zh', destination: '/', permanent: true },
       {
         source: '/zh/:rest((?!manifest\\.webmanifest$|sitemap\\.xml$).+)',
@@ -31,7 +39,7 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/:locale/sitemap.xml',
+        source: '/:locale(zh|en|ja)/sitemap.xml',
         destination: '/sitemap.xml',
         permanent: true,
       },
@@ -55,7 +63,8 @@ const nextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
-          { key: 'X-XSS-Protection', value: '1; mode=block' },
+          { key: 'X-XSS-Protection', value: '0' },
+          { key: 'Content-Security-Policy', value: "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'" },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
             key: 'Permissions-Policy',

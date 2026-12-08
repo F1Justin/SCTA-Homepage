@@ -3,8 +3,9 @@ import { getEventFacts } from '@/lib/event-facts';
 import { getSchools } from '@/data/schools';
 import { routing, type Locale } from '@/i18n/routing';
 import { getPathname } from '@/i18n/navigation';
-import { parseActivityDate } from '@/i18n/activity-date';
-import { dayKey, eventPath } from '@/components/editorial/Events';
+import { dayKey, isCurrentActivity, parseActivityDate } from '@/i18n/activity-date';
+import { eventPath } from '@/lib/public-entities';
+import { isMingzhuyan } from './activity-source.mjs';
 import { homeCopy } from '@/components/home/copy';
 import type { HomeActivity } from '@/components/home/types';
 
@@ -16,7 +17,7 @@ export function resolveActivityCategory(
 ) {
   const c = homeCopy[locale];
   const facts = getEventFacts(slug, locale);
-  const isMingzhu = facts.seriesId === 'mingzhuyan' || /明珠宴/.test(originalTitle);
+  const isMingzhu = isMingzhuyan(facts.seriesId, originalTitle);
   const categoryKey: HomeActivity['categoryKey'] = isMingzhu
     ? 'only'
     : categoryId === 'tho'
@@ -27,8 +28,7 @@ export function resolveActivityCategory(
           ? 'club'
           : 'gathering';
   const categoryLabel = c.cats[categoryKey];
-  const prominence: HomeActivity['prominence'] = isMingzhu ? 'featured' : 'normal';
-  return { categoryKey, categoryLabel, isMingzhu, prominence };
+  return { categoryKey, categoryLabel, isMingzhu };
 }
 
 export async function getHomeActivities(locale: Locale): Promise<HomeActivity[]> {
@@ -59,6 +59,7 @@ export async function getHomeActivities(locale: Locale): Promise<HomeActivity[]>
         f.series ?? '',
         f.venue ?? '',
         f.summary ?? '',
+        ...(f.posterNames ?? []),
         ...(f.organizers ?? []),
         ...f.memberIds.map((id) => sm.get(id) ?? ''),
       );
@@ -66,13 +67,13 @@ export async function getHomeActivities(locale: Locale): Promise<HomeActivity[]>
     }
   });
 
-  const today = dayKey(new Date());
+  const now = new Date();
 
   return rawEvents.map((e) => {
     const facts = getEventFacts(e.slug, locale);
     const d = parseActivityDate(e.date);
     const dk = dayKey(d);
-    const { categoryKey, categoryLabel, isMingzhu, prominence } = resolveActivityCategory(
+    const { categoryKey, categoryLabel, isMingzhu } = resolveActivityCategory(
       e.slug,
       e.originalTitle,
       e.category?.id,
@@ -106,7 +107,7 @@ export async function getHomeActivities(locale: Locale): Promise<HomeActivity[]>
       year: dk.slice(0, 4),
       categoryKey,
       categoryLabel,
-      prominence,
+      prominence: e.prominence,
       venue: facts.venue || '',
       schools: schoolNames,
       schoolIds: facts.memberIds,
@@ -116,7 +117,7 @@ export async function getHomeActivities(locale: Locale): Promise<HomeActivity[]>
       posterSrc,
       width: e.poster?.width ?? 0,
       height: e.poster?.height ?? 0,
-      upcoming: dk >= today,
+      upcoming: isCurrentActivity(e.date, facts.endDate, now),
       href: href(eventPath(e.slug)),
     };
   });

@@ -7,9 +7,10 @@ import { getEventFacts } from '@/lib/event-facts';
 import { getPathname } from '@/i18n/navigation';
 import { setRouteLocale } from '@/i18n/route-locale';
 import { editorial } from '@/i18n/editorial';
-import { pageMetadata } from '@/i18n/metadata';
+import { pageMetadata, schoolShareImage } from '@/i18n/metadata';
 import { EventRows } from '@/components/editorial/Events';
-import { Breadcrumbs } from '@/components/editorial/Metadata';
+import { Breadcrumbs, JsonLd } from '@/components/editorial/Metadata';
+import { schoolEntity, schoolId } from '@/lib/public-entities';
 
 type Props = { params: Promise<{ id: string; locale: string }> };
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata(locale, '/schools/' + id, {
     title: school.name,
     description: [school.name, t.schools, ...school.groups.map((g) => g.name)].join(' / '),
-    image: school.logo,
+    image: schoolShareImage(id),
   });
 }
 
@@ -68,8 +69,9 @@ export default async function SchoolPage({ params }: Props) {
   );
 
   return (
-    <SitePage locale={locale} path={'/schools/' + id}>
+    <SitePage locale={locale} path={'/schools/' + id} entityId={schoolId(id)}>
       <div className="scta-page-surface school-detail-page">
+        <JsonLd data={schoolEntity(school, locale)} />
         <div className="content-wrap">
           <Breadcrumbs
             locale={locale}

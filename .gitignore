@@ -6,6 +6,9 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+__pycache__/
 
 # next.js
 /.next/
@@ -13,6 +16,8 @@
 
 # production
 /build
+/public/share/
+/public/estuary-field/field.json
 
 # misc
 .DS_Store

@@ -100,6 +100,12 @@ for (const relDir of dotScanDirs) {
   }
 }
 
+const vectorPaths = file => Array.from(fs.readFileSync(path.join(root, file), 'utf8').matchAll(/<path\b[^>]*\bd="([^"]+)"/g), match => match[1]);
+const officialPaths = vectorPaths('public/Logos/main矢量版带边距.svg');
+if (officialPaths.length === 0 || JSON.stringify(officialPaths) !== JSON.stringify(vectorPaths('public/icons/scta-vis.svg'))) {
+  errors.push('Shared VIS artwork disagrees with the original path order or geometry.');
+}
+
 if (errors.length) {
   console.error('Design invariant check FAILED:');
   for (const e of errors) console.error(' -', e);

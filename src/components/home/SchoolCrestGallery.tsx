@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Locale } from '@/i18n/routing';
 import InteractiveCrest from '@/components/InteractiveCrest';
 import type { HomeActivity, HomeSchool } from './types';
@@ -33,20 +33,24 @@ export default function SchoolCrestGallery({
 }: SchoolCrestGalleryProps) {
   const c = homeCopy[locale];
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (!activeSchool) return;
+    const dialog = dialogRef.current;
+    if (!activeSchool || !dialog || typeof dialog.showModal !== 'function') return;
+    const opener = triggerRef.current ?? (document.activeElement as HTMLElement | null);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onSelectSchool(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
+    dialog.showModal();
+    dialog.querySelector<HTMLButtonElement>('.sm-close')?.focus();
     return () => {
+      dialog.close();
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
+      opener?.focus({ preventScroll: true });
+      triggerRef.current = null;
     };
-  }, [activeSchool, onSelectSchool]);
+  }, [activeSchool]);
 
   async function handleCopy(qq: string) {
     try {
@@ -85,32 +89,42 @@ export default function SchoolCrestGallery({
         </div>
         <div className="crest-grid">
           {schools.map((s) => (
-            <button
+            <a
               key={s.id}
-              type="button"
+              href={s.href}
               className="crest-tile"
-              onClick={() => onSelectSchool(s)}
+              aria-haspopup="dialog"
+              onClick={(event) => {
+                if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+                    typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+                event.preventDefault();
+                triggerRef.current = event.currentTarget;
+                onSelectSchool(s);
+              }}
             >
               <span className="crest-stage">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="crest-logo" src={s.logo} loading="lazy" alt={s.name} />
+                <img className="crest-logo" src={s.logo} loading="lazy" alt="" />
               </span>
               <span className="crest-meta">
                 <span className="crest-name" lang={s.contentLocale}>
                   {s.name}
                 </span>
               </span>
-            </button>
+            </a>
           ))}
         </div>
       </div>
 
       {activeSchool && (
-        <div
+        <dialog
+          ref={dialogRef}
           className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeSchool.name}
+          aria-labelledby="school-dialog-title"
+          onCancel={(event) => {
+            event.preventDefault();
+            onSelectSchool(null);
+          }}
           onClick={(e) => {
             if (e.target === e.currentTarget) onSelectSchool(null);
           }}
@@ -135,7 +149,7 @@ export default function SchoolCrestGallery({
                     className="sm-crest"
                     size={isCompact ? 196 : 224}
                   />
-                  <h3 className="sm-plinth-name" lang={activeSchool.contentLocale}>
+                  <h3 id="school-dialog-title" className="sm-plinth-name" lang={activeSchool.contentLocale}>
                     {activeSchool.name}
                   </h3>
                 </div>
@@ -266,7 +280,7 @@ export default function SchoolCrestGallery({
                     <div className="sm-ev-list">
                       {relEvents.map((e) => (
                         <a className="sm-ev-row" key={e.slug} href={e.href}>
-                          <time>{fmtDate(e.date)}</time>
+                          <time dateTime={e.date}>{fmtDate(e.date)}</time>
                           <strong lang={e.contentLocale}>{e.title}</strong>
                           <span>{e.categoryLabel} →</span>
                         </a>
@@ -277,7 +291,7 @@ export default function SchoolCrestGallery({
               </div>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </section>
   );

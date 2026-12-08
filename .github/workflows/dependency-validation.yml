@@ -23,7 +23,58 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-      - run: npm ci
+      - run: npm ci --no-audit
+      - run: npm audit --omit=dev --audit-level=low
       - run: npm audit --audit-level=low
+  site:
+    name: Public web checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      SCTA_TEST_ORIGIN: http://localhost:3184
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: scripts/preservation/requirements.txt
+      - run: npm ci --no-audit
       - run: npm run check:i18n
+      - run: npm run check:content
+      - run: npm run lint
       - run: npm run build
+      - run: npm run typecheck
+      - run: npm run check:invariants
+      - run: python -m pip install -r scripts/preservation/requirements.txt
+      - run: npm exec -- playwright install --with-deps chromium firefox webkit
+      - name: Fetch the versioned Schema.org vocabulary
+        run: curl --fail --silent --show-error --location --retry 2 --max-time 90 https://schema.org/version/30.1/schemaorg-current-https.jsonld --output "$RUNNER_TEMP/schema.jsonld"
+      - name: Verify the built website
+        run: |
+          mkdir -p "$RUNNER_TEMP/scta-public-evidence"
+          node node_modules/next/dist/bin/next start --hostname localhost --port 3184 > "$RUNNER_TEMP/scta-public-evidence/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 "$SCTA_TEST_ORIGIN/robots.txt"
+          python scripts/preservation/crawl.py --base "$SCTA_TEST_ORIGIN" --previous scripts/preservation/legacy-urls.txt --vocabulary "$RUNNER_TEMP/schema.jsonld" --assets --out "$RUNNER_TEMP/scta-public-evidence/http"
+          python scripts/public-web/check-http.py "$SCTA_TEST_ORIGIN"
+          SCTA_SCREENSHOTS="$RUNNER_TEMP/scta-public-evidence/visual" npm run test:web
+          python scripts/preservation/replay.py --base "$SCTA_TEST_ORIGIN" --require-link --out "$RUNNER_TEMP/scta-public-evidence/warc" --page / --page /activities --page /ja
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: scta-public-web-evidence
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/scta-public-evidence/**/*.json
+            ${{ runner.temp }}/scta-public-evidence/visual/*.png
+            ${{ runner.temp }}/scta-public-evidence/server.log
+            test-results/

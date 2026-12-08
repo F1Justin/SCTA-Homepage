@@ -3,14 +3,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import sharp from 'sharp';
 import { solvePosterWallLayout } from '../src/lib/poster-layout.mjs';
-
-function parseDateMs(raw) {
-  const s = String(raw || '').trim();
-  if (!s) return 0;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return Date.parse(s + 'T00:00:00+08:00');
-  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(s)) return Date.parse(s + '+08:00');
-  return Date.parse(s) || 0;
-}
+import { activitySourceDate, parseShanghaiDate, posterProminence } from '../src/lib/activity-source.mjs';
 
 const facts = JSON.parse(await fs.readFile('content/event-facts.json', 'utf8'));
 const files = (await fs.readdir('content/activities')).filter((f) => f.endsWith('.md'));
@@ -21,18 +14,14 @@ const records = await Promise.all(
     const parsed = matter(raw);
     const { data } = parsed;
     const slug = data.slug || path.basename(file, '.md');
-    const literal =
-      data.date instanceof Date && parsed.matter.match(/^date:[ \t]*(\d[^#\r\n]*)/m)?.[1].trim();
-    const recordedDate =
-      data.date instanceof Date ? literal || data.date.toISOString() : String(data.date ?? '');
     const eventFact = facts.events?.[slug] || {};
-    const date = eventFact.startDate ?? recordedDate;
+    const date = activitySourceDate(parsed, eventFact.startDate);
     const title = String(data.title || slug).trim();
 
     let width = Number(data.imageWidth) || 0;
     let height = Number(data.imageHeight) || 0;
     const image = String(data.image ?? '');
-    if ((!width || !height) && image.startsWith('/') && !image.startsWith('//')) {
+    if (image.startsWith('/') && !image.startsWith('//')) {
       const imgPath = path.join('public', decodeURIComponent(image.split('?')[0]));
       try {
         const meta = await sharp(imgPath).metadata();
@@ -46,19 +35,13 @@ const records = await Promise.all(
       }
     }
 
-    const explicit = data.prominence;
-    const isMingzhu = eventFact.series === 'mingzhuyan' || /明珠宴/.test(title);
-    const prominence = explicit === 'featured' || explicit === 'normal'
-      ? explicit
-      : isMingzhu
-        ? 'featured'
-        : 'normal';
+    const prominence = posterProminence(data.prominence, eventFact.seriesId, title);
 
     return {
       slug,
       title,
       date,
-      timestamp: parseDateMs(date),
+      timestamp: parseShanghaiDate(date).getTime(),
       width,
       height,
       prominence,

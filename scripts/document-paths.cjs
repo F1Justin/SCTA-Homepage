@@ -27,5 +27,11 @@ module.exports = function documentPaths() {
     }
   }
   const schools = JSON.parse(readFileSync('content/schools/directory.json', 'utf8'));
-  return result.concat(schools.map((school) => '/schools/' + school.id));
+  const paths = [...result, ...schools.map((school) => '/schools/' + school.id)];
+  if (new Set(paths).size !== paths.length) throw new Error('Duplicate SCTA document paths');
+  const isUnlisted = (pathname) => pathname === '/badges' || pathname.startsWith('/badges/');
+  return {
+    indexable: paths.filter((pathname) => !isUnlisted(pathname)),
+    unlisted: paths.filter(isUnlisted),
+  };
 };

@@ -1,20 +1,30 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { editorial } from './i18n/editorial';
-
-const documents = new Set<string>(JSON.parse(process.env.SCTA_DOCUMENT_PATHS!));
+import { documentPaths } from './lib/document-paths';
 
 export function middleware(request: NextRequest) {
   const segments = request.nextUrl.pathname.split('/').filter(Boolean);
   const prefix = segments[0];
   const locale = prefix === 'en' || prefix === 'ja' ? prefix : 'zh';
   if (prefix === locale) segments.shift();
-  let path = '/' + segments.join('/');
+  let decoded: string[] = [];
   try {
-    path = decodeURIComponent(path);
+    decoded = segments.map(decodeURIComponent);
   } catch {
-    // A malformed escape cannot be a stored document slug.
+    // An undecodable segment never identifies a document.
   }
-  if (documents.has(path)) return NextResponse.next();
+  if (
+    decoded.length === segments.length &&
+    decoded.every(segment => !/[\\/]/.test(segment)) &&
+    documentPaths.has('/' + decoded.join('/'))
+  ) {
+    const localized = locale === 'zh' ? decoded : [locale, ...decoded];
+    const pathname = '/' + localized.map(encodeURIComponent).join('/');
+    if (pathname === request.nextUrl.pathname) return NextResponse.next();
+    const canonical = request.nextUrl.clone();
+    canonical.pathname = pathname;
+    return NextResponse.redirect(canonical, 308);
+  }
   const root = locale === 'zh' ? '' : '/' + locale;
   const t = editorial[locale];
   return new NextResponse(
@@ -37,4 +47,4 @@ export function middleware(request: NextRequest) {
   );
 }
 
-export const config = { matcher: ['/((?!_next/|_vercel/|api/|.well-known/|.*\\.(?:avif|webp|jpe?g|png|gif|ico|svg|pdf|woff2?|ttf|css|js|json|xml|txt|webmanifest|bin)$).*)'] };
+export const config = { matcher: ['/((?!_next/|_vercel/|api/|.well-known/|.*\\.(?:avif|webp|jpe?g|png|gif|ico|svg|pdf|woff2?|ttf|css|js|json|xml|ics|txt|webmanifest|bin)$).*)'] };

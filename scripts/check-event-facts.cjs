@@ -16,7 +16,7 @@ const files = (directory, extension) => fs.readdirSync(path.join(root, directory
 const locales = ['zh','en','ja'];
 const schools = json('content/schools/directory.json');
 const schoolIds = new Set(schools.map(item => item.id));
-const {series, events, addresses} = json('content/event-facts.json');
+const {series, events, addresses, publicationDates} = json('content/event-facts.json');
 const activities = new Map();
 const timeChanges = [];
 const noPlace = [];
@@ -31,6 +31,7 @@ function translation(value, where) {
 function exactDate(value, where) {
   assert(/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?\+08:00)?$/.test(value), where + ': expected a calendar day or explicit Shanghai time');
   assert(!Number.isNaN(Date.parse(value)), where);
+  assert.equal(new Date(value.slice(0, 10)).toISOString().slice(0, 10), value.slice(0, 10), where + ': invalid calendar day');
 }
 for (const [id, title] of Object.entries(series)) translation(title, 'series.' + id);
 for (const [id, location] of Object.entries(addresses)) {
@@ -46,6 +47,7 @@ for (const file of files('content/activities','.md')) {
   const slug = doc.data.slug ?? file.slice(0,-3);
   assert(!activities.has(slug), slug);
   activities.set(slug,doc);
+  assert(doc.data.prominence === undefined || ['normal', 'featured'].includes(doc.data.prominence), slug + ': invalid poster prominence');
   if (doc.data.image?.startsWith('/')) {
     assert(fs.statSync(path.join(root,'public',doc.data.image)).isFile(), slug + ': missing poster');
     localPosters++;
@@ -92,6 +94,10 @@ for (const [slug,record] of Object.entries(events)) {
     assert(noticeGroups.get(slug)?.has(source), slug + ': notice evidence missing '+source);
   }
   if(record.seriesId) assert(series[record.seriesId],slug + ': unknown series');
+  if(record.posterNames) {
+    assert(Array.isArray(record.posterNames) && record.posterNames.every(name => typeof name === 'string' && name.trim()), slug + ': invalid poster names');
+    assert(record.sources.includes('poster'), slug + ': poster names require poster evidence');
+  }
   for(const id of record.memberIds ?? []) { assert(schoolIds.has(id),slug+': unknown member '+id);memberLinks++; }
   for (const key of ['summary','venue','note']) if(record[key]) translation(record[key],slug+'.'+key);
   for(const organizer of record.organizers ?? []) translation(organizer,slug+'.organizers');
@@ -114,10 +120,23 @@ for (const [slug,record] of Object.entries(events)) {
     else assert(doc.content.includes(href) || [...(noticeGroups.get(slug)?.values() ?? [])].some(notice => notice.links?.some(link => link.href === href)), slug+': unreferenced participation action');
   }
 }
-const suppressed = schools.find(school => school.id === 'shanghaitech').groups.find(group => /^█+$/.test(group));
+for (const [slug, date] of Object.entries(publicationDates)) {
+  assert(activities.has(slug), slug + ': publication date has no public activity');
+  exactDate(date, slug + '.publicationDate');
+}
+const catalogs = Object.fromEntries(locales.map(locale => [locale, json('content/schools/' + locale + '.json')]));
+for (const school of schools) {
+  assert(school.kind === undefined || school.kind === 'joint', school.id + ': unrecognized directory entry type');
+  assert.equal(new Set(school.groups.map(group => group.key)).size, school.groups.length, school.id + ': duplicate group');
+  for (const group of school.groups) {
+    assert(['campus', 'event'].includes(group.kind), school.id + ': unrecognized group role');
+    assert(catalogs.zh[school.id].groups?.[group.key]?.name, school.id + ': group missing original description');
+  }
+}
+const suppressed = schools.find(school => school.id === 'shanghaitech').groups.find(group => /^█+$/.test(group.key));
 if (suppressed) {
   for (const locale of locales) {
-    const publicText=json('content/schools/'+locale+'.json').shanghaitech.groups[suppressed].description;
+    const publicText=catalogs[locale].shanghaitech.groups[suppressed.key].description;
     assert(!/\d{5,}/.test(publicText), 'Personal contact in restricted ShanghaiTech entry');
   }
 }

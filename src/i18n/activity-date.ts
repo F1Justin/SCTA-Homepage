@@ -1,16 +1,23 @@
 import type { Locale } from './routing';
+import { parseShanghaiDate } from '@/lib/activity-source.mjs';
 
 export const ACTIVITY_TIME_ZONE = 'Asia/Shanghai';
 
 const dateLocales: Record<Locale, string> = { zh: 'zh-CN', en: 'en-US', ja: 'ja-JP' };
 const dateFormatters = new Map<Locale, Intl.DateTimeFormat>();
 
-export function parseActivityDate(value: string) {
-  const localDate = /^\d{4}-\d{2}-\d{2}$/;
-  const localDateTime = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/;
-  if (localDate.test(value)) return new Date(`${value}T00:00:00+08:00`);
-  if (localDateTime.test(value)) return new Date(`${value.replace(' ', 'T')}+08:00`);
-  return new Date(value);
+export const parseActivityDate = parseShanghaiDate;
+const localDay = new Intl.DateTimeFormat('sv-SE', {
+  year: 'numeric', month: '2-digit', day: '2-digit', timeZone: ACTIVITY_TIME_ZONE,
+});
+
+export function dayKey(date: Date) {
+  return localDay.format(date);
+}
+
+export function isCurrentActivity(startDate: string, endDate: string | undefined, now: Date) {
+  if (endDate && endDate.length > 10) return parseActivityDate(endDate).getTime() >= now.getTime();
+  return dayKey(parseActivityDate(endDate ?? startDate)) >= dayKey(now);
 }
 
 export function formatActivityDate(value: string, locale: Locale) {

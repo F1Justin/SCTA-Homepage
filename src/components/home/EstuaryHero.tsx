@@ -2,12 +2,11 @@
 
 import { useEffect, useImperativeHandle, useRef, useState, forwardRef } from 'react';
 import type { Locale } from '@/i18n/routing';
-import {
-  mountEstuaryField,
-  type EstuaryAnchor,
-  type EstuaryCampus,
-  type EstuaryEvent,
-  type EstuaryHandle,
+import type {
+  EstuaryAnchor,
+  EstuaryCampus,
+  EstuaryEvent,
+  EstuaryHandle,
 } from '@/lib/estuary-engine';
 import type { HomeActivity, HomeSchool } from './types';
 import { homeCopy } from './copy';
@@ -54,16 +53,22 @@ function pad2(n: number) {
 
 const colophonSub = {
   zh: {
+    pause: '暂停点场动画',
+    play: '继续点场动画',
     eventsCount: (n: number) => `${n} 场关联活动`,
     qqPrefix: 'QQ',
     offSeasonNote: '近期暂无待办新场次，可先浏览历届归档或加入高校社团',
   },
   en: {
+    pause: 'Pause the point field',
+    play: 'Resume the point field',
     eventsCount: (n: number) => `${n} events`,
     qqPrefix: 'QQ',
     offSeasonNote: 'No upcoming gatherings yet — explore past archives or campus circles',
   },
   ja: {
+    pause: '点群アニメーションを一時停止',
+    play: '点群アニメーションを再開',
     eventsCount: (n: number) => `${n} 件のイベント`,
     qqPrefix: 'QQ',
     offSeasonNote: '予定中のイベントはありません。過去の記録やサークル一覧をご覧ください',
@@ -86,6 +91,9 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
 
   const [live, setLive] = useState(false);
   const [fallback, setFallback] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
+  const motionPausedRef = useRef(false);
+  const [contextGeneration, setContextGeneration] = useState(0);
   const [morphState, setMorphState] = useState<'doll' | 'morphing' | 'estuary'>('doll');
   const [tip, setTip] = useState<{ school: string; campus: string; x: number; y: number } | null>(null);
   const [actHud, setActHud] = useState<ActHudState>({
@@ -118,6 +126,9 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
     let cancelled = false;
     let handle: EstuaryHandle | null = null;
     let swapTimer = 0;
+    let startTimer = 0;
+    let idle = 0;
+    const controller = new AbortController();
 
     function updateSpatialOverlays(anchor: EstuaryAnchor) {
       const progEl = progressRef.current;
@@ -182,8 +193,9 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
       }
     }
 
-    mountEstuaryField(el, {
+    const mount = (mountEstuaryField: typeof import('@/lib/estuary-engine').mountEstuaryField) => mountEstuaryField(el, {
       base: '/estuary-field/',
+      signal: controller.signal,
       tilt: 56,
       estFov: 34,
       radius: 2.9,
@@ -221,17 +233,15 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
           if (cancelled) return;
           const slug = e.id || e.slug || '';
           const matched = activitiesRef.current.find((a) => a.slug === slug);
-          const names = e.schools
+          const mapNames = e.schools
             .map((id) => {
               const s = schoolsRef.current.find((x) => x.id === id);
               return s?.name || handle?.meta?.schools?.[id]?.name;
             })
             .filter(Boolean) as string[];
-          const hostTxt =
-            e.kind === 'all'
-              ? c.onlyHost
-              : names.slice(0, 3).join('、') +
-                (e.schools.length > 3 ? c.moreSchools(e.schools.length) : '');
+          const names = matched?.schools ?? mapNames;
+          const hostTxt = matched?.hostLabel || (e.kind === 'all' && !matched ? c.onlyHost :
+            names.slice(0, 3).join('、') + (names.length > 3 ? c.moreSchools(names.length) : ''));
           const displayTitle = matched?.title || e.title;
           const fallbackHref =
             (locale === 'zh' ? '' : '/' + locale) + '/activities/' + encodeURIComponent(slug);
@@ -273,6 +283,17 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
         setMapSchool(null);
       },
       onAnchor: updateSpatialOverlays,
+      onContextLost() {
+        if (cancelled) return;
+        efRef.current = null;
+        setLive(false);
+        setFallback(true);
+        setMapSchool(null);
+        setTip(null);
+      },
+      onContextRestored() {
+        if (!cancelled) setContextGeneration(value => value + 1);
+      },
     })
       .then((api) => {
         if (cancelled) {
@@ -281,15 +302,32 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
         }
         handle = api;
         efRef.current = api;
+        if (motionPausedRef.current) api.setMotionPaused(true);
+        setFallback(false);
         setLive(true);
       })
       .catch(() => {
         if (!cancelled) setFallback(true);
       });
 
+    const start = () => {
+      const load = () => import('@/lib/estuary-engine').then(({ mountEstuaryField }) => {
+        if (!cancelled) return mount(mountEstuaryField);
+      }).catch(() => { if (!cancelled) setFallback(true); });
+      if (typeof window.requestIdleCallback === 'function') idle = window.requestIdleCallback(load, { timeout: 650 });
+      else startTimer = window.setTimeout(load, 0);
+    };
+    const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer?.disconnect();
+      start();
+    }) : null;
+    if (observer) observer.observe(el);
+    else start();
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && efRef.current?.mode === 'school') {
-        if (document.querySelector('.modal-backdrop.on')) return;
+        if (document.querySelector('dialog[open]')) return;
         setMapSchool(null);
         efRef.current.resumeStory();
       }
@@ -298,23 +336,27 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
 
     return () => {
       cancelled = true;
+      controller.abort();
+      observer?.disconnect();
+      if (idle) window.cancelIdleCallback(idle);
+      window.clearTimeout(startTimer);
       window.clearTimeout(swapTimer);
       window.removeEventListener('keydown', onKeyDown);
       if (handle) handle.destroy();
       efRef.current = null;
     };
-  }, [c, locale]);
+  }, [c, locale, contextGeneration]);
 
   return (
-    <section className="scta-hero" aria-label={c.kicker}>
+    <section className="scta-hero" id="hero" aria-label={c.kicker}>
       <div className={`field-wrap${live ? ' live' : ''}`} ref={fieldRef}>
         {fallback ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="field-poster" src="/estuary-field/poster.svg" alt={c.kicker} />
+          <img className="field-poster" src="/estuary-field/poster.svg" alt="" />
         ) : (
           <noscript>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="field-poster" src="/estuary-field/poster.svg" alt={c.kicker} />
+            <img className="field-poster" src="/estuary-field/poster.svg" alt="" />
           </noscript>
         )}
 
@@ -416,6 +458,21 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
               <a className="scta-btn scta-btn-secondary" href="#schools">
                 {c.ctaSchools}
               </a>
+              {live && (
+                <button type="button" className="scta-btn scta-btn-secondary hero-motion"
+                  aria-label={motionPaused ? cs.play : cs.pause} title={motionPaused ? cs.play : cs.pause}
+                  onClick={() => {
+                    const paused = !motionPausedRef.current;
+                    motionPausedRef.current = paused;
+                    setMotionPaused(paused);
+                    efRef.current?.setMotionPaused(paused);
+                  }}>
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                    {motionPaused ? <path fill="currentColor" d="M3 1l10 6-10 6z" /> :
+                      <path stroke="currentColor" strokeWidth="2" d="M4 1v12m6-12v12" />}
+                  </svg>
+                </button>
+              )}
             </div>
           </div>
 
@@ -459,7 +516,7 @@ const EstuaryHero = forwardRef<EstuaryHeroRef, EstuaryHeroProps>(function Estuar
                           }
                         }}
                       >
-                        <span className="schedule-date">{fmtDotDate(a.date)}</span>
+                        <time className="schedule-date" dateTime={a.date}>{fmtDotDate(a.date)}</time>
                         <span className="schedule-main">
                           <span className="schedule-title" lang={a.contentLocale}>
                             {a.title}

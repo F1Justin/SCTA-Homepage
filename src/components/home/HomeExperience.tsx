@@ -144,7 +144,7 @@ export default function HomeExperience({
       </section>
 
       <section className="join-section" id="join" aria-label={c.joinTitle}>
-        <div className="join-inner">
+        <div className="join-inner" id="contact">
           <div>
             <h2>{c.joinTitle}</h2>
             <p>{c.joinDesc}</p>

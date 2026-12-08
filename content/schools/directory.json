@@ -3,239 +3,381 @@
     "id": "fudan",
     "logo": "/School-Logos/复旦大学.webp",
     "groups": [
-      "305785855",
-      "570042132"
+      {
+        "key": "305785855",
+        "kind": "campus"
+      },
+      {
+        "key": "570042132",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "sjtu",
     "logo": "/School-Logos/上海交通大学.webp",
     "groups": [
-      "686922858",
-      "471319153"
+      {
+        "key": "686922858",
+        "kind": "campus"
+      },
+      {
+        "key": "471319153",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "tongji",
     "logo": "/School-Logos/同济大学.webp",
     "groups": [
-      "928225852",
-      "895825069"
+      {
+        "key": "928225852",
+        "kind": "campus"
+      },
+      {
+        "key": "895825069",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "shu",
     "logo": "/School-Logos/上海大学.webp",
     "groups": [
-      "805604480"
+      {
+        "key": "805604480",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "shiep",
     "logo": "/School-Logos/上海电力大学.webp",
     "groups": [
-      "513758886"
+      {
+        "key": "513758886",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "usst",
     "logo": "/School-Logos/上海理工大学.webp",
     "groups": [
-      "910755656"
+      {
+        "key": "910755656",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "dhu",
     "logo": "/School-Logos/东华大学.webp",
     "groups": [
-      "511594207",
-      "976101878"
+      {
+        "key": "511594207",
+        "kind": "campus"
+      },
+      {
+        "key": "976101878",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "ecust",
     "logo": "/School-Logos/华东理工大学.webp",
     "groups": [
-      "547764191",
-      "1070148070"
+      {
+        "key": "547764191",
+        "kind": "campus"
+      },
+      {
+        "key": "1070148070",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "shnu",
     "logo": "/School-Logos/上海师范大学.webp",
     "groups": [
-      "459538957"
+      {
+        "key": "459538957",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "sit",
     "logo": "/School-Logos/上海应用技术大学.webp",
     "groups": [
-      "1043620753"
+      {
+        "key": "1043620753",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "ecnu",
     "logo": "/School-Logos/华东师范大学.webp",
     "groups": [
-      "833917518"
+      {
+        "key": "833917518",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "shufe",
     "logo": "/School-Logos/上海财经大学.webp",
     "groups": [
-      "591679113",
-      "950687679"
+      {
+        "key": "591679113",
+        "kind": "campus"
+      },
+      {
+        "key": "950687679",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "ecupl",
     "logo": "/School-Logos/华东政法大学.webp",
     "groups": [
-      "2167037234",
-      "976101878"
+      {
+        "key": "2167037234",
+        "kind": "campus"
+      },
+      {
+        "key": "976101878",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "shou",
     "logo": "/School-Logos/上海海洋大学.webp",
     "groups": [
-      "586928891",
-      "1045140617"
+      {
+        "key": "586928891",
+        "kind": "campus"
+      },
+      {
+        "key": "1045140617",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "shmtu",
     "logo": "/School-Logos/上海海事大学.webp",
     "groups": [
-      "457747541",
-      "1045140617"
+      {
+        "key": "457747541",
+        "kind": "campus"
+      },
+      {
+        "key": "1045140617",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "shcc",
     "logo": "/School-Logos/上海海关学院.webp",
     "groups": [
-      "670856523"
+      {
+        "key": "670856523",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "lixin",
     "logo": "/School-Logos/上海立信会计金融学院.webp",
     "groups": [
-      "698534855"
+      {
+        "key": "698534855",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "sues",
     "logo": "/School-Logos/上海电机学院.webp",
     "groups": [
-      "993840410"
+      {
+        "key": "993840410",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "sandau",
     "logo": "/School-Logos/上海杉达学院.webp",
     "groups": [
-      "763759124"
+      {
+        "key": "763759124",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "gench",
     "logo": "/School-Logos/上海建桥学院.webp",
     "groups": [
-      "171782589"
+      {
+        "key": "171782589",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "shupl",
     "logo": "/School-Logos/上海政法学院.webp",
     "groups": [
-      "490567412",
-      "976101878"
+      {
+        "key": "490567412",
+        "kind": "campus"
+      },
+      {
+        "key": "976101878",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "sues-engineering",
     "logo": "/School-Logos/上海工程技术大学.webp",
     "groups": [
-      "974334274",
-      "976101878"
+      {
+        "key": "974334274",
+        "kind": "campus"
+      },
+      {
+        "key": "976101878",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "suibe",
     "logo": "/School-Logos/上海对外经贸大学.webp",
     "groups": [
-      "914878315",
-      "976101878"
+      {
+        "key": "914878315",
+        "kind": "campus"
+      },
+      {
+        "key": "976101878",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "shanghaitech",
     "logo": "/School-Logos/上海科技大学.webp",
     "groups": [
-      "█████████"
+      {
+        "key": "█████████",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "joint-colleges",
     "logo": "/School-Logos/电子信息&城建&中侨&立达.webp",
     "groups": [
-      "117933986",
-      "1038925807"
-    ]
+      {
+        "key": "117933986",
+        "kind": "campus"
+      },
+      {
+        "key": "1038925807",
+        "kind": "event"
+      }
+    ],
+    "kind": "joint"
   },
   {
     "id": "sbs",
     "logo": "/School-Logos/上海商学院.webp",
     "groups": [
-      "1040936221"
+      {
+        "key": "1040936221",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "shzq",
     "logo": "/School-Logos/上海中侨职业技术大学.webp",
     "groups": [
-      "240733648"
+      {
+        "key": "240733648",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "sisu",
     "logo": "/School-Logos/上海外国语大学.webp",
     "groups": [
-      "1064822274",
-      "976101878"
+      {
+        "key": "1064822274",
+        "kind": "campus"
+      },
+      {
+        "key": "976101878",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "sumhs",
     "logo": "/School-Logos/上海健康医学院.webp",
     "groups": [
-      "1048559132"
+      {
+        "key": "1048559132",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "sisu-xianda",
     "logo": "/School-Logos/上外贤达学院.webp",
     "groups": [
-      "1057600633"
+      {
+        "key": "1057600633",
+        "kind": "campus"
+      }
     ]
   },
   {
     "id": "sspu",
     "logo": "/School-Logos/上海第二工业大学.webp",
     "groups": [
-      "1044745272",
-      "220249211"
+      {
+        "key": "1044745272",
+        "kind": "campus"
+      },
+      {
+        "key": "220249211",
+        "kind": "event"
+      }
     ]
   },
   {
     "id": "sus",
     "logo": "/School-Logos/上海体育大学.webp",
     "groups": [
-      "2160056139"
+      {
+        "key": "2160056139",
+        "kind": "campus"
+      }
     ]
   }
 ]

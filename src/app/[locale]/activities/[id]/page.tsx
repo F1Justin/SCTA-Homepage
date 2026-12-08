@@ -11,12 +11,13 @@ import { getActivityAnnouncements } from '@/lib/activity-announcements';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { setRouteLocale } from '@/i18n/route-locale';
-import { formatActivityDate, parseActivityDate, ACTIVITY_TIME_ZONE } from '@/i18n/activity-date';
-import { pageMetadata, siteUrl, SITE_URL } from '@/i18n/metadata';
+import { dayKey, formatActivityDate, isCurrentActivity, parseActivityDate, ACTIVITY_TIME_ZONE } from '@/i18n/activity-date';
+import { activityShareImage, pageMetadata, siteUrl } from '@/i18n/metadata';
 import { editorial } from '@/i18n/editorial';
 import { homeCopy } from '@/components/home/copy';
 import { Breadcrumbs, JsonLd } from '@/components/editorial/Metadata';
-import { dayKey, eventPath, EventRows } from '@/components/editorial/Events';
+import { EventRows } from '@/components/editorial/Events';
+import { eventEntity, eventId, eventPath, schoolId } from '@/lib/public-entities';
 import { getSchools } from '@/data/schools';
 
 type Props = { params: Promise<{ id: string; locale: string }> };
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata(locale, eventPath(e.slug), {
     title: e.title,
     description: e.description,
-    image: e.poster?.src,
+    image: e.poster?.src.startsWith('/') ? activityShareImage(e.slug) : e.poster?.src,
   });
 }
 
@@ -56,23 +57,8 @@ export default async function ActivityPage({ params }: Props) {
   const path = eventPath(e.slug);
   const href = (p: string) => getPathname({ locale, href: p });
   const date = e.date;
-  const url = siteUrl(locale, path);
   const address = facts.address;
-  const postal = address && {
-    '@type': 'PostalAddress',
-    streetAddress: address.streetAddress,
-    addressLocality: address.addressLocality,
-    addressCountry: address.addressCountry,
-  };
-  const location = facts.venue && {
-    '@type': 'Place',
-    name: facts.venue,
-    address: address?.kind === 'venue' ? postal : undefined,
-    containedInPlace:
-      address?.kind === 'campus'
-        ? { '@type': 'Place', name: address.placeName, address: postal }
-        : undefined,
-  };
+  const url = siteUrl(locale, path);
 
   const schema = (
     <>
@@ -83,25 +69,21 @@ export default async function ActivityPage({ params }: Props) {
           [e.title, path],
         ]}
       />
-      <JsonLd
-        data={{
-          '@type': 'Event',
-          '@id': siteUrl('zh', path) + '#event',
-          url,
-          name: e.title,
-          description: e.description,
-          startDate: date,
-          endDate: facts.endDate,
-          doorTime: facts.doorTime,
-          ...(facts.previousStartDate && {
-            eventStatus: 'https://schema.org/EventRescheduled',
-            previousStartDate: facts.previousStartDate,
-          }),
-          image: e.poster ? new URL(e.poster.src, SITE_URL).href : undefined,
-          location: location || undefined,
-          organizer: facts.organizers?.map((name) => ({ '@type': 'Organization', name })),
-        }}
-      />
+      <JsonLd data={{ '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': url + '#webpage',
+          mentions: facts.memberIds.map(id => ({ '@id': schoolId(id) })),
+          citation: notices.filter(notice => facts.sources.includes(notice.date)).map(notice => ({
+            '@type': 'CreativeWork',
+            url: url + '#notice-' + notice.date,
+            name: notice.title,
+            inLanguage: notice.contentLocale,
+            datePublished: notice.date,
+          })),
+        },
+        eventEntity(e, facts, locale, e.description),
+      ] }} />
     </>
   );
 
@@ -147,7 +129,7 @@ export default async function ActivityPage({ params }: Props) {
   if (e.slug === 'jiyouying-vi') {
     const { default: Special } = await import('@/components/jiyouying-vi/JiyouyingVi');
     return (
-      <SitePage locale={locale} path={path}>
+      <SitePage locale={locale} path={path} entityId={eventId(e.slug)}>
         {schema}
         <Special activity={e} locale={locale} notices={notices} />
         <div className="scta-page-surface detail-special-wrap">
@@ -180,7 +162,7 @@ export default async function ActivityPage({ params }: Props) {
     minute: '2-digit',
     hourCycle: 'h23',
   });
-  const upcoming = dayKey(parseActivityDate(date)) >= dayKey(new Date());
+  const upcoming = isCurrentActivity(date, facts.endDate, new Date());
 
   const article =
     facts.participation?.href === '#visit'
@@ -222,8 +204,7 @@ export default async function ActivityPage({ params }: Props) {
       <h1 className="detail-title" lang={e.contentLocale}>
         {titleParts ? (
           <>
-            {titleParts[1]}
-            <span className="visually-hidden"> {titleParts[2]} </span>
+            {titleParts[1]}{' '}
             <span className="detail-subtitle">{titleParts[3]}</span>
           </>
         ) : (
@@ -331,7 +312,7 @@ export default async function ActivityPage({ params }: Props) {
   );
 
   return (
-    <SitePage locale={locale} path={path}>
+    <SitePage locale={locale} path={path} entityId={eventId(e.slug)}>
       <article className="scta-page-surface detail-page">
         <div className="content-wrap">
           {schema}
